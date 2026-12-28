@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="HS Tech Solutions - Professional website development, branding, graphic design and digital solutions in Karachi, Pakistan.">
+<title>HS Tech Solutions | Creative Digital Solutions</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --brown: #56392D;
+    --brown-dark: #3D291F;
+    --brown-light: #765648;
+    --white: #FFFFFF;
+    --offwhite: #F7F6F4;
+    --light: #EEEAE6;
+    --text: #282421;
+    --muted: #77716C;
+    --border: #EAE6E2;
+    --shadow: 0 12px 35px rgba(50,35,25,.07);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4, .logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 95px 0;
+}
+
+.section-label {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.section-heading {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 620px;
+    font-size: 15px;
+}
+
+.section-top {
+    margin-bottom: 45px;
+}
+
+.section-top.center {
+    text-align: center;
+}
+
+.section-top.center .section-description {
+    margin: auto;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 23px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--brown);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--brown-dark);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    color: var(--brown);
+    border-color: var(--brown);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--brown);
+    color: white;
+}
+
+.btn-white {
+    background: white;
+    color: var(--brown);
+}
+
+.btn-white:hover {
+    background: var(--light);
+    transform: translateY(-3px);
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--brown);
+    letter-spacing: -.8px;
+}
+
+.logo-mark {
+    width: 39px;
+    height: 39px;
+    background: var(--brown);
+    color: white;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.logo span small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: -3px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 29px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4D4844;
+    transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--brown);
+}
+
+.nav-cta {
+    font-size: 12px;
+    padding: 11px 18px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: var(--brown);
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 95px 0 85px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 90% 20%, #F1EBE6 0, transparent 31%),
+        #FFFFFF;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 13px;
+    background: #F4EFEB;
+    color: var(--brown);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 4px;
+    margin-bottom: 22px;
+    letter-spacing: .5px;
+}
+
+.hero h1 {
+    font-size: clamp(39px, 5.4vw, 61px);
+    line-height: 1.13;
+    letter-spacing: -2.7px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--brown);
+}
+
+.hero-text {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 510px;
+    margin-bottom: 29px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 13px;
+    flex-wrap: wrap;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.hero-note strong {
+    color: var(--brown);
+}
+
+.hero-visual {
+    min-height: 405px;
+    position: relative;
+    display: grid;
+    place-items: center;
+}
+
+.visual-main {
+    width: 88%;
+    max-width: 440px;
+    min-height: 325px;
+    border-radius: 14px;
+    background: var(--brown);
+    padding: 26px;
+    box-shadow: 0 25px 55px rgba(65,43,31,.18);
+    position: relative;
+    overflow: hidden;
+}
+
+.visual-main::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -80px;
+    top: -90px;
+}
+
+.visual-main::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    left: -80px;
+    bottom: -100px;
+}
+
+.visual-top {
+    color: #E8DCD4;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.visual-title {
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-top: 45px;
+    max-width: 280px;
+}
+
+.visual-line {
+    height: 3px;
+    width: 55px;
+    background: #D9C2B3;
+    margin: 20px 0;
+}
+
+.visual-bottom {
+    color: #E6D9D1;
+    font-size: 11px;
+}
+
+.visual-card {
+    position: absolute;
+    background: white;
+    padding: 17px 20px;
+    border-radius: 9px;
+    box-shadow: var(--shadow);
+    z-index: 2;
+}
+
+.visual-card.one {
+    top: 23px;
+    right: 0;
+}
+
+.visual-card.two {
+    bottom: 20px;
+    left: 0;
+}
+
+.visual-card strong {
+    display: block;
+    color: var(--brown);
+    font-size: 17px;
+}
+
+.visual-card span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 23px 0;
+    background: white;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.trust-item {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.trust-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    margin-top: 3px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.about-visual {
+    min-height: 370px;
+    background: var(--offwhite);
+    border-radius: 12px;
+    padding: 30px;
+    display: flex;
+    align-items: end;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-visual-inner {
+    width: 100%;
+    background: var(--brown);
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    position: relative;
+    z-index: 2;
+}
+
+.about-visual-inner h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.about-visual-inner p {
+    color: #E4D8D0;
+    font-size: 12px;
+}
+
+.about-decoration {
+    position: absolute;
+    height: 240px;
+    width: 240px;
+    border-radius: 50%;
+    background: #E9DFD7;
+    right: -60px;
+    top: -70px;
+}
+
+.about-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.about-point {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    align-items: center;
+}
+
+.check {
+    width: 23px;
+    height: 23px;
+    background: #F1EBE6;
+    color: var(--brown);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* SERVICES */
+
+.services-section {
+    background: var(--offwhite);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 19px;
+}
+
+.service-card {
+    padding: 28px 24px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    transition: .3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: #C9B5A9;
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 48px;
+    height: 48px;
+    background: #F3EEEA;
+    color: var(--brown);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 17px;
+}
+
+.service-link {
+    font-size: 11px;
+    color: var(--brown);
+    font-weight: 800;
+}
+
+.service-link:hover {
+    text-decoration: underline;
+}
+
+/* WHY US */
+
+.why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.why-content > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.why-list {
+    display: grid;
+    gap: 21px;
+}
+
+.why-item {
+    display: flex;
+    gap: 15px;
+}
+
+.why-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background: #F2ECE7;
+    display: grid;
+    place-items: center;
+    color: var(--brown);
+    flex-shrink: 0;
+}
+
+.why-item h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.why-item p {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.why-panel {
+    background: var(--brown);
+    color: white;
+    padding: 43px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.why-panel small {
+    color: #E0CEC2;
+    letter-spacing: 2px;
+    font-weight: 700;
+    font-size: 10px;
+}
+
+.why-panel h3 {
+    font-size: 31px;
+    line-height: 1.3;
+    margin: 18px 0;
+}
+
+.why-panel p {
+    color: #E6DCD5;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.why-panel .btn {
+    position: relative;
+    z-index: 2;
+}
+
+.why-panel-circle {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    right: -70px;
+    bottom: -100px;
+}
+
+/* PACKAGES */
+
+.packages-section {
+    background: var(--offwhite);
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+    align-items: stretch;
+}
+
+.package-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 31px 25px;
+    transition: .3s;
+}
+
+.package-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.package-card.featured {
+    border: 2px solid var(--brown);
+    position: relative;
+}
+
+.package-badge {
+    display: inline-block;
+    background: var(--brown);
+    color: white;
+    padding: 5px 10px;
+    font-size: 9px;
+    border-radius: 3px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.package-card h3 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.package-card > p {
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 43px;
+}
+
+.package-price {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--brown);
+    margin: 20px 0;
+}
+
+.package-price small {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.package-card ul {
+    list-style: none;
+    border-top: 1px solid var(--border);
+    padding-top: 19px;
+    margin-bottom: 24px;
+}
+
+.package-card li {
+    font-size: 12px;
+    color: #5D5752;
+    margin-bottom: 12px;
+}
+
+.package-card li::before {
+    content: "✓";
+    color: var(--brown);
+    font-weight: 800;
+    margin-right: 9px;
+}
+
+.package-card .btn {
+    width: 100%;
+}
+
+/* PORTFOLIO */
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.portfolio-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.portfolio-image {
+    height: 220px;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    background: #F1EDE9;
+}
+
+.portfolio-image.dark {
+    background: #49352B;
+}
+
+.portfolio-image.light {
+    background: #E8E3DD;
+}
+
+.portfolio-image.blue {
+    background: #E6E9EB;
+}
+
+.portfolio-demo {
+    width: 100%;
+    height: 100%;
+    border-radius: 7px;
+    background: white;
+    padding: 17px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.portfolio-demo.dark-demo {
+    background: #392820;
+    color: white;
+}
+
+.demo-top {
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.demo-heading {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.2;
+    max-width: 200px;
+}
+
+.demo-line {
+    width: 40px;
+    height: 3px;
+    background: var(--brown);
+}
+
+.portfolio-info {
+    padding: 20px;
+}
+
+.portfolio-info h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.portfolio-info p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* PROCESS */
+
+.process-section {
+    background: var(--offwhite);
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.process-card {
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.process-number {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: #D8C8BD;
+    margin-bottom: 16px;
+}
+
+.process-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.process-card p {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* INDUSTRIES */
+
+.industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 14px;
+}
+
+.industry-card {
+    padding: 22px 15px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    text-align: center;
+    transition: .3s;
+}
+
+.industry-card:hover {
+    background: var(--brown);
+    color: white;
+    border-color: var(--brown);
+}
+
+.industry-card span {
+    font-size: 23px;
+    display: block;
+    margin-bottom: 9px;
+}
+
+.industry-card h3 {
+    font-size: 12px;
+}
+
+/* CTA */
+
+.cta-section {
+    padding: 75px 0;
+}
+
+.cta-box {
+    padding: 55px 40px;
+    background: var(--brown);
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box h2 {
+    font-size: clamp(27px,4vw,39px);
+    line-height: 1.25;
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    color: #E6DCD5;
+    font-size: 13px;
+    max-width: 560px;
+    margin: 0 auto 25px;
+}
+
+.cta-box .btn {
+    position: relative;
+    z-index: 2;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--offwhite);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+}
+
+.contact-info > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+}
+
+.contact-detail {
+    display: flex;
+    gap: 13px;
+    margin-bottom: 22px;
+    align-items: flex-start;
+}
+
+.contact-detail-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    background: #EDE6E0;
+    color: var(--brown);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.contact-detail h3 {
+    font-size: 12px;
+    margin-bottom: 3px;
+}
+
+.contact-detail p,
+.contact-detail a {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.contact-form {
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.contact-form h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.contact-form > p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    background: #FCFBFA;
+    border-radius: 5px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: .2s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--brown);
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.contact-form button {
+    width: 100%;
+}
+
+/* FOOTER */
+
+footer {
+    background: #30241E;
+    color: white;
+    padding: 65px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    padding-bottom: 45px;
+}
+
+.footer-brand .logo {
+    color: white;
+    margin-bottom: 18px;
+}
+
+.footer-brand .logo-mark {
+    background: white;
+    color: var(--brown);
+}
+
+.footer-brand .logo span small {
+    color: #D2C4BA;
+}
+
+.footer-brand p {
+    color: #C5B8AF;
+    font-size: 12px;
+    max-width: 280px;
+}
+
+.footer-column h3 {
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column li {
+    margin-bottom: 10px;
+}
+
+.footer-column a {
+    color: #C5B8AF;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.13);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #BBAEA5;
+    font-size: 10px;
+}
+
+/* FLOATING WHATSAPP */
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 23px;
+    right: 23px;
+    z-index: 999;
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #25D366;
+    color: white;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: 800;
+    box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    animation: fadeUp .8s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .hero-grid {
+        gap: 25px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width: 760px) {
+    .section {
+        padding: 70px 0;
+    }
+
+    .navbar {
+        height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 20px 5%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .nav-cta {
+        display: none;
+    }
+
+    .hero {
+        padding: 65px 0 55px;
+    }
+
+    .hero-grid,
+    .about-grid,
+    .why-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-visual {
+        min-height: 350px;
+    }
+
+    .visual-main {
+        min-height: 290px;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2,1fr);
+        row-gap: 22px;
+    }
+
+    .packages-grid,
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .industries-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .why-panel {
+        padding: 32px 25px;
+    }
+
+    .cta-box {
+        padding: 42px 20px;
+    }
+
+    .about-visual {
+        min-height: 300px;
+    }
+}
+
+@media(max-width: 480px) {
+    .container {
+        width: 91%;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-points {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-form {
+        padding: 22px 17px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px 18px;
+    }
+
+    .footer-brand {
+        grid-column: 1/-1;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container navbar">
+
+        <a href="#home" class="logo">
+            <div class="logo-mark">HS</div>
+            <span>
+                HS TECH SOLUTIONS
+                <small>DIGITAL SOLUTIONS</small>
+            </span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#packages">Packages</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="btn btn-primary nav-cta">Let's Talk ↗</a>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+
+        <div class="reveal">
+            <div class="hero-tag">✦ CREATIVE DIGITAL SOLUTIONS</div>
+
+            <h1>
+                Building Your
+                <span>Digital Presence</span>
+                With Purpose.
+            </h1>
+
+            <p class="hero-text">
+                We help businesses grow with professional websites,
+                creative branding, graphic design and digital marketing
+                solutions that make your brand stand out.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Explore Our Services ↗</a>
+                <a href="#portfolio" class="btn btn-outline">View Portfolio</a>
+            </div>
+
+            <div class="hero-note">
+                <strong>HS TECH SOLUTIONS</strong>
+                <span>Creative Ideas. Professional Results.</span>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="visual-main">
+                <div class="visual-top">HS TECH SOLUTIONS / DIGITAL STUDIO</div>
+                <div class="visual-title">
+                    Your Brand.
+                    Your Vision.
+                    Our Creativity.
+                </div>
+                <div class="visual-line"></div>
+                <div class="visual-bottom">
+                    DESIGN · DEVELOPMENT · DIGITAL GROWTH
+                </div>
+            </div>
+
+            <div class="visual-card one">
+                <strong>Creative</strong>
+                <span>Design & Branding</span>
+            </div>
+
+            <div class="visual-card two">
+                <strong>Digital</strong>
+                <span>Web & Marketing</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+            Creative Design
+            <span>Ideas that stand out</span>
+        </div>
+
+        <div class="trust-item">
+            Smart Solutions
+            <span>Built for your business</span>
+        </div>
+
+        <div class="trust-item">
+            Professional Work
+            <span>Quality-focused approach</span>
+        </div>
+
+        <div class="trust-item">
+            Digital Growth
+            <span>Strengthen your presence</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container about-grid">
+
+        <div class="about-visual">
+            <div class="about-decoration"></div>
+
+            <div class="about-visual-inner">
+                <h3>Ideas Into Impact.</h3>
+                <p>
+                    Helping businesses present themselves
+                    professionally in the digital world.
+                </p>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="section-label">ABOUT HS TECH SOLUTIONS</div>
+
+            <h2 class="section-heading">
+                We Help Businesses Build A Strong Digital Identity.
+            </h2>
+
+            <p>
+                HS Tech Solutions is a creative digital solutions studio
+                focused on helping businesses establish and improve
+                their online presence.
+            </p>
+
+            <p>
+                From website development and branding to graphic
+                design and digital marketing, we bring different
+                creative services together under one roof.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Professional Solutions
+                </div>
+
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Creative Approach
+                </div>
+
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Business-Focused Design
+                </div>
+
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Multiple Digital Services
+                </div>
+            </div>
+
+            <a href="#contact" class="btn btn-primary">Get In Touch ↗</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services-section" id="services">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">WHAT WE OFFER</div>
+            <h2 class="section-heading">Our Professional Services</h2>
+            <p class="section-description">
+                Complete creative and digital solutions to help your
+                business establish a professional identity and grow online.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">⌘</div>
+                <h3>Website Design & Development</h3>
+                <p>
+                    Modern, responsive and professional websites
+                    designed to represent your business online.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▣</div>
+                <h3>Business Portfolio Website</h3>
+                <p>
+                    Showcase your company, services, achievements
+                    and business information professionally.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✦</div>
+                <h3>Logo Design</h3>
+                <p>
+                    Distinctive logo concepts that give your
+                    business a recognizable visual identity.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▤</div>
+                <h3>Business Card Design</h3>
+                <p>
+                    Professional business cards that help you
+                    make a memorable first impression.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✎</div>
+                <h3>Graphic Design</h3>
+                <p>
+                    Creative graphics, promotional designs,
+                    marketing materials and visual content.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◈</div>
+                <h3>Branding & Brand Identity</h3>
+                <p>
+                    Consistent brand visuals, colours and
+                    design elements for your business.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▧</div>
+                <h3>Social Media Design</h3>
+                <p>
+                    Attractive social media posts, banners,
+                    covers and promotional creatives.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">◎</div>
+                <h3>Social Media Marketing</h3>
+                <p>
+                    Strategic social media support to improve
+                    your brand presence and audience engagement.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">↗</div>
+                <h3>Digital Marketing</h3>
+                <p>
+                    Digital marketing solutions to help businesses
+                    reach their target audiences online.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⌖</div>
+                <h3>Google Business Profile</h3>
+                <p>
+                    Business profile setup and presentation
+                    to improve your visibility on Google.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▦</div>
+                <h3>QR Code Design</h3>
+                <p>
+                    Custom QR code designs for business cards,
+                    websites, promotions and digital access.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">▣</div>
+                <h3>Digital Visiting Card</h3>
+                <p>
+                    Smart digital profiles with your contact
+                    information, portfolio and social links.
+                </p>
+                <a href="#contact" class="service-link">Discuss Project →</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+    <div class="container why-grid">
+
+        <div class="why-content">
+            <div class="section-label">WHY HS TECH SOLUTIONS</div>
+
+            <h2 class="section-heading">
+                Everything Your Business Needs, In One Place.
+            </h2>
+
+            <p>
+                We bring design, technology and marketing together
+                to provide businesses with a convenient and
+                professional digital experience.
+            </p>
+
+            <div class="why-list">
+
+                <div class="why-item">
+                    <div class="why-icon">✦</div>
+                    <div>
+                        <h3>Creative Thinking</h3>
+                        <p>We focus on thoughtful designs and meaningful digital experiences.</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">◇</div>
+                    <div>
+                        <h3>Professional Presentation</h3>
+                        <p>We help your business communicate its value with confidence.</p>
+                    </div>
+                </div>
+
+                <div class="why-item">
+                    <div class="why-icon">↗</div>
+                    <div>
+                        <h3>Complete Digital Support</h3>
+                        <p>Different digital services are available under one roof.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="why-panel">
+            <div class="why-panel-circle"></div>
+            <small>LET'S BUILD SOMETHING GREAT</small>
+            <h3>Your Business Deserves A Strong Digital Presence.</h3>
+            <p>
+                Let's discuss your ideas and find the right
+                digital solution for your business.
+            </p>
+            <a href="#contact" class="btn btn-white">Start Your Project ↗</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section packages-section" id="packages">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">OUR PACKAGES</div>
+            <h2 class="section-heading">Solutions For Every Business</h2>
+            <p class="section-description">
+                Choose a service category and contact us for a
+                package tailored to your business requirements.
+            </p>
+        </div>
+
+        <div class="packages-grid">
+
+            <div class="package-card">
+                <h3>Starter Package</h3>
+                <p>For individuals and small businesses starting their digital journey.</p>
+                <div class="package-price">Custom Quote <small>/ based on requirements</small></div>
+
+                <ul>
+                    <li>Basic digital presence</li>
+                    <li>Creative design solutions</li>
+                    <li>Business branding support</li>
+                    <li>Project consultation</li>
+                    <li>Personalized requirements</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+
+            <div class="package-card featured">
+                <div class="package-badge">POPULAR CHOICE</div>
+                <h3>Business Package</h3>
+                <p>For businesses looking for a stronger and more professional identity.</p>
+                <div class="package-price">Custom Quote <small>/ based on requirements</small></div>
+
+                <ul>
+                    <li>Professional website solutions</li>
+                    <li>Business portfolio</li>
+                    <li>Branding and graphic design</li>
+                    <li>Social media design</li>
+                    <li>Digital presence support</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-primary">Get Started</a>
+            </div>
+
+            <div class="package-card">
+                <h3>Premium Package</h3>
+                <p>For businesses requiring multiple creative and digital services.</p>
+                <div class="package-price">Custom Quote <small>/ based on requirements</small></div>
+
+                <ul>
+                    <li>Advanced website solutions</li>
+                    <li>Complete branding support</li>
+                    <li>Digital marketing services</li>
+                    <li>Social media solutions</li>
+                    <li>Customized service combination</li>
+                </ul>
+
+                <a href="#contact" class="btn btn-outline">Get Started</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="section" id="portfolio">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">OUR PORTFOLIO</div>
+            <h2 class="section-heading">Creative Work & Projects</h2>
+            <p class="section-description">
+                Explore the types of digital and creative projects
+                that can be presented in our portfolio.
+            </p>
+        </div>
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-card">
+                <div class="portfolio-image dark">
+                    <div class="portfolio-demo dark-demo">
+                        <div class="demo-top">REAL ESTATE BRAND</div>
+                        <div>
+                            <div class="demo-heading">Find Your Perfect Property.</div>
+                            <div class="demo-line"></div>
+                        </div>
+                        <div class="demo-top">WEBSITE DESIGN CONCEPT</div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Real Estate Website</h3>
+                    <p>Website Design & Development</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image light">
+                    <div class="portfolio-demo">
+                        <div class="demo-top">BRAND IDENTITY CONCEPT</div>
+                        <div>
+                            <div class="demo-heading">Your Brand. Your Identity.</div>
+                            <div class="demo-line"></div>
+                        </div>
+                        <div class="demo-top">LOGO & BRANDING</div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Brand Identity Design</h3>
+                    <p>Logo & Graphic Design</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="portfolio-image blue">
+                    <div class="portfolio-demo">
+                        <div class="demo-top">BUSINESS PROFILE</div>
+                        <div>
+                            <div class="demo-heading">Professional Digital Presence.</div>
+                            <div class="demo-line"></div>
+                        </div>
+                        <div class="demo-top">BUSINESS PORTFOLIO</div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <h3>Business Portfolio</h3>
+                    <p>Website & Digital Profile</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- OUR PROCESS -->
+<section class="section process-section">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">HOW WE WORK</div>
+            <h2 class="section-heading">Our Simple Working Process</h2>
+            <p class="section-description">
+                A clear process to understand your needs
+                and turn your ideas into a finished project.
+            </p>
+        </div>
+
+        <div class="process-grid">
+
+            <div class="process-card">
+                <div class="process-number">01</div>
+                <h3>Understand</h3>
+                <p>We discuss your business, goals and project requirements.</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">02</div>
+                <h3>Plan & Design</h3>
+                <p>We prepare the creative direction and project plan.</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">03</div>
+                <h3>Develop</h3>
+                <p>We work on the design and development of your project.</p>
+            </div>
+
+            <div class="process-card">
+                <div class="process-number">04</div>
+                <h3>Deliver</h3>
+                <p>We present the completed work according to the agreed scope.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">WHO WE SERVE</div>
+            <h2 class="section-heading">Industries We Work With</h2>
+            <p class="section-description">
+                Digital and creative solutions for different
+                business types and professional industries.
+            </p>
+        </div>
+
+        <div class="industries-grid">
+
+            <div class="industry-card">
+                <span>⌂</span>
+                <h3>Real Estate</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>⚕</span>
+                <h3>Healthcare</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>▣</span>
+                <h3>Education</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>◇</span>
+                <h3>Retail & Shopping</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>▤</span>
+                <h3>Restaurants</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>⚖</span>
+                <h3>Legal Services</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>⌘</span>
+                <h3>Professional Services</h3>
+            </div>
+
+            <div class="industry-card">
+                <span>✦</span>
+                <h3>Small Businesses</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-box">
+            <h2>Have A Project In Mind?</h2>
+            <p>
+                Whether you need a website, branding or digital
+                marketing support, let's discuss how we can help
+                your business move forward.
+            </p>
+            <a href="#contact" class="btn btn-white">Let's Discuss Your Project ↗</a>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section contact-section" id="contact">
+    <div class="container">
+
+        <div class="section-top">
+            <div class="section-label">GET IN TOUCH</div>
+            <h2 class="section-heading">Let's Talk About Your Project</h2>
+            <p class="section-description">
+                Tell us about your business and the services
+                you are looking for. We would be happy to discuss
+                your project requirements.
+            </p>
+        </div>
+
+        <div class="contact-grid">
+
+            <div class="contact-info">
+                <h3 style="font-size:19px;margin-bottom:12px;">Contact Information</h3>
+
+                <p>
+                    Reach out to HS Tech Solutions for website design,
+                    branding, graphic design and digital solutions.
+                </p>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">✉</div>
+                    <div>
+                        <h3>Email Address</h3>
+                        <a href="mailto:hstechsolutionn@gmail.com">
+                            hstechsolutionn@gmail.com
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">⌖</div>
+                    <div>
+                        <h3>Location</h3>
+                        <p>Karachi, Pakistan</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-detail-icon">◷</div>
+                    <div>
+                        <h3>Business Enquiries</h3>
+                        <p>Contact us to discuss your project.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+    <h3>Send Us A Message</h3>
+    <p>Fill in the details below to get in touch with us.</p>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter phone number">
+        </div>
+
+        <div class="form-group">
+            <label for="service">Select Service</label>
+            <select id="service" name="service" required>
+                <option value="">Choose a service</option>
+                <option>Website Design & Development</option>
+                <option>Business Portfolio Website</option>
+                <option>Logo Design</option>
+                <option>Business Card Design</option>
+                <option>Graphic Design</option>
+                <option>Branding</option>
+                <option>Social Media Design</option>
+                <option>Social Media Marketing</option>
+                <option>Digital Marketing</option>
+                <option>Google Business Profile</option>
+                <option>QR Code Design</option>
+                <option>Digital Visiting Card</option>
+                <option>Multiple Services</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="message">Your Message</label>
+        <textarea id="message" name="message"
+                  placeholder="Tell us about your project..." required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Send Enquiry ↗
+    </button>
+</form>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+                <a href="#home" class="logo">
+                    <div class="logo-mark">HS</div>
+                    <span>
+                        HS TECH SOLUTIONS
+                        <small>DIGITAL SOLUTIONS</small>
+                    </span>
+                </a>
+
+                <p>
+                    Creative and professional digital solutions
+                    to help businesses build a strong identity
+                    and establish their online presence.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="#services">Web Development</a></li>
+                    <li><a href="#services">Logo & Branding</a></li>
+                    <li><a href="#services">Graphic Design</a></li>
+                    <li><a href="#services">Digital Marketing</a></li>
+                    <li><a href="#services">QR Code Design</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:hstechsolutionn@gmail.com">Email Us</a></li>
+                    <li><a href="#contact">Contact Form</a></li>
+                    <li><a href="#contact">Karachi, Pakistan</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="year"></span> HS Tech Solutions. All Rights Reserved.</p>
+            <p>Creative Ideas. Professional Results.</p>
+        </div>
+
+    </div>
+</footer>
+
+<!-- WHATSAPP BUTTON -->
+<a
+    href="https://wa.me/923099042692"
+    class="whatsapp-float"
+    target="_blank"
+    rel="noopener"
+    aria-label="Contact us on WhatsApp"
+>W</a>
+
+<script>
+/* MOBILE MENU */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function() {
+    navLinks.classList.toggle("show");
+    menuToggle.textContent =
+        navLinks.classList.contains("show") ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+});
+
+/* FOOTER YEAR */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+ 
+
+/* CONTACT FORM - HS TECH SOLUTIONS */
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+            const formData = {
+                name: contactForm.elements.name.value.trim(),
+                email: contactForm.elements.email.value.trim(),
+                phone: contactForm.elements.phone.value.trim(),
+                service: contactForm.elements.service.value,
+                message: contactForm.elements.message.value.trim()
+            };
+
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(formData)
+            });
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(result.message || "Your enquiry could not be sent. Please try again.");
+            }
+
+            alert(result.message || "Your enquiry has been sent successfully!");
+            contactForm.reset();
+        } catch (error) {
+            alert(error.message || "Unable to send your enquiry. Please try again.");
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = originalText;
+        }
+    });
+}
+
+</script>
+
+</body>
+</html>
