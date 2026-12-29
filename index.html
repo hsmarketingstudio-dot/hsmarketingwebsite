@@ -522,6 +522,14 @@ header {
     gap: 19px;
 }
 
+.services-loading {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+    font-size: 14px;
+}
+
 .service-card {
     padding: 28px 24px;
     background: white;
@@ -1524,128 +1532,8 @@ footer {
             </p>
         </div>
 
-        <div class="services-grid">
-
-            <div class="service-card">
-                <div class="service-icon">⌘</div>
-                <h3>Website Design & Development</h3>
-                <p>
-                    Modern, responsive and professional websites
-                    designed to represent your business online.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">▣</div>
-                <h3>Business Portfolio Website</h3>
-                <p>
-                    Showcase your company, services, achievements
-                    and business information professionally.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">✦</div>
-                <h3>Logo Design</h3>
-                <p>
-                    Distinctive logo concepts that give your
-                    business a recognizable visual identity.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">▤</div>
-                <h3>Business Card Design</h3>
-                <p>
-                    Professional business cards that help you
-                    make a memorable first impression.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">✎</div>
-                <h3>Graphic Design</h3>
-                <p>
-                    Creative graphics, promotional designs,
-                    marketing materials and visual content.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">◈</div>
-                <h3>Branding & Brand Identity</h3>
-                <p>
-                    Consistent brand visuals, colours and
-                    design elements for your business.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">▧</div>
-                <h3>Social Media Design</h3>
-                <p>
-                    Attractive social media posts, banners,
-                    covers and promotional creatives.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">◎</div>
-                <h3>Social Media Marketing</h3>
-                <p>
-                    Strategic social media support to improve
-                    your brand presence and audience engagement.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">↗</div>
-                <h3>Digital Marketing</h3>
-                <p>
-                    Digital marketing solutions to help businesses
-                    reach their target audiences online.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">⌖</div>
-                <h3>Google Business Profile</h3>
-                <p>
-                    Business profile setup and presentation
-                    to improve your visibility on Google.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">▦</div>
-                <h3>QR Code Design</h3>
-                <p>
-                    Custom QR code designs for business cards,
-                    websites, promotions and digital access.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
-            <div class="service-card">
-                <div class="service-icon">▣</div>
-                <h3>Digital Visiting Card</h3>
-                <p>
-                    Smart digital profiles with your contact
-                    information, portfolio and social links.
-                </p>
-                <a href="#contact" class="service-link">Discuss Project →</a>
-            </div>
-
+        <div class="services-grid" id="servicesGrid">
+            <p class="services-loading">Loading services...</p>
         </div>
     </div>
 </section>
@@ -2151,12 +2039,64 @@ footer {
     aria-label="Contact us on WhatsApp"
 >W</a>
 
-<script>
+
+<script type="module">
+import { supabase } from "./lib/supabase.js";
+
+/* LOAD WEBSITE CONTENT FROM ADMIN PANEL */
+async function loadSiteContent() {
+    try {
+        const { data, error } = await supabase
+            .from("site_content")
+            .select("section, title, description");
+
+        if (error) throw error;
+
+        const content = {};
+        data.forEach(item => {
+            content[item.section] = item;
+        });
+
+        if (content.hero) {
+            const heading = document.querySelector(".hero h1");
+            const description = document.querySelector(".hero-text");
+
+            if (heading) heading.textContent = content.hero.title;
+            if (description) description.textContent = content.hero.description;
+        }
+
+        if (content.about) {
+            const heading = document.querySelector(".about-content .section-heading");
+            const description = document.querySelector(".about-content > p");
+
+            if (heading) heading.textContent = content.about.title;
+            if (description) description.textContent = content.about.description;
+        }
+
+        if (content.contact) {
+            const heading = document.querySelector(".contact-section .section-heading");
+            const description = document.querySelector(".contact-info > p");
+
+            if (heading) heading.textContent = content.contact.title;
+
+            if (description) {
+                description.textContent = content.contact.description;
+                description.style.whiteSpace = "pre-line";
+            }
+        }
+
+    } catch (error) {
+        console.error("Website content loading error:", error);
+    }
+}
+
+loadSiteContent();
+
 /* MOBILE MENU */
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", function() {
+menuToggle?.addEventListener("click", function() {
     navLinks.classList.toggle("show");
     menuToggle.textContent =
         navLinks.classList.contains("show") ? "×" : "☰";
@@ -2173,17 +2113,361 @@ document.querySelectorAll(".nav-links a").forEach(function(link) {
 document.getElementById("year").textContent =
     new Date().getFullYear();
 
- 
+/* LOAD SERVICES FROM SUPABASE */
+const servicesGrid = document.getElementById("servicesGrid");
+
+async function loadServices() {
+    if (!servicesGrid) return;
+
+    try {
+        const { data, error } = await supabase
+            .from("services")
+            .select("id, title, description, image_url, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        servicesGrid.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            servicesGrid.innerHTML =
+                '<p class="services-loading">Our services will be listed here soon.</p>';
+            return;
+        }
+
+        data.forEach(function(service) {
+            const card = document.createElement("article");
+            card.className = "service-card";
+
+            const icon = document.createElement("div");
+            icon.className = "service-icon";
+            icon.textContent = "✦";
+
+            const heading = document.createElement("h3");
+            heading.textContent = service.title || "Our Service";
+
+            const description = document.createElement("p");
+            description.textContent = service.description || "";
+
+            card.appendChild(icon);
+
+            if (service.image_url) {
+                const image = document.createElement("img");
+                image.src = service.image_url;
+                image.alt = service.title || "Service image";
+                image.loading = "lazy";
+                image.style.width = "100%";
+                image.style.height = "150px";
+                image.style.objectFit = "cover";
+                image.style.borderRadius = "7px";
+                image.style.marginBottom = "16px";
+                card.appendChild(image);
+            }
+
+            card.appendChild(heading);
+            card.appendChild(description);
+
+            const link = document.createElement("a");
+            link.href = "#contact";
+            link.className = "service-link";
+            link.textContent = "Discuss Project →";
+            card.appendChild(link);
+
+            servicesGrid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Services loading error:", error);
+        servicesGrid.innerHTML =
+            '<p class="services-loading">Services could not be loaded. Please refresh the page.</p>';
+    }
+}
+
+loadServices();
+
+/* GALLERY DESIGN */
+const galleryStyle = document.createElement("style");
+
+galleryStyle.textContent = `
+    .gallery-section {
+        background: var(--offwhite);
+    }
+
+   .gallery-section {
+    background: #f8f7f4;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e9e5df;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 250px;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.gallery-card:hover img {
+    transform: scale(1.06);
+}
+
+.gallery-caption {
+    padding: 17px 18px;
+    color: #49382c;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .gallery-card img {
+        height: 230px;
+    }
+}
+
+    .gallery-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+        transition: .3s ease;
+    }
+
+    .gallery-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow);
+    }
+
+    .gallery-card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        display: block;
+    }
+
+    .gallery-caption {
+        padding: 17px 19px 5px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .gallery-date {
+        padding: 5px 19px 16px;
+        font-size: 11px;
+        color: var(--muted);
+    }
+
+    @media(max-width: 760px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+`;
+
+document.head.appendChild(galleryStyle);
+
+/* ADD GALLERY NAVIGATION LINK */
+const portfolioNavLink = document.querySelector(
+    '.nav-links a[href="#portfolio"]'
+);
+
+if (portfolioNavLink && !document.querySelector('.nav-links a[href="#gallery"]')) {
+    const galleryNavItem = document.createElement("li");
+    const galleryNavLink = document.createElement("a");
+
+    galleryNavLink.href = "#gallery";
+    galleryNavLink.textContent = "Gallery";
+
+    galleryNavItem.appendChild(galleryNavLink);
+    portfolioNavLink.parentElement.after(galleryNavItem);
+
+    galleryNavLink.addEventListener("click", function() {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+    });
+}
+
+/* CREATE GALLERY SECTION AFTER PORTFOLIO */
+const portfolioSection = document.getElementById("portfolio");
+
+if (portfolioSection && !document.getElementById("gallery")) {
+    portfolioSection.insertAdjacentHTML("afterend", `
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-top center">
+                    <div class="section-label">OUR GALLERY</div>
+                    <h2 class="section-heading">Our Work & Creative Moments</h2>
+                    <p class="section-description">
+                        Explore images and creative work from HS Tech Solutions.
+                    </p>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <p class="services-loading">Loading gallery...</p>
+                </div>
+            </div>
+        </section>
+    `);
+}
+
+/* LOAD GALLERY IMAGES FROM SUPABASE */
+const galleryGrid = document.getElementById("galleryGrid");
+
+async function loadGallery() {
+    if (!galleryGrid) return;
+
+    try {
+        const { data, error } = await supabase
+            .from("gallery")
+            .select("id, image_url, caption, created_at")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        galleryGrid.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            galleryGrid.innerHTML =
+                '<p class="services-loading">Gallery images will appear here soon.</p>';
+            return;
+        }
+
+        data.forEach(function(item) {
+            const card = document.createElement("article");
+            card.className = "gallery-card";
+
+            const image = document.createElement("img");
+            image.src = item.image_url;
+            image.alt = item.caption || "HS Tech Solutions Gallery";
+            image.loading = "lazy";
+            image.style.cursor = "pointer";
+
+            image.addEventListener("click", function() {
+                const popup = document.createElement("div");
+
+                Object.assign(popup.style, {
+                    position: "fixed",
+                    inset: "0",
+                    background: "rgba(20, 17, 14, 0.94)",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "25px",
+                    zIndex: "99999",
+                    cursor: "zoom-out"
+                });
+
+                const largeImage = document.createElement("img");
+                largeImage.src = item.image_url;
+                largeImage.alt = image.alt;
+
+                Object.assign(largeImage.style, {
+                    maxWidth: "95%",
+                    maxHeight: "90vh",
+                    objectFit: "contain",
+                    borderRadius: "12px",
+                    cursor: "default"
+                });
+
+                const closeButton = document.createElement("button");
+                closeButton.textContent = "×";
+                closeButton.setAttribute("aria-label", "Close image");
+
+                Object.assign(closeButton.style, {
+                    position: "absolute",
+                    top: "15px",
+                    right: "25px",
+                    fontSize: "42px",
+                    color: "white",
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer"
+                });
+
+                closeButton.addEventListener("click", () => popup.remove());
+                largeImage.addEventListener("click", event => event.stopPropagation());
+                popup.addEventListener("click", () => popup.remove());
+
+                popup.appendChild(largeImage);
+                popup.appendChild(closeButton);
+                document.body.appendChild(popup);
+
+                function closeOnEscape(event) {
+                    if (event.key === "Escape") {
+                        popup.remove();
+                        document.removeEventListener("keydown", closeOnEscape);
+                    }
+                }
+
+                document.addEventListener("keydown", closeOnEscape);
+            });
+
+            const caption = document.createElement("div");
+            caption.className = "gallery-caption";
+            caption.textContent = item.caption || "HS Tech Solutions Project";
+
+            const date = document.createElement("div");
+            date.className = "gallery-date";
+            date.textContent = item.created_at
+                ? new Date(item.created_at).toLocaleDateString()
+                : "";
+
+            card.appendChild(image);
+            card.appendChild(caption);
+            card.appendChild(date);
+
+            galleryGrid.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Gallery loading error:", error);
+        galleryGrid.innerHTML =
+            '<p class="services-loading">Gallery could not be loaded. Please try again later.</p>';
+    }
+}
+
+loadGallery();
 
 /* CONTACT FORM - HS TECH SOLUTIONS */
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", async function (event) {
+    contactForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const submitButton = contactForm.querySelector('button[type="submit"]');
         const originalText = submitButton.textContent;
+
         submitButton.disabled = true;
         submitButton.textContent = "Sending...";
 
@@ -2205,20 +2489,27 @@ if (contactForm) {
             const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                throw new Error(result.message || "Your enquiry could not be sent. Please try again.");
+                throw new Error(
+                    result.message ||
+                    "Your enquiry could not be sent. Please try again."
+                );
             }
 
             alert(result.message || "Your enquiry has been sent successfully!");
             contactForm.reset();
+
         } catch (error) {
-            alert(error.message || "Unable to send your enquiry. Please try again.");
+            alert(
+                error.message ||
+                "Unable to send your enquiry. Please try again."
+            );
+
         } finally {
             submitButton.disabled = false;
             submitButton.textContent = originalText;
         }
     });
 }
-
 </script>
 
 </body>
