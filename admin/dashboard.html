@@ -5,754 +5,493 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HS Tech Solutions | Admin Dashboard</title>
-
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-
-body{
-    font-family:Arial,sans-serif;
-    background:#f4f6fa;
-    color:#263445;
-}
-
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
 .layout{display:flex;min-height:100vh}
-
-.sidebar{
-    width:250px;background:#172b46;color:white;
-    padding:25px 15px;position:fixed;top:0;left:0;
-    bottom:0;overflow-y:auto;z-index:10;
-}
-
+.sidebar{width:250px;background:#172b46;color:white;padding:25px 15px;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:10}
 .brand{padding:10px 12px 30px;border-bottom:1px solid #ffffff20}
-.brand h2{font-size:21px}
-.brand p{color:#aebed1;font-size:12px;margin-top:6px}
-
-.menu-title{
-    font-size:11px;color:#91a4bc;
-    margin:28px 12px 12px;letter-spacing:1px;
-}
-
-.nav-link{
-    display:flex;align-items:center;gap:12px;
-    padding:13px 14px;margin-bottom:5px;
-    color:#dce5f0;text-decoration:none;
-    border-radius:7px;font-size:14px;transition:.2s;
-}
-
+.brand h2{font-size:21px}.brand p{color:#aebed1;font-size:12px;margin-top:6px}
+.menu-title{font-size:11px;color:#91a4bc;margin:28px 12px 12px;letter-spacing:1px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:5px;color:#dce5f0;text-decoration:none;border-radius:7px;font-size:14px;transition:.2s}
 .nav-link:hover,.nav-link.active{background:#29496e;color:white}
 .nav-link span{font-size:19px}
-
-.sidebar-bottom{
-    margin-top:35px;border-top:1px solid #ffffff20;padding-top:15px;
-}
-
-.logout{
-    width:100%;background:#d94343;color:white;
-    padding:12px;border:0;border-radius:7px;
-    cursor:pointer;font-size:14px;
-}
-
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff20;padding-top:15px}
+.logout{width:100%;background:#d94343;color:white;padding:12px;border:0;border-radius:7px;cursor:pointer;font-size:14px}
 .main{margin-left:250px;width:calc(100% - 250px)}
-
-.topbar{
-    background:white;padding:19px 30px;
-    display:flex;justify-content:space-between;
-    align-items:center;box-shadow:0 2px 10px #00000008;
-}
-
+.topbar{background:white;padding:19px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000008}
 .topbar h3{font-size:17px}
-
-.admin-info{
-    display:flex;align-items:center;gap:12px;
-    font-size:13px;color:#65758a;
-}
-
-.avatar{
-    width:38px;height:38px;background:#245b91;
-    color:white;border-radius:50%;display:grid;
-    place-items:center;font-weight:bold;
-}
-
+.admin-info{display:flex;align-items:center;gap:12px;font-size:13px;color:#65758a}
+.avatar{width:38px;height:38px;background:#245b91;color:white;border-radius:50%;display:grid;place-items:center;font-weight:bold}
 .content{padding:30px;max-width:1600px;margin:auto}
-
-.welcome{
-    display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:27px;
-    flex-wrap:wrap;gap:15px;
-}
-
+.welcome{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px;flex-wrap:wrap;gap:15px}
 .welcome h1{font-size:27px;margin-bottom:8px}
 .welcome p{color:#7a8797;font-size:14px}
-
-.date-box{
-    background:white;padding:12px 18px;
-    border:1px solid #e6eaf0;border-radius:8px;
-    color:#53657b;font-size:13px;
-}
-
-.stats{
-    display:grid;grid-template-columns:repeat(4,1fr);
-    gap:18px;margin-bottom:25px;
-}
-
-.stat-card{
-    background:white;border:1px solid #e8edf3;
-    border-radius:10px;padding:22px;
-    box-shadow:0 3px 12px #00000005;
-}
-
-.stat-top{
-    display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:20px;
-}
-
-.stat-icon{
-    width:43px;height:43px;display:grid;
-    place-items:center;border-radius:9px;
-    background:#edf4fc;font-size:21px;
-}
-
+.date-box{background:white;padding:12px 18px;border:1px solid #e6eaf0;border-radius:8px;color:#53657b;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
+.stat-card{background:white;border:1px solid #e8edf3;border-radius:10px;padding:22px;box-shadow:0 3px 12px #00000005}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.stat-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:9px;background:#edf4fc;font-size:21px}
 .stat-card h2{font-size:27px;margin-bottom:7px}
 .stat-card p{color:#778598;font-size:13px}
 .stat-note{color:#245b91;font-size:11px;margin-top:8px}
-
-.dashboard-grid{
-    display:grid;grid-template-columns:1.5fr 1fr;
-    gap:20px;margin-bottom:22px;
-}
-
-.panel{
-    background:white;border:1px solid #e8edf3;
-    border-radius:10px;padding:23px;
-    box-shadow:0 3px 12px #00000005;
-}
-
-.panel-header{
-    display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:23px;gap:10px;
-}
-
+.dashboard-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-bottom:22px}
+.panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:23px;box-shadow:0 3px 12px #00000005}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:10px;flex-wrap:wrap}
 .panel-header h3{font-size:16px}
 .panel-header span{color:#8591a1;font-size:12px}
-
-.chart-area{
-    min-height:215px;display:flex;align-items:center;
-    justify-content:center;border-top:1px solid #f0f2f5;
-    color:#8a96a6;font-size:13px;text-align:center;padding:20px;
-}
-
-.quick-actions{
-    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
-}
-
-.action{
-    display:block;padding:18px 12px;text-align:center;
-    text-decoration:none;color:#263445;background:#f7f9fc;
-    border:1px solid #edf0f4;border-radius:8px;transition:.2s;
-}
-
+.chart-area{min-height:215px;display:flex;align-items:center;justify-content:center;border-top:1px solid #f0f2f5;color:#8a96a6;font-size:13px;text-align:center;padding:20px}
+.quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.action{display:block;padding:18px 12px;text-align:center;text-decoration:none;color:#263445;background:#f7f9fc;border:1px solid #edf0f4;border-radius:8px;transition:.2s}
 .action:hover{background:#edf4fc;border-color:#245b91}
 .action div{font-size:25px;margin-bottom:9px}
 .action p{font-size:12px;font-weight:bold}
-
-.table-panel{
-    background:white;border:1px solid #e8edf3;
-    border-radius:10px;padding:23px;margin-bottom:22px;
-}
-
-.empty-state{
-    text-align:center;padding:35px;
-    color:#8490a0;font-size:13px;
-}
-
+.table-panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:23px;margin-bottom:22px}
+.empty-state{text-align:center;padding:35px;color:#8490a0;font-size:13px}
 .status-list{display:flex;flex-direction:column;gap:17px}
-.status-item{
-    display:flex;justify-content:space-between;
-    gap:10px;font-size:13px;
-}
-
+.status-item{display:flex;justify-content:space-between;gap:10px;font-size:13px}
 .online{color:#16834b;font-weight:bold}
 .status-error{color:#d94343;font-weight:bold}
-
-footer{
-    text-align:center;padding:25px;
-    color:#8995a4;font-size:12px;
-}
-
-.mobile-menu{
-    display:none;background:#245b91;color:white;
-    border:0;padding:9px 13px;border-radius:6px;cursor:pointer;
-}
-
-.recent-image{
-    border:1px solid #e8edf3;border-radius:9px;
-    overflow:hidden;background:white;min-width:0;
-}
-
-.recent-image img{
-    width:100%;height:125px;object-fit:cover;display:block;
-}
-
+footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
+.mobile-menu{display:none;background:#245b91;color:white;border:0;padding:9px 13px;border-radius:6px;cursor:pointer}
+.recent-image{border:1px solid #e8edf3;border-radius:9px;overflow:hidden;background:white;min-width:0}
+.recent-image img{width:100%;height:125px;object-fit:cover;display:block}
 .recent-image-info{padding:11px}
-.recent-image-info p{
-    font-size:13px;font-weight:bold;color:#263445;
-    margin-bottom:6px;overflow-wrap:anywhere;
-}
+.recent-image-info p{font-size:13px;font-weight:bold;color:#263445;margin-bottom:6px;overflow-wrap:anywhere}
 .recent-image-info small{font-size:11px;color:#8490a0}
-
 .activity-list{display:flex;flex-direction:column;gap:12px}
-
-.activity-item{
-    padding:15px;background:#f7f9fc;
-    border:1px solid #edf0f4;border-radius:8px;
-    border-left:4px solid #245b91;
-}
-
-.activity-item strong{
-    display:block;font-size:14px;margin-bottom:6px;
-}
-
+.activity-item{padding:15px;background:#f7f9fc;border:1px solid #edf0f4;border-radius:8px;border-left:4px solid #245b91}
+.activity-item strong{display:block;font-size:14px;margin-bottom:6px}
 .activity-item p{font-size:12px;color:#778598;margin-bottom:7px}
 .activity-item small{font-size:11px;color:#8490a0}
-
-.activity-tools{
-    display:flex;align-items:center;gap:12px;
-}
-
-.refresh-btn{
-    background:#245b91;color:white;border:0;
-    padding:9px 14px;border-radius:6px;
-    font-size:12px;cursor:pointer;
-}
-
+.activity-tools{display:flex;align-items:center;gap:12px}
+.refresh-btn{background:#245b91;color:white;border:0;padding:9px 14px;border-radius:6px;font-size:12px;cursor:pointer}
 .refresh-btn:hover{background:#194875}
 .refresh-btn:disabled{opacity:.6;cursor:not-allowed}
-
-.activity-status{
-    font-size:11px;color:#8490a0;
-}
-
-@media(max-width:1050px){
-    .stats{grid-template-columns:repeat(2,1fr)}
-    .dashboard-grid{grid-template-columns:1fr}
-}
-
+.activity-status{font-size:11px;color:#8490a0}
+.inquiry-list{display:flex;flex-direction:column;gap:13px}
+.inquiry-card{border:1px solid #e8edf3;border-left:4px solid #245b91;border-radius:8px;padding:16px;background:#fff}
+.inquiry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.inquiry-name{font-size:15px;font-weight:bold;color:#263445}
+.inquiry-date{font-size:11px;color:#8490a0;margin-top:5px}
+.inquiry-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:12px;color:#63748a;font-size:12px;overflow-wrap:anywhere}
+.inquiry-service{display:inline-block;background:#edf4fc;color:#245b91;padding:5px 9px;border-radius:5px;font-size:11px;font-weight:bold}
+.inquiry-message{font-size:13px;line-height:1.6;color:#53657b;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}
+.inquiry-status{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff4df;color:#956000;font-weight:bold}
+.inquiry-status.progress{background:#e8f1ff;color:#245b91}
+.inquiry-status.completed{background:#e5f6ec;color:#16834b}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:650px){
-    .sidebar{transform:translateX(-100%);transition:.25s}
-    .sidebar.open{transform:translateX(0)}
-    .main{margin-left:0;width:100%}
-    .topbar{padding:15px}
-    .mobile-menu{display:block}
-    .content{padding:18px}
-    .welcome h1{font-size:23px}
-    .stats{grid-template-columns:1fr 1fr;gap:10px}
-    .stat-card{padding:15px}
-    .stat-card h2{font-size:22px}
-    .admin-info{font-size:11px}
-    .activity-tools{flex-wrap:wrap}
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.topbar{padding:15px}
+.mobile-menu{display:block}
+.content{padding:18px}
+.welcome h1{font-size:23px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{padding:15px}
+.stat-card h2{font-size:22px}
+.admin-info{font-size:11px}
+.activity-tools{flex-wrap:wrap}
 }
-
-@media(max-width:380px){
-    .stats{grid-template-columns:1fr}
-}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
 <div class="layout">
-
 <aside class="sidebar" id="sidebar">
-    <div class="brand">
-        <h2>HS Tech Solutions</h2>
-        <p>Administration Portal</p>
-    </div>
-
-    <p class="menu-title">MAIN MENU</p>
-    <a href="dashboard.html" class="nav-link active"><span>▦</span> Dashboard</a>
-
-    <p class="menu-title">MANAGEMENT</p>
-    <a href="website-management.html" class="nav-link"><span>🌐</span> Website Management</a>
-    <a href="media.html" class="nav-link"><span>🖼️</span> Images & Media</a>
-    <a href="services.html" class="nav-link"><span>⚙️</span> Services</a>
-    <a href="settings.html" class="nav-link"><span>🔐</span> Settings</a>
-
-    <p class="menu-title">ACCOUNT</p>
-    <div class="sidebar-bottom">
-        <button class="logout" id="logoutBtn">↪ Logout</button>
-    </div>
+<div class="brand"><h2>HS Tech Solutions</h2><p>Administration Portal</p></div>
+<p class="menu-title">MAIN MENU</p>
+<a href="dashboard.html" class="nav-link active"><span>▦</span> Dashboard</a>
+<p class="menu-title">MANAGEMENT</p>
+<a href="website-management.html" class="nav-link"><span>🌐</span> Website Management</a>
+<a href="media.html" class="nav-link"><span>🖼️</span> Images & Media</a>
+<a href="services.html" class="nav-link"><span>⚙️</span> Services</a>
+<a href="settings.html" class="nav-link"><span>🔐</span> Settings</a>
+<p class="menu-title">ACCOUNT</p>
+<div class="sidebar-bottom"><button class="logout" id="logoutBtn">↪ Logout</button></div>
 </aside>
 
 <div class="main">
-
 <header class="topbar">
-    <div style="display:flex;align-items:center;gap:15px">
-        <button class="mobile-menu" id="menuBtn">☰</button>
-        <h3>Admin Dashboard</h3>
-    </div>
-
-    <div class="admin-info">
-        <div>
-            <div id="adminName">Administrator</div>
-            <small>Admin Account</small>
-        </div>
-        <div class="avatar">HS</div>
-    </div>
+<div style="display:flex;align-items:center;gap:15px">
+<button class="mobile-menu" id="menuBtn">☰</button>
+<h3>Admin Dashboard</h3>
+</div>
+<div class="admin-info">
+<div><div id="adminName">Administrator</div><small>Admin Account</small></div>
+<div class="avatar">HS</div>
+</div>
 </header>
 
 <main class="content">
-
 <section class="welcome">
-    <div>
-        <h1 id="greeting">Welcome</h1>
-        <p>Welcome to HS Tech Solutions Administration Portal.</p>
-    </div>
-    <div class="date-box" id="currentDate">Loading date...</div>
+<div><h1 id="greeting">Welcome</h1><p>Welcome to HS Tech Solutions Administration Portal.</p></div>
+<div class="date-box" id="currentDate">Loading date...</div>
 </section>
 
 <section class="stats">
-
-    <div class="stat-card">
-        <div class="stat-top"><p>Website Services</p><div class="stat-icon">⚙️</div></div>
-        <h2 id="servicesCount">Loading...</h2>
-        <p>Service records</p>
-        <div class="stat-note" id="servicesNote">Connecting to database...</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-top"><p>Gallery Images</p><div class="stat-icon">🖼️</div></div>
-        <h2 id="galleryCount">Loading...</h2>
-        <p>Total uploaded images</p>
-        <div class="stat-note" id="galleryNote">Connecting to database...</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-top"><p>Client Inquiries</p><div class="stat-icon">📩</div></div>
-        <h2>—</h2>
-        <p>Total inquiries received</p>
-        <div class="stat-note">Not connected</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-top"><p>Active Projects</p><div class="stat-icon">📁</div></div>
-        <h2>—</h2>
-        <p>Projects in progress</p>
-        <div class="stat-note">Not connected</div>
-    </div>
-
-    <div class="stat-card">
-        <div class="stat-top"><p>Completed Orders</p><div class="stat-icon">✓</div></div>
-        <h2>—</h2>
-        <p>Successfully completed</p>
-        <div class="stat-note">Not connected</div>
-    </div>
-
+<div class="stat-card">
+<div class="stat-top"><p>Website Services</p><div class="stat-icon">⚙️</div></div>
+<h2 id="servicesCount">Loading...</h2><p>Service records</p>
+<div class="stat-note" id="servicesNote">Connecting to database...</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><p>Gallery Images</p><div class="stat-icon">🖼️</div></div>
+<h2 id="galleryCount">Loading...</h2><p>Total uploaded images</p>
+<div class="stat-note" id="galleryNote">Connecting to database...</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><p>Client Inquiries</p><div class="stat-icon">📩</div></div>
+<h2 id="inquiriesCount">Loading...</h2><p>Total inquiries received</p>
+<div class="stat-note" id="inquiriesNote">Connecting to database...</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><p>Active Projects</p><div class="stat-icon">📁</div></div>
+<h2>—</h2><p>Projects in progress</p><div class="stat-note">Not connected</div>
+</div>
+<div class="stat-card">
+<div class="stat-top"><p>Completed Orders</p><div class="stat-icon">✓</div></div>
+<h2>—</h2><p>Successfully completed</p><div class="stat-note">Not connected</div>
+</div>
 </section>
 
 <section class="dashboard-grid">
-
-    <div class="panel">
-        <div class="panel-header">
-            <h3>Business Analytics</h3>
-            <span>Overview</span>
-        </div>
-        <div class="chart-area">
-            Business analytics will appear here after business records are connected.
-        </div>
-    </div>
-
-    <div class="panel">
-        <div class="panel-header">
-            <h3>Quick Actions</h3>
-            <span>Management shortcuts</span>
-        </div>
-
-        <div class="quick-actions">
-            <a href="website-management.html" class="action"><div>🌐</div><p>Manage Website</p></a>
-            <a href="media.html" class="action"><div>🖼️</div><p>Upload Media</p></a>
-            <a href="services.html" class="action"><div>⚙️</div><p>Manage Services</p></a>
-            <a href="settings.html" class="action"><div>🔐</div><p>Site Settings</p></a>
-        </div>
-    </div>
-
+<div class="panel">
+<div class="panel-header"><h3>Business Analytics</h3><span>Overview</span></div>
+<div class="chart-area">Business analytics will appear here after business records are connected.</div>
+</div>
+<div class="panel">
+<div class="panel-header"><h3>Quick Actions</h3><span>Management shortcuts</span></div>
+<div class="quick-actions">
+<a href="website-management.html" class="action"><div>🌐</div><p>Manage Website</p></a>
+<a href="media.html" class="action"><div>🖼️</div><p>Upload Media</p></a>
+<a href="services.html" class="action"><div>⚙️</div><p>Manage Services</p></a>
+<a href="settings.html" class="action"><div>🔐</div><p>Site Settings</p></a>
+</div>
+</div>
 </section>
 
 <section class="table-panel">
-    <div class="panel-header">
-        <h3>Recent Gallery Uploads</h3>
-        <a href="media.html" style="color:#245b91;font-size:12px;text-decoration:none;">Manage Media →</a>
-    </div>
-
-    <div id="recentGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;">
-        <p style="color:#8490a0;font-size:13px;">Loading recent uploads...</p>
-    </div>
+<div class="panel-header">
+<div><h3>Recent Client Inquiries</h3><span id="inquiryCountLabel">Loading enquiries...</span></div>
+<div class="activity-tools">
+<span class="activity-status" id="inquiryStatus">Connecting...</span>
+<button class="refresh-btn" id="refreshInquiriesBtn">↻ Refresh</button>
+</div>
+</div>
+<div id="recentInquiries" class="empty-state">Loading client inquiries...</div>
 </section>
 
 <section class="table-panel">
+<div class="panel-header">
+<h3>Recent Gallery Uploads</h3>
+<a href="media.html" style="color:#245b91;font-size:12px;text-decoration:none;">Manage Media →</a>
+</div>
+<div id="recentGallery" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:15px;">
+<p style="color:#8490a0;font-size:13px;">Loading recent uploads...</p>
+</div>
+</section>
 
-    <div class="panel-header">
-        <div>
-            <h3>Recent Activity</h3>
-            <span id="activityCount">Loading activity...</span>
-        </div>
-
-        <div class="activity-tools">
-            <span class="activity-status" id="activityStatus">Checking...</span>
-            <button class="refresh-btn" id="refreshActivityBtn">↻ Refresh</button>
-        </div>
-    </div>
-
-    <div id="recentActivity" class="empty-state">
-        Loading recent activity...
-    </div>
-
+<section class="table-panel">
+<div class="panel-header">
+<div><h3>Recent Activity</h3><span id="activityCount">Loading activity...</span></div>
+<div class="activity-tools">
+<span class="activity-status" id="activityStatus">Checking...</span>
+<button class="refresh-btn" id="refreshActivityBtn">↻ Refresh</button>
+</div>
+</div>
+<div id="recentActivity" class="empty-state">Loading recent activity...</div>
 </section>
 
 <section class="panel">
-    <div class="panel-header">
-        <h3>System Status</h3>
-        <span>Administration</span>
-    </div>
-
-    <div class="status-list">
-        <div class="status-item">
-            <span>Admin Authentication</span>
-            <span class="online" id="authStatus">Checking...</span>
-        </div>
-        <div class="status-item">
-            <span>Admin Account</span>
-            <span id="adminEmail">Checking...</span>
-        </div>
-        <div class="status-item">
-            <span>Dashboard Interface</span>
-            <span class="online">Loaded</span>
-        </div>
-        <div class="status-item">
-            <span>Services Database</span>
-            <span id="databaseStatus">Checking...</span>
-        </div>
-        <div class="status-item">
-            <span>Gallery Database</span>
-            <span id="galleryDatabaseStatus">Checking...</span>
-        </div>
-    </div>
+<div class="panel-header"><h3>System Status</h3><span>Administration</span></div>
+<div class="status-list">
+<div class="status-item"><span>Admin Authentication</span><span class="online" id="authStatus">Checking...</span></div>
+<div class="status-item"><span>Admin Account</span><span id="adminEmail">Checking...</span></div>
+<div class="status-item"><span>Dashboard Interface</span><span class="online">Loaded</span></div>
+<div class="status-item"><span>Services Database</span><span id="databaseStatus">Checking...</span></div>
+<div class="status-item"><span>Gallery Database</span><span id="galleryDatabaseStatus">Checking...</span></div>
+<div class="status-item"><span>Inquiries Database</span><span id="inquiriesDatabaseStatus">Checking...</span></div>
+</div>
 </section>
-
 </main>
-
 <footer>© 2026 HS Tech Solutions. All Rights Reserved.</footer>
-
 </div>
 </div>
 
 <script type="module">
-
 import { supabase } from '../lib/supabase.js';
 
-// DATE AND GREETING
-
 function updateDate(){
-    const now = new Date();
-
-    document.getElementById('currentDate').textContent =
-        now.toLocaleDateString('en-US',{
-            weekday:'long',
-            day:'numeric',
-            month:'long',
-            year:'numeric'
-        });
-
-    const hour = now.getHours();
-
-    let greeting = 'Good Evening';
-
-    if(hour < 12) greeting = 'Good Morning';
-    else if(hour < 17) greeting = 'Good Afternoon';
-
-    document.getElementById('greeting').textContent = greeting;
+const now=new Date();
+document.getElementById('currentDate').textContent=now.toLocaleDateString('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const hour=now.getHours();
+document.getElementById('greeting').textContent=hour<12?'Good Morning':hour<17?'Good Afternoon':'Good Evening';
 }
-
 updateDate();
 
-// MOBILE MENU
-
 document.getElementById('menuBtn').addEventListener('click',()=>{
-    document.getElementById('sidebar').classList.toggle('open');
+document.getElementById('sidebar').classList.toggle('open');
 });
 
-// AUTHENTICATION
+const {data:{session},error:authError}=await supabase.auth.getSession();
 
-const {
-    data:{session},
-    error:authError
-} = await supabase.auth.getSession();
-
-if(authError || !session){
-    window.location.replace('index.html');
+if(authError||!session){
+window.location.replace('index.html');
 }else{
-    document.getElementById('adminEmail').textContent =
-        session.user.email || 'Admin';
-
-    document.getElementById('adminName').textContent =
-        (session.user.email || 'Administrator').split('@')[0];
-
-    document.getElementById('authStatus').textContent =
-        'Authenticated';
+document.getElementById('adminEmail').textContent=session.user.email||'Admin';
+document.getElementById('adminName').textContent=(session.user.email||'Administrator').split('@')[0];
+document.getElementById('authStatus').textContent='Authenticated';
 }
-
-// LOAD SERVICES COUNT
 
 async function loadServicesCount(){
-
-    const countElement = document.getElementById('servicesCount');
-    const noteElement = document.getElementById('servicesNote');
-    const databaseStatus = document.getElementById('databaseStatus');
-
-    const {count,error} = await supabase
-        .from('services')
-        .select('id',{count:'exact',head:true});
-
-    if(error){
-        console.error('Services count error:',error);
-        countElement.textContent = 'Error';
-        noteElement.textContent = 'Unable to load services';
-        databaseStatus.textContent = 'Connection issue';
-        databaseStatus.className = 'status-error';
-        return;
-    }
-
-    countElement.textContent = count ?? 0;
-    noteElement.textContent = 'Live database records';
-    databaseStatus.textContent = 'Connected';
-    databaseStatus.className = 'online';
+const countElement=document.getElementById('servicesCount');
+const noteElement=document.getElementById('servicesNote');
+const status=document.getElementById('databaseStatus');
+const {count,error}=await supabase.from('services').select('id',{count:'exact',head:true});
+if(error){
+console.error('Services count error:',error);
+countElement.textContent='Error';noteElement.textContent='Unable to load services';
+status.textContent='Connection issue';status.className='status-error';return;
 }
-
-// LOAD GALLERY COUNT
+countElement.textContent=count??0;noteElement.textContent='Live database records';
+status.textContent='Connected';status.className='online';
+}
 
 async function loadGalleryCount(){
-
-    const countElement = document.getElementById('galleryCount');
-    const noteElement = document.getElementById('galleryNote');
-    const databaseStatus = document.getElementById('galleryDatabaseStatus');
-
-    const {count,error} = await supabase
-        .from('gallery')
-        .select('id',{count:'exact',head:true});
-
-    if(error){
-        console.error('Gallery count error:',error);
-        countElement.textContent = 'Error';
-        noteElement.textContent = 'Unable to load images';
-        databaseStatus.textContent = 'Connection issue';
-        databaseStatus.className = 'status-error';
-        return;
-    }
-
-    countElement.textContent = count ?? 0;
-    noteElement.textContent = 'Live database records';
-    databaseStatus.textContent = 'Connected';
-    databaseStatus.className = 'online';
+const countElement=document.getElementById('galleryCount');
+const noteElement=document.getElementById('galleryNote');
+const status=document.getElementById('galleryDatabaseStatus');
+const {count,error}=await supabase.from('gallery').select('id',{count:'exact',head:true});
+if(error){
+console.error('Gallery count error:',error);
+countElement.textContent='Error';noteElement.textContent='Unable to load images';
+status.textContent='Connection issue';status.className='status-error';return;
+}
+countElement.textContent=count??0;noteElement.textContent='Live database records';
+status.textContent='Connected';status.className='online';
 }
 
-// LOAD RECENT GALLERY
+async function loadInquiryCount(){
+const countElement=document.getElementById('inquiriesCount');
+const noteElement=document.getElementById('inquiriesNote');
+const status=document.getElementById('inquiriesDatabaseStatus');
+const {count,error}=await supabase.from('client_inquiries').select('id',{count:'exact',head:true});
+if(error){
+console.error('Inquiry count error:',error);
+countElement.textContent='Error';noteElement.textContent='Unable to load inquiries';
+status.textContent='Connection issue';status.className='status-error';return;
+}
+countElement.textContent=count??0;
+noteElement.textContent='Live database records';
+status.textContent='Connected';status.className='online';
+}
+
+let inquiriesLoading=false;
+async function loadRecentInquiries(){
+if(inquiriesLoading)return;
+inquiriesLoading=true;
+const container=document.getElementById('recentInquiries');
+const countLabel=document.getElementById('inquiryCountLabel');
+const status=document.getElementById('inquiryStatus');
+const button=document.getElementById('refreshInquiriesBtn');
+button.disabled=true;button.textContent='↻ Loading...';
+status.textContent='Updating...';
+
+try{
+const {data,error}=await supabase
+.from('client_inquiries')
+.select('id,name,email,phone,service,message,status,created_at')
+.order('created_at',{ascending:false})
+.limit(5);
+
+if(error)throw error;
+container.innerHTML='';
+container.className='';
+
+if(!data||data.length===0){
+container.className='empty-state';
+container.textContent='No client inquiries received yet.';
+countLabel.textContent='0 recent inquiries';
+status.textContent='Updated just now';
+return;
+}
+
+const list=document.createElement('div');
+list.className='inquiry-list';
+
+data.forEach(item=>{
+const card=document.createElement('article');
+card.className='inquiry-card';
+
+const top=document.createElement('div');
+top.className='inquiry-top';
+
+const identity=document.createElement('div');
+const name=document.createElement('div');
+name.className='inquiry-name';
+name.textContent=item.name||'Unnamed Client';
+
+const date=document.createElement('div');
+date.className='inquiry-date';
+date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
+
+identity.append(name,date);
+
+const badge=document.createElement('span');
+const currentStatus=(item.status||'New').toLowerCase();
+badge.className='inquiry-status'+(currentStatus==='completed'?' completed':currentStatus==='in progress'?' progress':'');
+badge.textContent=item.status||'New';
+top.append(identity,badge);
+
+const meta=document.createElement('div');
+meta.className='inquiry-meta';
+
+const email=document.createElement('span');
+email.textContent='✉ '+(item.email||'No email');
+
+const phone=document.createElement('span');
+phone.textContent='☎ '+(item.phone||'No phone provided');
+
+meta.append(email,phone);
+
+const service=document.createElement('span');
+service.className='inquiry-service';
+service.textContent=item.service||'Service not specified';
+
+const message=document.createElement('p');
+message.className='inquiry-message';
+message.textContent=item.message||'No message provided';
+
+card.append(top,meta,service,message);
+list.appendChild(card);
+});
+
+container.appendChild(list);
+countLabel.textContent='Showing '+data.length+' latest inquiries';
+status.textContent='Last updated: '+new Date().toLocaleTimeString();
+
+}catch(error){
+console.error('Inquiry loading error:',error);
+container.className='empty-state';
+container.textContent='Unable to load inquiries. Check the database permissions and refresh.';
+container.style.color='#d94343';
+countLabel.textContent='Inquiry loading failed';
+status.textContent='Connection issue';
+}finally{
+inquiriesLoading=false;
+button.disabled=false;
+button.textContent='↻ Refresh';
+}
+}
 
 async function loadRecentGallery(){
+const container=document.getElementById('recentGallery');
+const {data,error}=await supabase.from('gallery')
+.select('id,image_url,caption,created_at')
+.order('created_at',{ascending:false}).limit(5);
 
-    const galleryContainer = document.getElementById('recentGallery');
-
-    if(!galleryContainer) return;
-
-    const {data,error} = await supabase
-        .from('gallery')
-        .select('id,image_url,caption,created_at')
-        .order('created_at',{ascending:false})
-        .limit(5);
-
-    if(error){
-        console.error('Recent gallery error:',error);
-        galleryContainer.textContent = 'Unable to load recent uploads.';
-        galleryContainer.style.color = '#d94343';
-        return;
-    }
-
-    galleryContainer.innerHTML = '';
-
-    if(!data || data.length === 0){
-        galleryContainer.textContent = 'No gallery images uploaded yet.';
-        galleryContainer.style.color = '#8490a0';
-        return;
-    }
-
-    data.forEach(item=>{
-
-        const card = document.createElement('div');
-        card.className = 'recent-image';
-
-        const image = document.createElement('img');
-        image.src = item.image_url;
-        image.alt = item.caption || 'Gallery Image';
-        image.loading = 'lazy';
-
-        const info = document.createElement('div');
-        info.className = 'recent-image-info';
-
-        const caption = document.createElement('p');
-        caption.textContent = item.caption || 'Untitled Image';
-
-        const date = document.createElement('small');
-        date.textContent = item.created_at
-            ? new Date(item.created_at).toLocaleDateString()
-            : 'Date unavailable';
-
-        info.appendChild(caption);
-        info.appendChild(date);
-        card.appendChild(image);
-        card.appendChild(info);
-        galleryContainer.appendChild(card);
-    });
+if(error){
+console.error('Recent gallery error:',error);
+container.textContent='Unable to load recent uploads.';
+container.style.color='#d94343';return;
+}
+container.innerHTML='';
+if(!data||data.length===0){
+container.textContent='No gallery images uploaded yet.';
+container.style.color='#8490a0';return;
+}
+data.forEach(item=>{
+const card=document.createElement('div');
+card.className='recent-image';
+const image=document.createElement('img');
+image.src=item.image_url;image.alt=item.caption||'Gallery Image';image.loading='lazy';
+const info=document.createElement('div');info.className='recent-image-info';
+const caption=document.createElement('p');caption.textContent=item.caption||'Untitled Image';
+const date=document.createElement('small');
+date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString():'Date unavailable';
+info.append(caption,date);card.append(image,info);container.appendChild(card);
+});
 }
 
-// LOAD RECENT ADMIN ACTIVITY
-
-let activityLoading = false;
-
+let activityLoading=false;
 async function loadRecentActivity(){
+if(activityLoading)return;
+activityLoading=true;
+const container=document.getElementById('recentActivity');
+const countElement=document.getElementById('activityCount');
+const status=document.getElementById('activityStatus');
+const button=document.getElementById('refreshActivityBtn');
+button.disabled=true;button.textContent='↻ Loading...';status.textContent='Updating activity...';
 
-    if(activityLoading) return;
-
-    activityLoading = true;
-
-    const activityContainer = document.getElementById('recentActivity');
-    const countElement = document.getElementById('activityCount');
-    const statusElement = document.getElementById('activityStatus');
-    const refreshButton = document.getElementById('refreshActivityBtn');
-
-    refreshButton.disabled = true;
-    refreshButton.textContent = '↻ Loading...';
-    statusElement.textContent = 'Updating activity...';
-
-    try{
-
-        const {data,error} = await supabase
-            .from('admin_activity')
-            .select('id,activity,details,created_at')
-            .order('created_at',{ascending:false})
-            .order('id',{ascending:false})
-            .limit(8);
-
-        if(error) throw error;
-
-        activityContainer.innerHTML = '';
-
-        if(!data || data.length === 0){
-
-            activityContainer.textContent = 'No activity recorded yet.';
-            activityContainer.className = 'empty-state';
-            countElement.textContent = '0 activities found';
-            statusElement.textContent = 'Updated just now';
-
-            return;
-        }
-
-        activityContainer.className = '';
-
-        const list = document.createElement('div');
-        list.className = 'activity-list';
-
-        data.forEach(item=>{
-
-            const row = document.createElement('div');
-            row.className = 'activity-item';
-
-            const title = document.createElement('strong');
-            title.textContent = item.activity || 'Admin Activity';
-
-            const details = document.createElement('p');
-            details.textContent = item.details || 'No additional details';
-
-            const date = document.createElement('small');
-
-            date.textContent = item.created_at
-                ? new Date(item.created_at).toLocaleString()
-                : 'Date unavailable';
-
-            row.appendChild(title);
-            row.appendChild(details);
-            row.appendChild(date);
-
-            list.appendChild(row);
-        });
-
-        activityContainer.appendChild(list);
-
-        countElement.textContent =
-            `Showing ${data.length} latest activities`;
-
-        statusElement.textContent =
-            `Last updated: ${new Date().toLocaleTimeString()}`;
-
-    }catch(error){
-
-        console.error('Activity loading error:',error);
-
-        activityContainer.className = 'empty-state';
-        activityContainer.textContent =
-            'Unable to load recent activity. Please refresh.';
-
-        activityContainer.style.color = '#d94343';
-        countElement.textContent = 'Activity loading failed';
-        statusElement.textContent = 'Connection issue';
-
-    }finally{
-
-        activityLoading = false;
-        refreshButton.disabled = false;
-        refreshButton.textContent = '↻ Refresh';
-    }
+try{
+const {data,error}=await supabase.from('admin_activity')
+.select('id,activity,details,created_at')
+.order('created_at',{ascending:false})
+.order('id',{ascending:false}).limit(8);
+if(error)throw error;
+container.innerHTML='';
+if(!data||data.length===0){
+container.textContent='No activity recorded yet.';
+container.className='empty-state';
+countElement.textContent='0 activities found';
+status.textContent='Updated just now';return;
+}
+container.className='';
+const list=document.createElement('div');list.className='activity-list';
+data.forEach(item=>{
+const row=document.createElement('div');row.className='activity-item';
+const title=document.createElement('strong');title.textContent=item.activity||'Admin Activity';
+const details=document.createElement('p');details.textContent=item.details||'No additional details';
+const date=document.createElement('small');date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
+row.append(title,details,date);list.appendChild(row);
+});
+container.appendChild(list);
+countElement.textContent='Showing '+data.length+' latest activities';
+status.textContent='Last updated: '+new Date().toLocaleTimeString();
+}catch(error){
+console.error('Activity loading error:',error);
+container.className='empty-state';
+container.textContent='Unable to load recent activity. Please refresh.';
+container.style.color='#d94343';
+countElement.textContent='Activity loading failed';status.textContent='Connection issue';
+}finally{
+activityLoading=false;button.disabled=false;button.textContent='↻ Refresh';
+}
 }
 
-// MANUAL REFRESH BUTTON
-
-document.getElementById('refreshActivityBtn')
-    .addEventListener('click',loadRecentActivity);
-
-// LOAD DASHBOARD DATA
+document.getElementById('refreshActivityBtn').addEventListener('click',loadRecentActivity);
+document.getElementById('refreshInquiriesBtn').addEventListener('click',async()=>{
+await Promise.all([loadInquiryCount(),loadRecentInquiries()]);
+});
 
 if(session){
+await Promise.all([
+loadServicesCount(),
+loadGalleryCount(),
+loadInquiryCount(),
+loadRecentInquiries(),
+loadRecentGallery(),
+loadRecentActivity()
+]);
 
-    await Promise.all([
-        loadServicesCount(),
-        loadGalleryCount(),
-        loadRecentGallery(),
-        loadRecentActivity()
-    ]);
-
-    // AUTOMATIC REFRESH EVERY 30 SECONDS
-
-    setInterval(()=>{
-        loadServicesCount();
-        loadGalleryCount();
-        loadRecentGallery();
-        loadRecentActivity();
-    },30000);
+setInterval(()=>{
+loadServicesCount();
+loadGalleryCount();
+loadInquiryCount();
+loadRecentInquiries();
+loadRecentGallery();
+loadRecentActivity();
+},30000);
 }
 
-// LOGOUT
-
-document.getElementById('logoutBtn').addEventListener(
-    'click',
-    async()=>{
-        const {error} = await supabase.auth.signOut();
-
-        if(!error){
-            window.location.replace('index.html');
-        }else{
-            alert(error.message);
-        }
-    }
-);
-
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+const {error}=await supabase.auth.signOut();
+if(!error)window.location.replace('index.html');
+else alert(error.message);
+});
 </script>
-
 </body>
 </html>
