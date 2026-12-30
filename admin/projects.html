@@ -1,0 +1,714 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Tech Solutions | Projects Management</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
+.layout{display:flex;min-height:100vh}
+
+.sidebar{
+width:250px;background:#172b46;color:white;padding:25px 15px;
+position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:10
+}
+.brand{padding:10px 12px 30px;border-bottom:1px solid #ffffff20}
+.brand h2{font-size:21px}
+.brand p{color:#aebed1;font-size:12px;margin-top:6px}
+.menu-title{font-size:11px;color:#91a4bc;margin:28px 12px 12px;letter-spacing:1px}
+.nav-link{
+display:flex;align-items:center;gap:12px;padding:13px 14px;
+margin-bottom:5px;color:#dce5f0;text-decoration:none;
+border-radius:7px;font-size:14px;transition:.2s
+}
+.nav-link:hover,.nav-link.active{background:#29496e;color:white}
+.nav-link span{font-size:19px}
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff20;padding-top:15px}
+.logout{
+width:100%;background:#d94343;color:white;padding:12px;
+border:0;border-radius:7px;cursor:pointer;font-size:14px
+}
+
+.main{margin-left:250px;width:calc(100% - 250px)}
+.topbar{
+background:white;padding:19px 30px;display:flex;
+justify-content:space-between;align-items:center;
+box-shadow:0 2px 10px #00000008
+}
+.topbar h3{font-size:17px}
+.admin-info{display:flex;align-items:center;gap:12px;font-size:13px;color:#65758a}
+.avatar{
+width:38px;height:38px;background:#245b91;color:white;
+border-radius:50%;display:grid;place-items:center;font-weight:bold
+}
+.mobile-menu{
+display:none;background:#245b91;color:white;border:0;
+padding:9px 13px;border-radius:6px;cursor:pointer
+}
+
+.content{padding:30px;max-width:1600px;margin:auto}
+.welcome{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:25px;flex-wrap:wrap;gap:15px
+}
+.welcome h1{font-size:27px;margin-bottom:8px}
+.welcome p{color:#7a8797;font-size:14px}
+.date-box{
+background:white;padding:12px 18px;border:1px solid #e6eaf0;
+border-radius:8px;color:#53657b;font-size:13px
+}
+
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:18px;margin-bottom:25px
+}
+.stat-card{
+background:white;border:1px solid #e8edf3;
+border-radius:10px;padding:22px;
+box-shadow:0 3px 12px #00000005
+}
+.stat-top{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:18px
+}
+.stat-icon{
+width:43px;height:43px;display:grid;place-items:center;
+border-radius:9px;background:#edf4fc;font-size:21px
+}
+.stat-card h2{font-size:27px;margin-bottom:7px}
+.stat-card p{color:#778598;font-size:13px}
+
+.panel{
+background:white;border:1px solid #e8edf3;
+border-radius:10px;padding:23px;
+box-shadow:0 3px 12px #00000005;margin-bottom:22px
+}
+.panel-header{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:22px;gap:12px;flex-wrap:wrap
+}
+.panel-header h3{font-size:16px}
+.panel-header span{color:#8591a1;font-size:12px}
+
+.primary-btn{
+background:#245b91;color:white;border:0;padding:11px 17px;
+border-radius:6px;font-size:13px;cursor:pointer
+}
+.primary-btn:hover{background:#194875}
+
+.form-grid{
+display:grid;grid-template-columns:repeat(2,1fr);gap:17px
+}
+.form-group{display:flex;flex-direction:column;gap:8px}
+.form-group.full{grid-column:1/-1}
+.form-group label{font-size:13px;font-weight:bold;color:#53657b}
+.form-group input,.form-group select,.form-group textarea{
+width:100%;padding:12px;border:1px solid #dfe5ed;
+border-radius:6px;font-size:13px;font-family:Arial;
+outline:none;background:white;color:#263445
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+border-color:#245b91
+}
+.form-group textarea{min-height:95px;resize:vertical}
+.form-buttons{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.cancel-btn{
+background:#edf0f4;color:#53657b;border:0;
+padding:11px 17px;border-radius:6px;cursor:pointer
+}
+
+.message{font-size:13px;margin-top:15px;display:none}
+.message.success{display:block;color:#16834b}
+.message.error{display:block;color:#d94343}
+
+.filters{
+display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px
+}
+.filters input,.filters select{
+padding:10px 12px;border:1px solid #dfe5ed;
+border-radius:6px;background:white;font-size:13px;outline:none
+}
+.filters input{flex:1;min-width:180px}
+
+.project-list{display:flex;flex-direction:column;gap:13px}
+.project-card{
+border:1px solid #e8edf3;border-left:4px solid #245b91;
+border-radius:8px;padding:17px;background:white
+}
+.project-top{
+display:flex;justify-content:space-between;
+align-items:flex-start;gap:12px;flex-wrap:wrap
+}
+.project-name{font-size:16px;font-weight:bold;margin-bottom:6px}
+.project-client{font-size:12px;color:#778598}
+.project-description{
+font-size:13px;line-height:1.6;color:#53657b;
+margin:13px 0;overflow-wrap:anywhere
+}
+.project-meta{
+display:flex;gap:10px 20px;flex-wrap:wrap;
+font-size:12px;color:#63748a;margin-bottom:13px
+}
+.status{
+display:inline-block;padding:6px 10px;border-radius:20px;
+font-size:11px;font-weight:bold
+}
+.status.pending{background:#fff4df;color:#956000}
+.status.progress{background:#e8f1ff;color:#245b91}
+.status.completed{background:#e5f6ec;color:#16834b}
+.project-actions{display:flex;gap:8px;flex-wrap:wrap}
+.edit-btn,.delete-btn{
+border:0;padding:8px 12px;border-radius:5px;
+font-size:12px;cursor:pointer
+}
+.edit-btn{background:#edf4fc;color:#245b91}
+.delete-btn{background:#fff0f0;color:#d94343}
+.empty-state{text-align:center;padding:35px;color:#8490a0;font-size:13px}
+
+footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
+
+@media(max-width:1050px){
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.topbar{padding:15px}
+.mobile-menu{display:block}
+.content{padding:18px}
+.welcome h1{font-size:23px}
+.stats{grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{padding:15px}
+.stat-card h2{font-size:22px}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
+}
+@media(max-width:380px){
+.stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+    <div class="brand">
+        <h2>HS Tech Solutions</h2>
+        <p>Administration Portal</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+    <a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+
+    <p class="menu-title">MANAGEMENT</p>
+    <a href="website-management.html" class="nav-link"><span>🌐</span> Website Management</a>
+    <a href="media.html" class="nav-link"><span>🖼️</span> Images & Media</a>
+    <a href="services.html" class="nav-link"><span>⚙️</span> Services</a>
+    <a href="projects.html" class="nav-link active"><span>📁</span> Projects</a>
+    <a href="inquiries.html" class="nav-link"><span>📩</span> Client Inquiries</a>
+
+    <p class="menu-title">ACCOUNT</p>
+    <div class="sidebar-bottom">
+        <button class="logout" id="logoutBtn">↪ Logout</button>
+    </div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+    <div style="display:flex;align-items:center;gap:15px">
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <h3>Projects Management</h3>
+    </div>
+
+    <div class="admin-info">
+        <div>
+            <div id="adminName">Administrator</div>
+            <small>Admin Account</small>
+        </div>
+        <div class="avatar">HS</div>
+    </div>
+</header>
+
+<main class="content">
+
+<section class="welcome">
+    <div>
+        <h1>Projects Management</h1>
+        <p>Manage client projects, deadlines and project progress.</p>
+    </div>
+    <div class="date-box" id="currentDate">Loading date...</div>
+</section>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Total Projects</p>
+            <div class="stat-icon">📁</div>
+        </div>
+        <h2 id="totalProjects">0</h2>
+        <p>All project records</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Active Projects</p>
+            <div class="stat-icon">🔄</div>
+        </div>
+        <h2 id="activeProjects">0</h2>
+        <p>Pending and in progress</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-top">
+            <p>Completed Projects</p>
+            <div class="stat-icon">✓</div>
+        </div>
+        <h2 id="completedProjects">0</h2>
+        <p>Successfully completed</p>
+    </div>
+
+</section>
+
+<section class="panel" id="projectFormPanel">
+
+    <div class="panel-header">
+        <div>
+            <h3 id="formHeading">Add New Project</h3>
+            <span>Enter project information below</span>
+        </div>
+    </div>
+
+    <form id="projectForm">
+
+        <input type="hidden" id="projectId">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="projectName">Project Name *</label>
+                <input type="text" id="projectName" placeholder="Enter project name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="clientName">Client Name *</label>
+                <input type="text" id="clientName" placeholder="Enter client name" required>
+            </div>
+
+            <div class="form-group full">
+                <label for="description">Project Description</label>
+                <textarea id="description" placeholder="Describe the project..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+            </div>
+
+            <div class="form-group full">
+                <label for="projectStatus">Project Status</label>
+                <select id="projectStatus">
+                    <option value="Pending">Pending</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit" class="primary-btn" id="saveBtn">＋ Save Project</button>
+            <button type="button" class="cancel-btn" id="cancelBtn" style="display:none">Cancel Edit</button>
+        </div>
+
+        <p class="message" id="formMessage"></p>
+
+    </form>
+
+</section>
+
+<section class="panel">
+
+    <div class="panel-header">
+        <div>
+            <h3>All Projects</h3>
+            <span id="projectCountLabel">Loading projects...</span>
+        </div>
+        <button class="primary-btn" id="refreshBtn">↻ Refresh</button>
+    </div>
+
+    <div class="filters">
+        <input type="search" id="searchInput" placeholder="Search project or client...">
+
+        <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+        </select>
+    </div>
+
+    <div id="projectList" class="empty-state">
+        Loading projects...
+    </div>
+
+</section>
+
+</main>
+
+<footer>© 2026 HS Tech Solutions. All Rights Reserved.</footer>
+
+</div>
+</div>
+
+<script type="module">
+import { supabase } from '../lib/supabase.js';
+
+const $ = id => document.getElementById(id);
+
+function updateDate(){
+    $('currentDate').textContent = new Date().toLocaleDateString('en-US',{
+        weekday:'long',
+        day:'numeric',
+        month:'long',
+        year:'numeric'
+    });
+}
+updateDate();
+
+$('menuBtn').addEventListener('click',()=>{
+    $('sidebar').classList.toggle('open');
+});
+
+const {data:{session},error:authError} = await supabase.auth.getSession();
+
+if(authError || !session){
+    window.location.replace('index.html');
+}else{
+    $('adminName').textContent = (session.user.email || 'Administrator').split('@')[0];
+}
+
+let projects = [];
+let loading = false;
+
+function showMessage(message,type){
+    const element = $('formMessage');
+    element.textContent = message;
+    element.className = 'message ' + type;
+}
+
+function resetForm(){
+    $('projectForm').reset();
+    $('projectId').value = '';
+    $('formHeading').textContent = 'Add New Project';
+    $('saveBtn').textContent = '＋ Save Project';
+    $('cancelBtn').style.display = 'none';
+    $('formMessage').className = 'message';
+}
+
+function updateStats(){
+    $('totalProjects').textContent = projects.length;
+
+    $('activeProjects').textContent = projects.filter(
+        item => item.status === 'Pending' || item.status === 'In Progress'
+    ).length;
+
+    $('completedProjects').textContent = projects.filter(
+        item => item.status === 'Completed'
+    ).length;
+}
+
+function createElement(tag,className,text){
+    const element = document.createElement(tag);
+    if(className) element.className = className;
+    if(text !== undefined) element.textContent = text;
+    return element;
+}
+
+function renderProjects(){
+
+    const container = $('projectList');
+    const search = $('searchInput').value.toLowerCase().trim();
+    const filter = $('statusFilter').value;
+
+    const filtered = projects.filter(item=>{
+        const matchesSearch =
+            (item.project_name || '').toLowerCase().includes(search) ||
+            (item.client_name || '').toLowerCase().includes(search);
+
+        const matchesStatus = filter === 'All' || item.status === filter;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    container.innerHTML = '';
+
+    if(filtered.length === 0){
+        container.className = 'empty-state';
+        container.textContent = projects.length === 0
+            ? 'No projects added yet. Add your first project above.'
+            : 'No projects match your search.';
+        $('projectCountLabel').textContent = '0 projects found';
+        return;
+    }
+
+    container.className = 'project-list';
+
+    filtered.forEach(item=>{
+
+        const card = createElement('article','project-card');
+
+        const top = createElement('div','project-top');
+        const identity = createElement('div');
+
+        const name = createElement('div','project-name',item.project_name);
+        const client = createElement('div','project-client','Client: '+item.client_name);
+
+        identity.append(name,client);
+
+        const status = createElement('span','status',
+            item.status || 'Pending'
+        );
+
+        if(item.status === 'Completed'){
+            status.classList.add('completed');
+        }else if(item.status === 'In Progress'){
+            status.classList.add('progress');
+        }else{
+            status.classList.add('pending');
+        }
+
+        top.append(identity,status);
+
+        const description = createElement(
+            'p','project-description',
+            item.description || 'No description provided.'
+        );
+
+        const meta = createElement('div','project-meta');
+
+        const start = createElement(
+            'span','',
+            'Start Date: '+(item.start_date || 'Not set')
+        );
+
+        const due = createElement(
+            'span','',
+            'Due Date: '+(item.due_date || 'Not set')
+        );
+
+        meta.append(start,due);
+
+        const actions = createElement('div','project-actions');
+
+        const edit = createElement('button','edit-btn','✎ Edit');
+        edit.type = 'button';
+        edit.addEventListener('click',()=>editProject(item));
+
+        const remove = createElement('button','delete-btn','🗑 Delete');
+        remove.type = 'button';
+        remove.addEventListener('click',()=>deleteProject(item));
+
+        actions.append(edit,remove);
+
+        card.append(top,description,meta,actions);
+        container.appendChild(card);
+    });
+
+    $('projectCountLabel').textContent =
+        'Showing '+filtered.length+' of '+projects.length+' projects';
+}
+
+async function loadProjects(){
+
+    if(loading) return;
+    loading = true;
+
+    $('refreshBtn').disabled = true;
+    $('refreshBtn').textContent = '↻ Loading...';
+
+    $('projectList').textContent = 'Loading projects...';
+    $('projectList').className = 'empty-state';
+
+    try{
+
+        const {data,error} = await supabase
+            .from('projects')
+            .select('id,project_name,client_name,description,status,start_date,due_date,created_at')
+            .order('created_at',{ascending:false});
+
+        if(error) throw error;
+
+        projects = data || [];
+
+        updateStats();
+        renderProjects();
+
+    }catch(error){
+
+        console.error('Projects loading error:',error);
+
+        $('projectList').textContent =
+            'Unable to load projects. Check Supabase permissions and refresh.';
+
+        $('projectList').className = 'empty-state';
+        $('projectList').style.color = '#d94343';
+
+        $('projectCountLabel').textContent = 'Loading failed';
+
+    }finally{
+
+        loading = false;
+        $('refreshBtn').disabled = false;
+        $('refreshBtn').textContent = '↻ Refresh';
+    }
+}
+
+$('projectForm').addEventListener('submit',async(event)=>{
+
+    event.preventDefault();
+
+    const id = $('projectId').value;
+
+    const projectData = {
+        project_name: $('projectName').value.trim(),
+        client_name: $('clientName').value.trim(),
+        description: $('description').value.trim(),
+        status: $('projectStatus').value,
+        start_date: $('startDate').value || null,
+        due_date: $('dueDate').value || null
+    };
+
+    if(!projectData.project_name || !projectData.client_name){
+        showMessage('Please enter project name and client name.','error');
+        return;
+    }
+
+    if(projectData.start_date && projectData.due_date &&
+       projectData.due_date < projectData.start_date){
+        showMessage('Due date cannot be earlier than start date.','error');
+        return;
+    }
+
+    $('saveBtn').disabled = true;
+    $('saveBtn').textContent = 'Saving...';
+
+    try{
+
+        let result;
+
+        if(id){
+            result = await supabase
+                .from('projects')
+                .update(projectData)
+                .eq('id',id);
+        }else{
+            result = await supabase
+                .from('projects')
+                .insert([projectData]);
+        }
+
+        if(result.error) throw result.error;
+
+        showMessage(
+            id ? 'Project updated successfully!' : 'Project added successfully!',
+            'success'
+        );
+
+        resetForm();
+        await loadProjects();
+
+    }catch(error){
+
+        console.error('Project save error:',error);
+        showMessage('Unable to save project: '+error.message,'error');
+
+    }finally{
+
+        $('saveBtn').disabled = false;
+        $('saveBtn').textContent = id ? 'Update Project' : '＋ Save Project';
+    }
+});
+
+function editProject(item){
+
+    $('projectId').value = item.id;
+    $('projectName').value = item.project_name || '';
+    $('clientName').value = item.client_name || '';
+    $('description').value = item.description || '';
+    $('projectStatus').value = item.status || 'Pending';
+    $('startDate').value = item.start_date || '';
+    $('dueDate').value = item.due_date || '';
+
+    $('formHeading').textContent = 'Edit Project';
+    $('saveBtn').textContent = 'Update Project';
+    $('cancelBtn').style.display = 'inline-block';
+
+    $('formMessage').className = 'message';
+
+    $('projectFormPanel').scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+    });
+}
+
+async function deleteProject(item){
+
+    const confirmed = confirm(
+        'Are you sure you want to delete "'+item.project_name+'"?'
+    );
+
+    if(!confirmed) return;
+
+    try{
+
+        const {error} = await supabase
+            .from('projects')
+            .delete()
+            .eq('id',item.id);
+
+        if(error) throw error;
+
+        alert('Project deleted successfully.');
+        await loadProjects();
+
+    }catch(error){
+
+        console.error('Project delete error:',error);
+        alert('Unable to delete project: '+error.message);
+    }
+}
+
+$('cancelBtn').addEventListener('click',resetForm);
+$('refreshBtn').addEventListener('click',loadProjects);
+$('searchInput').addEventListener('input',renderProjects);
+$('statusFilter').addEventListener('change',renderProjects);
+
+$('logoutBtn').addEventListener('click',async()=>{
+    const {error} = await supabase.auth.signOut();
+
+    if(!error){
+        window.location.replace('index.html');
+    }else{
+        alert(error.message);
+    }
+});
+
+if(session){
+    await loadProjects();
+}
+</script>
+
+</body>
+</html>

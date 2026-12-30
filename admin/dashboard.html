@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -108,8 +108,8 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <a href="website-management.html" class="nav-link"><span>🌐</span> Website Management</a>
 <a href="media.html" class="nav-link"><span>🖼️</span> Images & Media</a>
 <a href="services.html" class="nav-link"><span>⚙️</span> Services</a>
+<a href="projects.html" class="nav-link"><span>📁</span> Projects</a>
 <a href="inquiries.html" class="nav-link"><span>📩</span> Client Inquiries</a>
-<a href="settings.html" class="nav-link"><span>🔐</span> Settings</a>
 <p class="menu-title">ACCOUNT</p>
 <div class="sidebar-bottom"><button class="logout" id="logoutBtn">↪ Logout</button></div>
 </aside>
@@ -150,11 +150,15 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 </div>
 <div class="stat-card">
 <div class="stat-top"><p>Active Projects</p><div class="stat-icon">📁</div></div>
-<h2>—</h2><p>Projects in progress</p><div class="stat-note">Not connected</div>
+<h2 id="activeProjectsCount">Loading...</h2>
+<p>Pending and in progress</p>
+<div class="stat-note" id="activeProjectsNote">Connecting to database...</div>
 </div>
 <div class="stat-card">
-<div class="stat-top"><p>Completed Orders</p><div class="stat-icon">✓</div></div>
-<h2>—</h2><p>Successfully completed</p><div class="stat-note">Not connected</div>
+<div class="stat-top"><p>Completed Projects</p><div class="stat-icon">✓</div></div>
+<h2 id="completedProjectsCount">Loading...</h2>
+<p>Successfully completed</p>
+<div class="stat-note" id="completedProjectsNote">Connecting to database...</div>
 </div>
 </section>
 
@@ -169,7 +173,8 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <a href="website-management.html" class="action"><div>🌐</div><p>Manage Website</p></a>
 <a href="media.html" class="action"><div>🖼️</div><p>Upload Media</p></a>
 <a href="services.html" class="action"><div>⚙️</div><p>Manage Services</p></a>
-<a href="settings.html" class="action"><div>🔐</div><p>Site Settings</p></a>
+<a href="projects.html" class="action"><div>📁</div><p>Manage Projects</p></a>
+<a href="inquiries.html" class="action"><div>📩</div><p>Client Inquiries</p></a>
 </div>
 </div>
 </section>
@@ -244,7 +249,6 @@ window.location.replace('index.html');
 }else{
 document.getElementById('adminEmail').textContent=session.user.email||'Admin';
 document.getElementById('adminName').textContent=(session.user.email||'Administrator').split('@')[0];
-document.getElementById('authStatus').textContent='Authenticated';
 }
 
 async function loadServicesCount(){
@@ -288,6 +292,32 @@ status.textContent='Connection issue';status.className='status-error';return;
 countElement.textContent=count??0;
 noteElement.textContent='Live database records';
 status.textContent='Connected';status.className='online';
+}
+
+async function loadProjectsCount(){
+const activeElement=document.getElementById('activeProjectsCount');
+const completedElement=document.getElementById('completedProjectsCount');
+const activeNote=document.getElementById('activeProjectsNote');
+const completedNote=document.getElementById('completedProjectsNote');
+
+const {data,error}=await supabase.from('projects').select('status');
+
+if(error){
+console.error('Projects count error:',error);
+activeElement.textContent='Error';
+completedElement.textContent='Error';
+activeNote.textContent='Unable to load projects';
+completedNote.textContent='Unable to load projects';
+return;
+}
+
+const active=data.filter(item=>item.status==='Pending'||item.status==='In Progress').length;
+const completed=data.filter(item=>item.status==='Completed').length;
+
+activeElement.textContent=active;
+completedElement.textContent=completed;
+activeNote.textContent='Live database records';
+completedNote.textContent='Live database records';
 }
 
 let inquiriesLoading=false;
@@ -473,6 +503,7 @@ await Promise.all([
 loadServicesCount(),
 loadGalleryCount(),
 loadInquiryCount(),
+loadProjectsCount(),
 loadRecentInquiries(),
 loadRecentGallery(),
 loadRecentActivity()
@@ -482,6 +513,7 @@ setInterval(()=>{
 loadServicesCount();
 loadGalleryCount();
 loadInquiryCount();
+loadProjectsCount();
 loadRecentInquiries();
 loadRecentGallery();
 loadRecentActivity();
@@ -496,3 +528,4 @@ else alert(error.message);
 </script>
 </body>
 </html>
+```

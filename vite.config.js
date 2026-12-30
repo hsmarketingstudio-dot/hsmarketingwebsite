@@ -1,3 +1,4 @@
+
 import { defineConfig } from "vite";
 import { resolve } from "path";
 import { fileURLToPath } from "url";
@@ -31,7 +32,7 @@ export default defineConfig({
                 media: resolve(projectRoot, "admin/media.html"),
                 websiteManagement: resolve(projectRoot, "admin/website-management.html"),
                 inquiries: resolve(projectRoot, "admin/inquiries.html"),
-                
+                projects: resolve(projectRoot, "admin/projects.html")
             }
         }
     }
