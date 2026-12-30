@@ -1,4 +1,3 @@
-
 import { defineConfig } from "vite";
 import { resolve } from "path";
 import { fileURLToPath } from "url";
@@ -20,6 +19,9 @@ export default defineConfig({
     },
 
     build: {
+        outDir: "dist",
+        emptyOutDir: true,
+
         rollupOptions: {
             input: {
                 main: resolve(projectRoot, "index.html"),
@@ -27,7 +29,9 @@ export default defineConfig({
                 dashboard: resolve(projectRoot, "admin/dashboard.html"),
                 services: resolve(projectRoot, "admin/services.html"),
                 media: resolve(projectRoot, "admin/media.html"),
-                websiteManagement: resolve(projectRoot, "admin/website-management.html")
+                websiteManagement: resolve(projectRoot, "admin/website-management.html"),
+                inquiries: resolve(projectRoot, "admin/inquiries.html"),
+                
             }
         }
     }
