@@ -1,234 +1,802 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HS Tech Solutions | Website Management</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#172b46;padding:25px 15px;color:white}
-.brand{padding:10px 10px 28px;border-bottom:1px solid #ffffff25}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fa;
+    color:#263445;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:245px;
+    background:#172b46;
+    padding:25px 15px;
+    color:white;
+    overflow-y:auto;
+}
+
+.brand{
+    padding:10px 10px 28px;
+    border-bottom:1px solid #ffffff25;
+}
+
 .brand h2{font-size:21px}
 .brand p{font-size:12px;color:#aebed1;margin-top:7px}
-.menu-title{color:#91a4bc;font-size:11px;margin:28px 12px 12px;letter-spacing:1px}
-.nav{display:block;color:#dce5f0;text-decoration:none;padding:14px;border-radius:7px;margin-bottom:6px;font-size:14px}
+
+.menu-title{
+    color:#91a4bc;
+    font-size:11px;
+    margin:28px 12px 12px;
+    letter-spacing:1px;
+}
+
+.nav{
+    display:block;
+    color:#dce5f0;
+    text-decoration:none;
+    padding:14px;
+    border-radius:7px;
+    margin-bottom:6px;
+    font-size:14px;
+    transition:.2s;
+}
+
 .nav:hover,.nav.active{background:#29496e}
+.nav.logout{color:#ffb5b5;margin-top:20px}
+
 .main{margin-left:245px;min-height:100vh}
-.topbar{background:white;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px #00000008}
-.topbar a{color:#245b91;text-decoration:none;font-size:14px}
-.content{padding:30px;max-width:1400px;margin:auto}
-.heading{margin-bottom:25px}
-.heading h1{font-size:26px;margin-bottom:8px}
+
+.topbar{
+    background:white;
+    padding:22px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 10px #00000008;
+}
+
+.topbar a{
+    color:#245b91;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.content{
+    padding:30px;
+    max-width:1450px;
+    margin:auto;
+}
+
+.heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.heading h1{font-size:27px;margin-bottom:8px}
 .heading p{color:#7a8797;font-size:14px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
-.summary-card,.panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:23px}
-.summary-card p{color:#7b8796;font-size:13px}
-.summary-card h2{font-size:24px;margin-top:12px;color:#245b91}
-.panel{margin-bottom:22px}
-.panel h3{font-size:17px;margin-bottom:20px}
-.field{margin-bottom:17px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
-.field input,.field textarea{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:6px;outline:none;font-family:Arial;font-size:14px}
-.field input:focus,.field textarea:focus{border-color:#245b91}
-.field textarea{min-height:100px;resize:vertical}
-.btn{border:0;border-radius:6px;padding:12px 18px;background:#245b91;color:white;cursor:pointer;font-size:13px}
+
+.btn{
+    border:0;
+    border-radius:6px;
+    padding:12px 18px;
+    background:#245b91;
+    color:white;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-light{background:#e9eef5;color:#263445}
-.message{margin-top:14px;font-size:13px;min-height:18px}
-.note{font-size:12px;color:#7a8797;margin-top:8px;line-height:1.5}
-footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
-@media(max-width:850px){.sidebar{width:190px}.main{margin-left:190px}.summary{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.sidebar{position:relative;width:100%;height:auto}.main{margin-left:0}.content{padding:17px}.topbar{padding:17px}.summary{grid-template-columns:1fr}}
+.btn-danger{background:#d94343}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.summary-card,.panel{
+    background:white;
+    border:1px solid #e8edf3;
+    border-radius:10px;
+    padding:23px;
+}
+
+.summary-card p{color:#7b8796;font-size:13px}
+.summary-card h2{
+    font-size:25px;
+    margin-top:12px;
+    color:#245b91;
+}
+
+.panel{margin-bottom:22px}
+
+.panel-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.panel-header h3{font-size:17px}
+
+.section-tag{
+    background:#edf3fa;
+    color:#245b91;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.field{margin-bottom:18px}
+
+.field label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:9px;
+}
+
+.field input,.field textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #dce3eb;
+    border-radius:6px;
+    outline:none;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    color:#263445;
+}
+
+.field input:focus,.field textarea:focus{
+    border-color:#245b91;
+    box-shadow:0 0 0 3px #245b9112;
+}
+
+.field textarea{
+    min-height:120px;
+    resize:vertical;
+    line-height:1.6;
+}
+
+.field-footer{
+    display:flex;
+    justify-content:space-between;
+    margin-top:7px;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.note{
+    font-size:12px;
+    color:#7a8797;
+    line-height:1.5;
+}
+
+.counter{
+    font-size:11px;
+    color:#8995a4;
+}
+
+.actions{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.message{
+    margin-top:14px;
+    font-size:13px;
+    min-height:18px;
+}
+
+.preview{
+    background:#f8fafc;
+    border:1px solid #e8edf3;
+    padding:17px;
+    border-radius:8px;
+    margin-top:18px;
+}
+
+.preview h4{
+    font-size:12px;
+    color:#7a8797;
+    margin-bottom:10px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+.preview-title{
+    font-size:18px;
+    font-weight:bold;
+    color:#263445;
+    margin-bottom:8px;
+    overflow-wrap:anywhere;
+}
+
+.preview-description{
+    font-size:13px;
+    line-height:1.7;
+    color:#687789;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.status{
+    display:inline-block;
+    padding:7px 11px;
+    border-radius:20px;
+    font-size:11px;
+    background:#e6f5ec;
+    color:#16834b;
+}
+
+.status.error{
+    background:#fff0f0;
+    color:#d94343;
+}
+
+.status.checking{
+    background:#fff6e5;
+    color:#9a6b15;
+}
+
+.information{
+    background:#edf4fb;
+    border:1px solid #dbe8f5;
+    border-radius:8px;
+    padding:17px;
+    margin-bottom:22px;
+}
+
+.information h4{
+    color:#245b91;
+    font-size:14px;
+    margin-bottom:7px;
+}
+
+.information p{
+    color:#687789;
+    font-size:13px;
+    line-height:1.6;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#8995a4;
+    font-size:12px;
+}
+
+@media(max-width:850px){
+    .sidebar{width:190px}
+    .main{margin-left:190px}
+    .summary{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:600px){
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+
+    .main{margin-left:0}
+    .content{padding:17px}
+    .topbar{padding:17px}
+    .summary{grid-template-columns:1fr}
+    .panel{padding:17px}
+    .heading h1{font-size:23px}
+}
 </style>
 </head>
+
 <body>
 
 <aside class="sidebar">
-<div class="brand">
-<h2>HS Tech Solutions</h2>
-<p>Administration Portal</p>
-</div>
-<p class="menu-title">MAIN MENU</p>
-<a class="nav" href="dashboard.html">▦ Dashboard</a>
-<p class="menu-title">MANAGEMENT</p>
-<a class="nav active" href="website-management.html">🌐 Website Management</a>
-<a class="nav" href="media.html">🖼️ Images & Media</a>
-<a class="nav" href="services.html">⚙️ Services</a>
-<a class="nav" href="settings.html">🔐 Settings</a>
+
+    <div class="brand">
+        <h2>HS Tech Solutions</h2>
+        <p>Administration Portal</p>
+    </div>
+
+    <p class="menu-title">MAIN MENU</p>
+    <a class="nav" href="dashboard.html">▦ Dashboard</a>
+
+    <p class="menu-title">MANAGEMENT</p>
+    <a class="nav active" href="website-management.html">🌐 Website Management</a>
+    <a class="nav" href="media.html">🖼️ Images & Media</a>
+    <a class="nav" href="services.html">⚙️ Services</a>
+    <a class="nav" href="inquiries.html">📩 Client Inquiries</a>
+    <a class="nav" href="settings.html">🔐 Settings</a>
+
+    <a class="nav logout" href="#" id="logoutBtn">↪ Logout</a>
+
 </aside>
 
 <div class="main">
+
 <header class="topbar">
-<h3>Website Management</h3>
-<a href="dashboard.html">← Back to Dashboard</a>
+    <h3>Website Management</h3>
+    <a href="dashboard.html">← Back to Dashboard</a>
 </header>
 
 <main class="content">
-<section class="heading">
-<h1>Manage Website Content</h1>
-<p>Update your website sections and business information.</p>
-</section>
 
-<section class="summary">
-<div class="summary-card">
-<p>Content Sections</p>
-<h2 id="sectionCount">0</h2>
-</div>
-<div class="summary-card">
-<p>Database Status</p>
-<h2 id="dbStatus" style="font-size:18px">Checking...</h2>
-</div>
-<div class="summary-card">
-<p>Management</p>
-<h2 style="font-size:18px">Active</h2>
-</div>
-</section>
+    <section class="heading">
+        <div>
+            <h1>Website Content Management</h1>
+            <p>Control and update the content displayed on your public website.</p>
+        </div>
 
-<section class="panel">
-<h3>Hero Section</h3>
-<form data-section="hero">
-<div class="field">
-<label>Hero Heading</label>
-<input name="title" placeholder="Your Digital Success Starts Here" required>
-</div>
-<div class="field">
-<label>Hero Description</label>
-<textarea name="description" placeholder="Write your main website introduction..." required></textarea>
-</div>
-<button class="btn" type="submit">Save Hero Section</button>
-<p class="message"></p>
-</form>
-</section>
+        <button class="btn btn-light" id="refreshBtn" type="button">
+            ↻ Refresh Content
+        </button>
+    </section>
 
-<section class="panel">
-<h3>About Us</h3>
-<form data-section="about">
-<div class="field">
-<label>About Heading</label>
-<input name="title" placeholder="About HS Tech Solutions" required>
-</div>
-<div class="field">
-<label>About Description</label>
-<textarea name="description" placeholder="Write about your company..." required></textarea>
-</div>
-<button class="btn" type="submit">Save About Section</button>
-<p class="message"></p>
-</form>
-</section>
+    <section class="summary">
 
-<section class="panel">
-<h3>Contact Information</h3>
-<form data-section="contact">
-<div class="field">
-<label>Contact Heading</label>
-<input name="title" placeholder="Get In Touch" required>
-</div>
-<div class="field">
-<label>Contact Description / Details</label>
-<textarea name="description" placeholder="Write your contact information..." required></textarea>
-</div>
-<button class="btn" type="submit">Save Contact Section</button>
-<p class="message"></p>
-</form>
-</section>
+        <div class="summary-card">
+            <p>Content Sections</p>
+            <h2 id="sectionCount">0 / 3</h2>
+        </div>
 
-<p class="note">Saved content is stored in Supabase. Your public website must also be connected to these records before changes appear there.</p>
+        <div class="summary-card">
+            <p>Database Connection</p>
+            <h2 style="font-size:17px">
+                <span class="status checking" id="dbStatus">Checking...</span>
+            </h2>
+        </div>
+
+        <div class="summary-card">
+            <p>Management Status</p>
+            <h2 style="font-size:18px">Active</h2>
+        </div>
+
+    </section>
+
+    <div class="information">
+        <h4>Website Content Control</h4>
+        <p>
+            Changes saved here are stored in your Supabase database.
+            Your public website reads these records to display updated
+            Hero, About and Contact information.
+        </p>
+    </div>
+
+    <!-- HERO SECTION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h3>Hero Section</h3>
+            <span class="section-tag">01 / HOME</span>
+        </div>
+
+        <form data-section="hero">
+
+            <div class="field">
+                <label>Hero Heading *</label>
+                <input name="title"
+                    maxlength="180"
+                    placeholder="Your Digital Success Starts Here"
+                    required>
+                <div class="field-footer">
+                    <span class="note">Main heading displayed on your homepage.</span>
+                    <span class="counter">0 / 180</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Hero Description *</label>
+                <textarea name="description"
+                    maxlength="1500"
+                    placeholder="Write your main website introduction..."
+                    required></textarea>
+                <div class="field-footer">
+                    <span class="note">Introduce your business and services.</span>
+                    <span class="counter">0 / 1500</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Save Hero Section</button>
+            </div>
+
+            <p class="message"></p>
+
+            <div class="preview">
+                <h4>Content Preview</h4>
+                <div class="preview-title">Not loaded yet</div>
+                <div class="preview-description">Your saved content will appear here.</div>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h3>About Us</h3>
+            <span class="section-tag">02 / COMPANY</span>
+        </div>
+
+        <form data-section="about">
+
+            <div class="field">
+                <label>About Heading *</label>
+                <input name="title"
+                    maxlength="180"
+                    placeholder="About HS Tech Solutions"
+                    required>
+                <div class="field-footer">
+                    <span class="note">Heading of your company introduction.</span>
+                    <span class="counter">0 / 180</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>About Description *</label>
+                <textarea name="description"
+                    maxlength="3000"
+                    placeholder="Write about your company..."
+                    required></textarea>
+                <div class="field-footer">
+                    <span class="note">Describe your company, experience and work.</span>
+                    <span class="counter">0 / 3000</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Save About Section</button>
+            </div>
+
+            <p class="message"></p>
+
+            <div class="preview">
+                <h4>Content Preview</h4>
+                <div class="preview-title">Not loaded yet</div>
+                <div class="preview-description">Your saved content will appear here.</div>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+            <h3>Contact Information</h3>
+            <span class="section-tag">03 / CONTACT</span>
+        </div>
+
+        <form data-section="contact">
+
+            <div class="field">
+                <label>Contact Heading *</label>
+                <input name="title"
+                    maxlength="180"
+                    placeholder="Get In Touch"
+                    required>
+                <div class="field-footer">
+                    <span class="note">Main heading for your contact section.</span>
+                    <span class="counter">0 / 180</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Contact Description / Details *</label>
+                <textarea name="description"
+                    maxlength="2000"
+                    placeholder="Write your contact information..."
+                    required></textarea>
+                <div class="field-footer">
+                    <span class="note">Business contact details and introduction.</span>
+                    <span class="counter">0 / 2000</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Save Contact Section</button>
+            </div>
+
+            <p class="message"></p>
+
+            <div class="preview">
+                <h4>Content Preview</h4>
+                <div class="preview-title">Not loaded yet</div>
+                <div class="preview-description">Your saved content will appear here.</div>
+            </div>
+
+        </form>
+
+    </section>
+
 </main>
 
 <footer>© 2026 HS Tech Solutions. All Rights Reserved.</footer>
+
 </div>
 
 <script type="module">
-import {supabase} from '../lib/supabase.js';
 
-const forms=[...document.querySelectorAll('form[data-section]')];
+import { supabase } from '../lib/supabase.js';
 
-async function checkLogin(){
-const {data,error}=await supabase.auth.getSession();
-if(error || !data.session){
-window.location.replace('index.html');
-return false;
+const forms = [...document.querySelectorAll('form[data-section]')];
+
+const sectionNames = {
+    hero: 'Hero Section',
+    about: 'About Us',
+    contact: 'Contact Information'
+};
+
+async function checkLogin() {
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+        window.location.replace('index.html');
+        return false;
+    }
+
+    return true;
 }
-return true;
+
+function updatePreview(form) {
+
+    const title = form.elements.title.value.trim();
+    const description = form.elements.description.value.trim();
+
+    form.querySelector('.preview-title').textContent =
+        title || 'No heading entered';
+
+    form.querySelector('.preview-description').textContent =
+        description || 'No description entered';
+
 }
 
-async function loadContent(){
-const {data,error}=await supabase
-.from('site_content')
-.select('*');
+function updateCounters(form) {
 
-if(error){
-document.getElementById('dbStatus').textContent='Error';
-return;
+    const inputs = [
+        form.elements.title,
+        form.elements.description
+    ];
+
+    inputs.forEach(input => {
+
+        const counter = input.parentElement
+            .querySelector('.counter');
+
+        if (counter) {
+            counter.textContent =
+                `${input.value.length} / ${input.maxLength}`;
+        }
+
+    });
+
+    updatePreview(form);
 }
 
-document.getElementById('dbStatus').textContent='Connected';
-document.getElementById('sectionCount').textContent=(data||[]).length;
+async function loadContent() {
 
-forms.forEach(form=>{
-const section=form.dataset.section;
-const record=(data||[]).find(item=>item.section===section);
-if(record){
-form.elements.title.value=record.title||'';
-form.elements.description.value=record.description||'';
+    const dbStatus = document.getElementById('dbStatus');
+
+    dbStatus.textContent = 'Checking...';
+    dbStatus.className = 'status checking';
+
+    const { data, error } = await supabase
+        .from('site_content')
+        .select('*');
+
+    if (error) {
+
+        dbStatus.textContent = 'Connection Error';
+        dbStatus.className = 'status error';
+
+        document.getElementById('sectionCount').textContent = 'Error';
+
+        console.error('Content loading error:', error);
+        return;
+    }
+
+    const records = data || [];
+
+    dbStatus.textContent = 'Connected';
+    dbStatus.className = 'status';
+
+    const availableSections = forms.filter(form =>
+        records.some(item => item.section === form.dataset.section)
+    ).length;
+
+    document.getElementById('sectionCount').textContent =
+        `${availableSections} / 3`;
+
+    forms.forEach(form => {
+
+        const section = form.dataset.section;
+
+        const record = records.find(item =>
+            item.section === section
+        );
+
+        if (record) {
+
+            form.elements.title.value = record.title || '';
+            form.elements.description.value =
+                record.description || '';
+
+        }
+
+        updateCounters(form);
+
+    });
+
 }
+
+forms.forEach(form => {
+
+    const titleInput = form.elements.title;
+    const descriptionInput = form.elements.description;
+
+    titleInput.addEventListener('input', () => {
+        updateCounters(form);
+    });
+
+    descriptionInput.addEventListener('input', () => {
+        updateCounters(form);
+    });
+
+    form.addEventListener('submit', async event => {
+
+        event.preventDefault();
+
+        const button = form.querySelector('button[type="submit"]');
+        const message = form.querySelector('.message');
+
+        const section = form.dataset.section;
+        const title = titleInput.value.trim();
+        const description = descriptionInput.value.trim();
+
+        if (!title || !description) {
+            message.textContent = 'Please complete all required fields.';
+            message.style.color = '#d94343';
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Saving...';
+
+        message.textContent = '';
+
+        try {
+
+            const { data: existing, error: readError } = await supabase
+                .from('site_content')
+                .select('id')
+                .eq('section', section)
+                .maybeSingle();
+
+            if (readError) throw readError;
+
+            const record = {
+                title,
+                description,
+                updated_at: new Date().toISOString()
+            };
+
+            let result;
+
+            if (existing) {
+
+                result = await supabase
+                    .from('site_content')
+                    .update(record)
+                    .eq('id', existing.id);
+
+            } else {
+
+                result = await supabase
+                    .from('site_content')
+                    .insert([{
+                        section,
+                        ...record
+                    }]);
+
+            }
+
+            if (result.error) throw result.error;
+
+            message.textContent =
+                sectionNames[section] + ' saved successfully!';
+
+            message.style.color = '#16834b';
+
+            await loadContent();
+
+        } catch (error) {
+
+            message.textContent = 'Error: ' + error.message;
+            message.style.color = '#d94343';
+
+            console.error('Content save error:', error);
+
+        } finally {
+
+            button.disabled = false;
+
+            button.textContent =
+                'Save ' + sectionNames[section];
+
+        }
+
+    });
+
 });
+
+document.getElementById('refreshBtn')
+    .addEventListener('click', async () => {
+
+        const button = document.getElementById('refreshBtn');
+
+        button.disabled = true;
+        button.textContent = 'Refreshing...';
+
+        await loadContent();
+
+        button.disabled = false;
+        button.textContent = '↻ Refresh Content';
+
+    });
+
+document.getElementById('logoutBtn')
+    .addEventListener('click', async event => {
+
+        event.preventDefault();
+
+        if (!confirm('Are you sure you want to logout?')) return;
+
+        const { error } = await supabase.auth.signOut();
+
+        if (error) {
+            alert('Logout failed: ' + error.message);
+            return;
+        }
+
+        window.location.replace('index.html');
+
+    });
+
+const loggedIn = await checkLogin();
+
+if (loggedIn) {
+    await loadContent();
 }
 
-forms.forEach(form=>{
-form.addEventListener('submit',async event=>{
-event.preventDefault();
-
-const button=form.querySelector('button');
-const msg=form.querySelector('.message');
-const section=form.dataset.section;
-const title=form.elements.title.value.trim();
-const description=form.elements.description.value.trim();
-
-button.disabled=true;
-button.textContent='Saving...';
-
-try{
-const {data:existing,error:readError}=await supabase
-.from('site_content')
-.select('id')
-.eq('section',section)
-.maybeSingle();
-
-if(readError) throw readError;
-
-let result;
-
-const record={title,description,updated_at:new Date().toISOString()};
-
-if(existing){
-result=await supabase.from('site_content')
-.update(record).eq('id',existing.id);
-}else{
-result=await supabase.from('site_content')
-.insert([{section,...record}]);
-}
-
-if(result.error) throw result.error;
-
-msg.textContent='Content saved successfully!';
-msg.style.color='#16834b';
-await loadContent();
-
-}catch(error){
-msg.textContent='Error: '+error.message;
-msg.style.color='#d94343';
-}finally{
-button.disabled=false;
-button.textContent=
-section==='hero'?'Save Hero Section':
-section==='about'?'Save About Section':'Save Contact Section';
-}
-});
-});
-
-if(await checkLogin()) await loadContent();
 </script>
+
 </body>
 </html>
+```

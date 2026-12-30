@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,65 +8,321 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#172b46;padding:25px 15px;color:white}
-.brand{padding:10px 10px 28px;border-bottom:1px solid #ffffff25}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f6fa;
+    color:#263445;
+}
+
+.sidebar{
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:245px;
+    background:#172b46;
+    padding:25px 15px;
+    color:white;
+    overflow-y:auto;
+}
+
+.brand{
+    padding:10px 10px 28px;
+    border-bottom:1px solid #ffffff25;
+}
+
 .brand h2{font-size:21px}
 .brand p{font-size:12px;color:#aebed1;margin-top:7px}
-.menu-title{color:#91a4bc;font-size:11px;margin:28px 12px 12px;letter-spacing:1px}
-.nav{display:block;color:#dce5f0;text-decoration:none;padding:14px;border-radius:7px;margin-bottom:6px;font-size:14px}
+
+.menu-title{
+    color:#91a4bc;
+    font-size:11px;
+    margin:28px 12px 12px;
+    letter-spacing:1px;
+}
+
+.nav{
+    display:block;
+    color:#dce5f0;
+    text-decoration:none;
+    padding:14px;
+    border-radius:7px;
+    margin-bottom:6px;
+    font-size:14px;
+    transition:.2s;
+}
+
 .nav:hover,.nav.active{background:#29496e}
+.nav.logout{color:#ffb5b5;margin-top:25px}
+
 .main{margin-left:245px;min-height:100vh}
-.topbar{background:white;padding:22px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 10px #00000008}
-.topbar a{color:#245b91;text-decoration:none;font-size:14px}
-.content{padding:30px;max-width:1400px;margin:auto}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px}
-.heading h1{font-size:26px;margin-bottom:8px}
+
+.topbar{
+    background:white;
+    padding:22px 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    box-shadow:0 2px 10px #00000008;
+}
+
+.topbar a{
+    color:#245b91;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.content{
+    padding:30px;
+    max-width:1450px;
+    margin:auto;
+}
+
+.heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.heading h1{font-size:27px;margin-bottom:8px}
 .heading p{color:#7a8797;font-size:14px}
-.btn{border:0;border-radius:6px;padding:12px 18px;background:#245b91;color:white;cursor:pointer;font-size:13px}
-.btn:hover{opacity:.9}
-.btn:disabled{opacity:.6;cursor:not-allowed}
+
+.btn{
+    border:0;
+    border-radius:6px;
+    padding:12px 18px;
+    background:#245b91;
+    color:white;
+    cursor:pointer;
+    font-size:13px;
+    transition:.2s;
+}
+
+.btn:hover{opacity:.88}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .btn-danger{background:#d94343}
 .btn-light{background:#e9eef5;color:#263445}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
-.summary-card,.panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:23px}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-bottom:25px;
+}
+
+.summary-card,.panel{
+    background:white;
+    border:1px solid #e8edf3;
+    border-radius:10px;
+    padding:23px;
+}
+
 .summary-card p{color:#7b8796;font-size:13px}
-.summary-card h2{font-size:27px;margin-top:12px;color:#245b91}
+.summary-card h2{
+    font-size:27px;
+    margin-top:12px;
+    color:#245b91;
+}
+
 .panel{margin-bottom:22px}
 .panel h3{font-size:17px;margin-bottom:20px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
 .field{margin-bottom:16px}
-.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
-.field input,.field textarea{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:6px;outline:none;font-family:Arial,sans-serif;font-size:14px}
+.field label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:9px;
+}
+
+.field input,.field textarea{
+    width:100%;
+    padding:13px;
+    border:1px solid #dce3eb;
+    border-radius:6px;
+    outline:none;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
 .field input:focus,.field textarea:focus{border-color:#245b91}
 .field textarea{min-height:115px;resize:vertical}
 .full{grid-column:1/-1}
+
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.message{margin-top:15px;font-size:13px;color:#245b91;min-height:18px}
+.message{margin-top:15px;font-size:13px;min-height:18px}
+
+.note{
+    font-size:12px;
+    color:#7a8797;
+    margin-top:8px;
+    line-height:1.5;
+}
+
+.preview-box{
+    display:none;
+    margin-top:12px;
+    padding:12px;
+    background:#f7f9fc;
+    border:1px solid #e8edf3;
+    border-radius:8px;
+    width:fit-content;
+}
+
+.preview-box img{
+    width:180px;
+    height:120px;
+    object-fit:cover;
+    border-radius:6px;
+    display:block;
+}
+
+.table-toolbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+}
+
+.search{
+    padding:12px 14px;
+    border:1px solid #dce3eb;
+    border-radius:6px;
+    width:280px;
+    max-width:100%;
+    outline:none;
+    font-size:13px;
+}
+
+.search:focus{border-color:#245b91}
+
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{padding:15px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:700px;
+}
+
+th,td{
+    padding:15px 12px;
+    text-align:left;
+    border-bottom:1px solid #edf0f4;
+    font-size:13px;
+    vertical-align:middle;
+}
+
 th{background:#f8fafc;color:#718096}
-.service-image{width:58px;height:48px;object-fit:cover;border-radius:6px;background:#edf1f6}
-.table-actions{display:flex;gap:7px}
+
+.service-image{
+    width:65px;
+    height:52px;
+    object-fit:cover;
+    border-radius:6px;
+    background:#edf1f6;
+    cursor:pointer;
+}
+
+.table-actions{display:flex;gap:7px;flex-wrap:wrap}
 .table-actions button{padding:8px 11px;font-size:12px}
-.empty{padding:35px;text-align:center;color:#8390a0}
-.note{font-size:12px;color:#7a8797;margin-top:8px;line-height:1.5}
-footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
+
+.description-cell{
+    max-width:300px;
+    line-height:1.5;
+    color:#687789;
+}
+
+.empty{
+    padding:35px;
+    text-align:center;
+    color:#8390a0;
+}
+
+.status{
+    display:inline-block;
+    padding:7px 10px;
+    background:#e6f5ec;
+    color:#16834b;
+    border-radius:20px;
+    font-size:11px;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:#101b2cdd;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show{display:flex}
+
+.modal-content{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+    max-width:800px;
+    width:100%;
+    position:relative;
+}
+
+.modal-content img{
+    display:block;
+    max-width:100%;
+    max-height:75vh;
+    margin:auto;
+    object-fit:contain;
+}
+
+.modal-close{
+    position:absolute;
+    right:10px;
+    top:10px;
+    border:0;
+    background:white;
+    color:#263445;
+    border-radius:50%;
+    width:32px;
+    height:32px;
+    font-size:20px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#8995a4;
+    font-size:12px;
+}
 
 @media(max-width:850px){
-.sidebar{width:190px}
-.main{margin-left:190px}
-.summary{grid-template-columns:1fr 1fr}
+    .sidebar{width:190px}
+    .main{margin-left:190px}
+    .summary{grid-template-columns:1fr 1fr}
 }
+
 @media(max-width:600px){
-.sidebar{position:relative;width:100%;height:auto}
-.main{margin-left:0}
-.form-grid{grid-template-columns:1fr}
-.full{grid-column:auto}
-.content{padding:17px}
-.topbar{padding:17px}
-.summary{grid-template-columns:1fr}
+    .sidebar{position:relative;width:100%;height:auto}
+    .main{margin-left:0}
+    .form-grid{grid-template-columns:1fr}
+    .full{grid-column:auto}
+    .content{padding:17px}
+    .topbar{padding:17px}
+    .summary{grid-template-columns:1fr}
+    .search{width:100%}
 }
 </style>
 </head>
@@ -74,6 +330,7 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <body>
 
 <aside class="sidebar">
+
     <div class="brand">
         <h2>HS Tech Solutions</h2>
         <p>Administration Portal</p>
@@ -83,11 +340,14 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
     <a class="nav" href="dashboard.html">▦ Dashboard</a>
 
     <p class="menu-title">MANAGEMENT</p>
-<a class="nav" href="website-management.html">🌐 Website Management</a>
-<a class="nav" href="media.html">🖼️ Images & Media</a>
-<a class="nav" href="services.html">⚙️ Services</a>
-<a class="nav" href="inquiries.html">📩 Client Inquiries</a>
-<a class="nav active" href="settings.html">🔐 Settings</a>
+    <a class="nav" href="website-management.html">🌐 Website Management</a>
+    <a class="nav" href="media.html">🖼️ Images & Media</a>
+    <a class="nav active" href="services.html">⚙️ Services</a>
+    <a class="nav" href="inquiries.html">📩 Client Inquiries</a>
+    <a class="nav" href="settings.html">🔐 Settings</a>
+
+    <a class="nav logout" href="#" id="logoutBtn">↪ Logout</a>
+
 </aside>
 
 <div class="main">
@@ -101,9 +361,10 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 
     <section class="heading">
         <div>
-            <h1>Manage Services</h1>
-            <p>Add, edit and manage your business services.</p>
+            <h1>Services Management</h1>
+            <p>Manage the services displayed on your business website.</p>
         </div>
+
         <button class="btn" id="newServiceBtn">+ Add New Service</button>
     </section>
 
@@ -115,12 +376,12 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
         </div>
 
         <div class="summary-card">
-            <p>Database Status</p>
+            <p>Database Connection</p>
             <h2 id="dbStatus" style="font-size:18px">Checking...</h2>
         </div>
 
         <div class="summary-card">
-            <p>Management</p>
+            <p>Management Status</p>
             <h2 style="font-size:18px">Active</h2>
         </div>
 
@@ -137,7 +398,8 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
                 <div class="field full">
                     <label for="serviceTitle">Service Name *</label>
                     <input id="serviceTitle" type="text"
-                        placeholder="Example: Website Development" required>
+                        placeholder="Example: Website Development"
+                        maxlength="120" required>
                 </div>
 
                 <div class="field full">
@@ -151,27 +413,27 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
                     <label for="serviceImage">Service Image URL</label>
                     <input id="serviceImage" type="url"
                         placeholder="https://example.com/image.jpg">
-                    <p class="note">You can enter an existing public image URL.</p>
+                    <p class="note">Enter a public image URL, or upload an image below.</p>
                 </div>
 
                 <div class="field full">
-                    <label for="imageFile">Or Upload Image</label>
-                    <input id="imageFile" type="file" accept="image/*">
+                    <label for="imageFile">Upload Service Image</label>
+                    <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
                     <p class="note">
-                        Images will be uploaded to your Supabase website-images storage bucket.
+                        Images are uploaded to your Supabase website-images storage bucket.
+                        Maximum file size: 5 MB.
                     </p>
+
+                    <div class="preview-box" id="previewBox">
+                        <img id="imagePreview" alt="Service image preview">
+                    </div>
                 </div>
 
             </div>
 
             <div class="actions">
-                <button class="btn" type="submit" id="saveBtn">
-                    Save Service
-                </button>
-
-                <button class="btn btn-light" type="button" id="cancelBtn">
-                    Cancel
-                </button>
+                <button class="btn" type="submit" id="saveBtn">Save Service</button>
+                <button class="btn btn-light" type="button" id="cancelBtn">Cancel</button>
             </div>
 
             <p class="message" id="formMessage"></p>
@@ -182,7 +444,11 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 
     <section class="panel">
 
-        <h3>All Services</h3>
+        <div class="table-toolbar">
+            <h3 style="margin-bottom:0">All Services</h3>
+            <input class="search" id="searchServices"
+                type="search" placeholder="Search services...">
+        </div>
 
         <div class="table-wrap">
             <table>
@@ -191,13 +457,14 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
                         <th>Image</th>
                         <th>Service Name</th>
                         <th>Description</th>
+                        <th>Status</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody id="servicesList">
                     <tr>
-                        <td colspan="4" class="empty">Loading services...</td>
+                        <td colspan="5" class="empty">Loading services...</td>
                     </tr>
                 </tbody>
             </table>
@@ -213,6 +480,13 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 
 </div>
 
+<div class="modal" id="imageModal">
+    <div class="modal-content">
+        <button class="modal-close" id="closeModal">×</button>
+        <img id="modalImage" alt="Full service image">
+    </div>
+</div>
+
 <script type="module">
 
 import { supabase } from '../lib/supabase.js';
@@ -220,67 +494,35 @@ import { supabase } from '../lib/supabase.js';
 const form = document.getElementById('serviceForm');
 const list = document.getElementById('servicesList');
 const formMessage = document.getElementById('formMessage');
-
-let editingId = null;
-let services = [];
+const listMessage = document.getElementById('listMessage');
 
 const titleInput = document.getElementById('serviceTitle');
 const descriptionInput = document.getElementById('serviceDescription');
 const imageInput = document.getElementById('serviceImage');
 const fileInput = document.getElementById('imageFile');
 
-// SHOW MESSAGE
+let editingId = null;
+let services = [];
+let previewObjectUrl = null;
 
 function showMessage(text, color = '#245b91') {
     formMessage.textContent = text;
     formMessage.style.color = color;
 }
 
-// RECORD ADMIN ACTIVITY
-
 async function recordActivity(activity, details) {
-
     try {
-
         const { error } = await supabase
             .from('admin_activity')
-            .insert([{
-                activity: activity,
-                details: details
-            }]);
+            .insert([{ activity, details }]);
 
-        if (error) {
-            console.error('Activity logging failed:', error);
-        }
-
+        if (error) console.error('Activity logging failed:', error);
     } catch (error) {
-
         console.error('Activity logging error:', error);
-
     }
 }
 
-// RESET FORM
-
-function resetForm() {
-
-    form.reset();
-    editingId = null;
-
-    document.getElementById('formHeading').textContent =
-        'Add New Service';
-
-    document.getElementById('saveBtn').textContent =
-        'Save Service';
-
-    showMessage('');
-
-}
-
-// AUTHENTICATION
-
 async function checkLogin() {
-
     const { data, error } = await supabase.auth.getSession();
 
     if (error || !data.session) {
@@ -291,12 +533,45 @@ async function checkLogin() {
     return true;
 }
 
-// LOAD SERVICES
+function clearPreview() {
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+        previewObjectUrl = null;
+    }
+
+    document.getElementById('previewBox').style.display = 'none';
+    document.getElementById('imagePreview').removeAttribute('src');
+}
+
+function showPreview(url) {
+    const preview = document.getElementById('imagePreview');
+
+    preview.onerror = () => {
+        document.getElementById('previewBox').style.display = 'none';
+        showMessage('Image preview could not be loaded.', '#d94343');
+    };
+
+    preview.onload = () => {
+        document.getElementById('previewBox').style.display = 'block';
+    };
+
+    preview.src = url;
+}
+
+function resetForm() {
+    form.reset();
+    editingId = null;
+    clearPreview();
+
+    document.getElementById('formHeading').textContent = 'Add New Service';
+    document.getElementById('saveBtn').textContent = 'Save Service';
+
+    showMessage('');
+}
 
 async function loadServices() {
-
     list.innerHTML = `
-        <tr><td colspan="4" class="empty">Loading services...</td></tr>
+        <tr><td colspan="5" class="empty">Loading services...</td></tr>
     `;
 
     const { data, error } = await supabase
@@ -305,116 +580,118 @@ async function loadServices() {
         .order('created_at', { ascending: false });
 
     if (error) {
-
         document.getElementById('dbStatus').textContent = 'Error';
-
-        list.replaceChildren();
+        list.innerHTML = '';
 
         const tr = document.createElement('tr');
         const td = document.createElement('td');
-
-        td.colSpan = 4;
+        td.colSpan = 5;
         td.className = 'empty';
         td.textContent = error.message;
-
         tr.appendChild(td);
         list.appendChild(tr);
-
         return;
     }
 
     services = data || [];
 
-    document.getElementById('totalServices').textContent =
-        services.length;
-
-    document.getElementById('dbStatus').textContent =
-        'Connected';
+    document.getElementById('totalServices').textContent = services.length;
+    document.getElementById('dbStatus').textContent = 'Connected';
 
     renderServices();
-
 }
 
-// DISPLAY SERVICES
-
 function renderServices() {
-
     list.replaceChildren();
 
-    if (services.length === 0) {
+    const searchTerm = document.getElementById('searchServices')
+        .value.trim().toLowerCase();
 
+    const filtered = services.filter(service => {
+        return (
+            (service.title || '').toLowerCase().includes(searchTerm) ||
+            (service.description || '').toLowerCase().includes(searchTerm)
+        );
+    });
+
+    if (filtered.length === 0) {
         const tr = document.createElement('tr');
         const td = document.createElement('td');
 
-        td.colSpan = 4;
+        td.colSpan = 5;
         td.className = 'empty';
-        td.textContent = 'No services added yet. Click Add New Service.';
+        td.textContent = services.length === 0
+            ? 'No services added yet. Click Add New Service.'
+            : 'No matching services found.';
 
         tr.appendChild(td);
         list.appendChild(tr);
-
         return;
     }
 
-    services.forEach(service => {
-
+    filtered.forEach(service => {
         const tr = document.createElement('tr');
 
         const imageCell = document.createElement('td');
-        const img = document.createElement('img');
+        if (service.image_url) {
+            const img = document.createElement('img');
+            img.className = 'service-image';
+            img.alt = service.title || 'Service image';
+            img.src = service.image_url;
 
-        img.className = 'service-image';
-        img.alt = service.title || 'Service image';
-        img.src = service.image_url || '';
+            img.onerror = () => {
+                img.style.display = 'none';
+            };
 
-        img.onerror = () => {
-            img.style.display = 'none';
-        };
-
-        imageCell.appendChild(img);
+            img.addEventListener('click', () => openImage(service.image_url));
+            imageCell.appendChild(img);
+        } else {
+            imageCell.textContent = 'No image';
+            imageCell.style.color = '#8995a4';
+        }
 
         const titleCell = document.createElement('td');
         titleCell.textContent = service.title || '';
 
         const descriptionCell = document.createElement('td');
+        descriptionCell.className = 'description-cell';
         descriptionCell.textContent = service.description || '';
+
+        const statusCell = document.createElement('td');
+        const status = document.createElement('span');
+        status.className = 'status';
+        status.textContent = 'Active';
+        statusCell.appendChild(status);
 
         const actionCell = document.createElement('td');
         const actions = document.createElement('div');
-
         actions.className = 'table-actions';
 
         const editBtn = document.createElement('button');
         editBtn.className = 'btn';
         editBtn.textContent = 'Edit';
-
         editBtn.addEventListener('click', () => editService(service));
 
         const deleteBtn = document.createElement('button');
         deleteBtn.className = 'btn btn-danger';
         deleteBtn.textContent = 'Delete';
-
         deleteBtn.addEventListener('click', () => deleteService(service));
 
         actions.append(editBtn, deleteBtn);
         actionCell.appendChild(actions);
 
-        tr.append(imageCell, titleCell, descriptionCell, actionCell);
-
+        tr.append(imageCell, titleCell, descriptionCell, statusCell, actionCell);
         list.appendChild(tr);
-
     });
-
 }
 
-// UPLOAD SERVICE IMAGE
-
 async function uploadImage(file) {
-
     if (!file) return null;
 
-    if (!file.type.startsWith('image/')) {
-        throw new Error('Please select an image file.');
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+    if (!allowedTypes.includes(file.type)) {
+        throw new Error('Please select a JPG, PNG, WEBP or GIF image.');
     }
 
     if (file.size > 5 * 1024 * 1024) {
@@ -422,7 +699,6 @@ async function uploadImage(file) {
     }
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-
     const path = `services/${Date.now()}-${safeName}`;
 
     const { error } = await supabase.storage
@@ -439,46 +715,39 @@ async function uploadImage(file) {
         .getPublicUrl(path);
 
     return data.publicUrl;
-
 }
 
-// EDIT SERVICE
-
 function editService(service) {
-
     editingId = service.id;
 
     titleInput.value = service.title || '';
     descriptionInput.value = service.description || '';
     imageInput.value = service.image_url || '';
-
     fileInput.value = '';
 
-    document.getElementById('formHeading').textContent =
-        'Edit Service';
+    clearPreview();
 
-    document.getElementById('saveBtn').textContent =
-        'Update Service';
+    if (service.image_url) {
+        showPreview(service.image_url);
+    }
+
+    document.getElementById('formHeading').textContent = 'Edit Service';
+    document.getElementById('saveBtn').textContent = 'Update Service';
 
     showMessage('Editing selected service.');
 
     document.getElementById('formPanel').scrollIntoView({
         behavior: 'smooth'
     });
-
 }
 
-// DELETE SERVICE
-
 async function deleteService(service) {
-
-    if (!confirm(`Delete "${service.title}"?`)) return;
+    if (!confirm(`Are you sure you want to delete "${service.title}"?`)) return;
 
     const deleteButtons = list.querySelectorAll('.btn-danger');
     deleteButtons.forEach(button => button.disabled = true);
 
     try {
-
         const { error } = await supabase
             .from('services')
             .delete()
@@ -486,31 +755,21 @@ async function deleteService(service) {
 
         if (error) throw error;
 
-        // RECORD SUCCESSFUL DELETION
+        await recordActivity('Service Deleted', service.title || 'Service deleted');
 
-        await recordActivity(
-            'Service Deleted',
-            service.title || 'A service was deleted'
-        );
-
-        document.getElementById('listMessage').textContent =
-            'Service deleted successfully.';
+        listMessage.style.color = '#16834b';
+        listMessage.textContent = 'Service deleted successfully.';
 
         await loadServices();
 
     } catch (error) {
-
-        document.getElementById('listMessage').textContent =
-            'Delete failed: ' + error.message;
-
+        listMessage.style.color = '#d94343';
+        listMessage.textContent = 'Delete failed: ' + error.message;
+        deleteButtons.forEach(button => button.disabled = false);
     }
-
 }
 
-// SAVE OR UPDATE SERVICE
-
 form.addEventListener('submit', async event => {
-
     event.preventDefault();
 
     const title = titleInput.value.trim();
@@ -522,7 +781,6 @@ form.addEventListener('submit', async event => {
     }
 
     const saveBtn = document.getElementById('saveBtn');
-
     const isEditing = editingId !== null;
     const serviceId = editingId;
 
@@ -530,7 +788,6 @@ form.addEventListener('submit', async event => {
     saveBtn.textContent = 'Saving...';
 
     try {
-
         let imageUrl = imageInput.value.trim();
 
         if (fileInput.files.length > 0) {
@@ -546,89 +803,107 @@ form.addEventListener('submit', async event => {
         let result;
 
         if (isEditing) {
-
             result = await supabase
                 .from('services')
                 .update(record)
                 .eq('id', serviceId);
-
         } else {
-
             result = await supabase
                 .from('services')
                 .insert([record]);
-
         }
 
         if (result.error) throw result.error;
 
-        // RECORD SUCCESSFUL ADD OR UPDATE
-
-        if (isEditing) {
-
-            await recordActivity(
-                'Service Updated',
-                title
-            );
-
-            showMessage(
-                'Service updated successfully!',
-                '#16834b'
-            );
-
-        } else {
-
-            await recordActivity(
-                'Service Added',
-                title
-            );
-
-            showMessage(
-                'New service added successfully!',
-                '#16834b'
-            );
-
-        }
+        await recordActivity(
+            isEditing ? 'Service Updated' : 'Service Added',
+            title
+        );
 
         resetForm();
 
+        showMessage(
+            isEditing ? 'Service updated successfully!' : 'New service added successfully!',
+            '#16834b'
+        );
+
+        listMessage.textContent = '';
         await loadServices();
 
     } catch (error) {
-
         showMessage('Error: ' + error.message, '#d94343');
-
     } finally {
-
         saveBtn.disabled = false;
-
-        saveBtn.textContent = editingId !== null
-            ? 'Update Service'
-            : 'Save Service';
-
+        saveBtn.textContent = editingId !== null ? 'Update Service' : 'Save Service';
     }
-
 });
 
-// NEW SERVICE BUTTON
+document.getElementById('newServiceBtn').addEventListener('click', () => {
+    resetForm();
+    document.getElementById('formPanel').scrollIntoView({ behavior: 'smooth' });
+});
 
-document.getElementById('newServiceBtn')
-    .addEventListener('click', () => {
+document.getElementById('cancelBtn').addEventListener('click', resetForm);
 
-        resetForm();
+document.getElementById('searchServices').addEventListener('input', renderServices);
 
-        document.getElementById('formPanel').scrollIntoView({
-            behavior: 'smooth'
-        });
+fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
 
-    });
+    if (!file) return;
 
-// CANCEL BUTTON
+    if (previewObjectUrl) {
+        URL.revokeObjectURL(previewObjectUrl);
+    }
 
-document.getElementById('cancelBtn')
-    .addEventListener('click', resetForm);
+    previewObjectUrl = URL.createObjectURL(file);
+    showPreview(previewObjectUrl);
+});
 
-// INITIALIZE
+imageInput.addEventListener('input', () => {
+    if (fileInput.files.length === 0) {
+        clearPreview();
+
+        if (imageInput.value.trim()) {
+            showPreview(imageInput.value.trim());
+        }
+    }
+});
+
+function openImage(url) {
+    document.getElementById('modalImage').src = url;
+    document.getElementById('imageModal').classList.add('show');
+}
+
+function closeImage() {
+    document.getElementById('imageModal').classList.remove('show');
+    document.getElementById('modalImage').removeAttribute('src');
+}
+
+document.getElementById('closeModal').addEventListener('click', closeImage);
+
+document.getElementById('imageModal').addEventListener('click', event => {
+    if (event.target.id === 'imageModal') closeImage();
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeImage();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async event => {
+    event.preventDefault();
+
+    if (!confirm('Are you sure you want to logout?')) return;
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert('Logout failed: ' + error.message);
+        return;
+    }
+
+    window.location.replace('index.html');
+});
 
 const loggedIn = await checkLogin();
 
@@ -640,3 +915,4 @@ if (loggedIn) {
 
 </body>
 </html>
+```

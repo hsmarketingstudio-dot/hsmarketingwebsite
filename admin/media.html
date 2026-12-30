@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HS Tech Solutions | Images & Media</title>
+<title>HS Tech Solutions | Media Library</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
-.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#172b46;padding:25px 15px;color:white}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:245px;background:#172b46;padding:25px 15px;color:white;overflow-y:auto}
 .brand{padding:10px 10px 28px;border-bottom:1px solid #ffffff25}
 .brand h2{font-size:21px}
 .brand p{font-size:12px;color:#aebed1;margin-top:7px}
@@ -21,42 +21,54 @@ body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
 .topbar a{color:#245b91;text-decoration:none;font-size:14px}
 .content{padding:30px;max-width:1400px;margin:auto}
 .heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px}
-.heading h1{font-size:26px;margin-bottom:8px}
+.heading h1{font-size:27px;margin-bottom:8px}
 .heading p{color:#7a8797;font-size:14px}
-.btn{border:0;border-radius:6px;padding:12px 18px;background:#245b91;color:white;cursor:pointer;font-size:13px}
-.btn:disabled{opacity:.6;cursor:not-allowed}
-.btn-danger{background:#d94343}
-.btn-light{background:#e9eef5;color:#263445}
 .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
 .summary-card,.panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:23px}
 .summary-card p{color:#7b8796;font-size:13px}
 .summary-card h2{font-size:27px;margin-top:12px;color:#245b91}
 .panel{margin-bottom:22px}
 .panel h3{font-size:17px;margin-bottom:20px}
-.field{margin-bottom:16px}
+.field{margin-bottom:17px}
 .field label{display:block;font-size:13px;font-weight:bold;margin-bottom:9px}
-.field input,.field textarea{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:6px;font-family:Arial;font-size:14px}
-.field textarea{min-height:85px;resize:vertical}
+.field input{width:100%;padding:13px;border:1px solid #dce3eb;border-radius:6px;font-family:Arial;font-size:14px}
 .note{font-size:12px;color:#7a8797;margin-top:8px;line-height:1.5}
+.btn{border:0;border-radius:6px;padding:12px 18px;background:#245b91;color:white;cursor:pointer;font-size:13px}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn-danger{background:#d94343}
+.btn-light{background:#e9eef5;color:#263445}
+.btn:hover{filter:brightness(.94)}
 .actions{display:flex;gap:10px;flex-wrap:wrap}
-.message{margin-top:15px;font-size:13px;min-height:18px;color:#245b91}
+.message{margin-top:15px;font-size:13px;min-height:18px;color:#245b91;line-height:1.5}
+.preview-box{display:none;margin:18px 0;padding:15px;background:#f5f8fc;border:1px solid #e2e9f1;border-radius:8px}
+.preview-box img{width:100%;max-width:260px;height:170px;object-fit:contain;background:#e8edf3;border-radius:6px;display:block;margin-bottom:10px}
+.preview-box p{font-size:12px;color:#667589;overflow-wrap:anywhere}
+.gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.gallery-toolbar input{padding:12px;border:1px solid #dce3eb;border-radius:6px;width:280px;max-width:100%;font-size:13px}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .media-card{border:1px solid #e8edf3;border-radius:9px;overflow:hidden;background:#fff}
-.media-card img{width:100%;height:180px;object-fit:cover;display:block;background:#edf1f6}
+.media-card img{width:100%;height:190px;object-fit:cover;display:block;background:#edf1f6;cursor:pointer}
 .media-info{padding:15px}
 .media-info h4{font-size:14px;margin-bottom:7px;overflow-wrap:anywhere}
 .media-info p{font-size:12px;color:#7a8797;margin-bottom:13px}
 .media-actions{display:flex;gap:8px;flex-wrap:wrap}
 .media-actions button{padding:9px 12px;font-size:12px}
 .empty{text-align:center;padding:35px;color:#8390a0;grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:#101c2bdc;z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-content{background:white;border-radius:10px;padding:15px;max-width:850px;width:100%;max-height:90vh;overflow:auto}
+.modal-content img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#edf1f6}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.modal-top h3{font-size:15px;overflow-wrap:anywhere}
+.modal-close{border:0;background:#e9eef5;border-radius:6px;padding:9px 13px;cursor:pointer}
 footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
-
-@media(max-width:950px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1100px){.gallery{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:850px){.sidebar{width:190px}.main{margin-left:190px}.summary{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){
 .sidebar{position:relative;width:100%;height:auto}
 .main{margin-left:0}.content{padding:17px}.topbar{padding:17px}
 .summary,.gallery{grid-template-columns:1fr}
+.gallery-toolbar input{width:100%}
 }
 </style>
 </head>
@@ -64,103 +76,119 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <body>
 
 <aside class="sidebar">
-<div class="brand">
-<h2>HS Tech Solutions</h2>
-<p>Administration Portal</p>
-</div>
+    <div class="brand">
+        <h2>HS Tech Solutions</h2>
+        <p>Administration Portal</p>
+    </div>
 
-<p class="menu-title">MAIN MENU</p>
-<a class="nav" href="dashboard.html">▦ Dashboard</a>
+    <p class="menu-title">MAIN MENU</p>
+    <a class="nav" href="dashboard.html">▦ Dashboard</a>
 
-<p class="menu-title">MANAGEMENT</p>
-<a class="nav" href="website-management.html">🌐 Website Management</a>
-<a class="nav active" href="media.html">🖼️ Images & Media</a>
-<a class="nav" href="services.html">⚙️ Services</a>
-<a class="nav" href="settings.html">🔐 Settings</a>
+    <p class="menu-title">MANAGEMENT</p>
+    <a class="nav" href="website-management.html">🌐 Website Management</a>
+    <a class="nav active" href="media.html">🖼️ Images & Media</a>
+    <a class="nav" href="services.html">⚙️ Services</a>
+    <a class="nav" href="inquiries.html">📩 Client Inquiries</a>
+    <a class="nav" href="settings.html">🔐 Settings</a>
+
+    <p class="menu-title">ACCOUNT</p>
+    <a class="nav" href="#" id="logoutBtn">↪ Logout</a>
 </aside>
 
 <div class="main">
 
 <header class="topbar">
-<h3>Images & Media Management</h3>
-<a href="dashboard.html">← Back to Dashboard</a>
+    <h3>Images & Media Management</h3>
+    <a href="dashboard.html">← Back to Dashboard</a>
 </header>
 
 <main class="content">
 
-<section class="heading">
-<div>
-<h1>Media Library</h1>
-<p>Upload and manage your website images.</p>
-</div>
-</section>
+    <section class="heading">
+        <div>
+            <h1>Media Library</h1>
+            <p>Upload, preview, search and manage your website gallery images.</p>
+        </div>
+    </section>
 
-<section class="summary">
+    <section class="summary">
+        <div class="summary-card">
+            <p>Total Gallery Images</p>
+            <h2 id="totalImages">0</h2>
+        </div>
 
-<div class="summary-card">
-<p>Total Gallery Images</p>
-<h2 id="totalImages">0</h2>
-</div>
+        <div class="summary-card">
+            <p>Storage Status</p>
+            <h2 id="storageStatus" style="font-size:18px">Checking...</h2>
+        </div>
 
-<div class="summary-card">
-<p>Storage Status</p>
-<h2 id="storageStatus" style="font-size:18px">Checking...</h2>
-</div>
+        <div class="summary-card">
+            <p>Library Status</p>
+            <h2 style="font-size:18px">Active</h2>
+        </div>
+    </section>
 
-<div class="summary-card">
-<p>Management</p>
-<h2 style="font-size:18px">Active</h2>
-</div>
+    <section class="panel">
+        <h3>Upload New Image</h3>
 
-</section>
+        <form id="uploadForm">
+            <div class="field">
+                <label for="imageFile">Choose Image *</label>
+                <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp,image/gif" required>
+                <p class="note">Supported formats: JPG, PNG, WEBP and GIF. Maximum size: 5 MB.</p>
+            </div>
 
-<section class="panel">
+            <div class="preview-box" id="previewBox">
+                <img id="previewImage" alt="Selected image preview">
+                <p id="previewDetails"></p>
+            </div>
 
-<h3>Upload New Image</h3>
+            <div class="field">
+                <label for="imageCaption">Image Caption</label>
+                <input type="text" id="imageCaption" maxlength="150" placeholder="Example: Website Design Project">
+            </div>
 
-<form id="uploadForm">
+            <div class="actions">
+                <button class="btn" id="uploadBtn" type="submit">Upload Image</button>
+                <button class="btn btn-light" id="clearBtn" type="reset">Clear</button>
+            </div>
 
-<div class="field">
-<label for="imageFile">Choose Image *</label>
-<input type="file" id="imageFile" accept="image/*" required>
-<p class="note">Maximum image size: 5 MB. Images will be uploaded to Supabase Storage.</p>
-</div>
+            <p class="message" id="uploadMessage"></p>
+        </form>
+    </section>
 
-<div class="field">
-<label for="imageCaption">Image Caption</label>
-<input type="text" id="imageCaption" placeholder="Example: Website Design Project">
-</div>
+    <section class="panel">
+        <div class="gallery-toolbar">
+            <div>
+                <h3 style="margin-bottom:5px">Gallery Images</h3>
+                <p class="note" id="galleryCount">Loading gallery...</p>
+            </div>
+            <input type="search" id="gallerySearch" placeholder="Search images by caption...">
+        </div>
 
-<div class="actions">
-<button class="btn" id="uploadBtn" type="submit">Upload Image</button>
-<button class="btn btn-light" type="reset">Clear</button>
-</div>
+        <div class="gallery" id="galleryList">
+            <div class="empty">Loading images...</div>
+        </div>
 
-<p class="message" id="uploadMessage"></p>
-
-</form>
-</section>
-
-<section class="panel">
-
-<h3>Gallery Images</h3>
-
-<div class="gallery" id="galleryList">
-<div class="empty">Loading images...</div>
-</div>
-
-<p class="message" id="galleryMessage"></p>
-
-</section>
+        <p class="message" id="galleryMessage"></p>
+    </section>
 
 </main>
 
 <footer>© 2026 HS Tech Solutions. All Rights Reserved.</footer>
+</div>
 
+<div class="modal" id="imageModal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="modal-content">
+        <div class="modal-top">
+            <h3 id="modalCaption">Image Preview</h3>
+            <button class="modal-close" id="closeModal" type="button">Close ✕</button>
+        </div>
+        <img id="modalImage" alt="Full image preview">
+    </div>
 </div>
 
 <script type="module">
-
 import { supabase } from '../lib/supabase.js';
 
 const form = document.getElementById('uploadForm');
@@ -168,18 +196,17 @@ const fileInput = document.getElementById('imageFile');
 const captionInput = document.getElementById('imageCaption');
 const uploadMessage = document.getElementById('uploadMessage');
 const gallery = document.getElementById('galleryList');
+const searchInput = document.getElementById('gallerySearch');
 
-// DISPLAY MESSAGE
+let allImages = [];
+let previewUrl = null;
 
 function message(element, text, color = '#245b91') {
     element.textContent = text;
     element.style.color = color;
 }
 
-// AUTHENTICATION
-
 async function checkLogin() {
-
     const { data, error } = await supabase.auth.getSession();
 
     if (error || !data.session) {
@@ -190,34 +217,84 @@ async function checkLogin() {
     return true;
 }
 
-// RECORD ADMIN ACTIVITY
+async function logout() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        alert('Logout failed: ' + error.message);
+        return;
+    }
+
+    window.location.replace('index.html');
+}
+
+document.getElementById('logoutBtn').addEventListener('click', async event => {
+    event.preventDefault();
+    if (confirm('Are you sure you want to logout?')) {
+        await logout();
+    }
+});
 
 async function recordActivity(activity, details) {
-
     try {
-
         const { error } = await supabase
             .from('admin_activity')
-            .insert([{
-                activity: activity,
-                details: details
-            }]);
+            .insert([{ activity, details }]);
 
-        if (error) {
-            console.error('Activity logging failed:', error);
-        }
-
+        if (error) console.error('Activity logging failed:', error);
     } catch (error) {
-
         console.error('Activity logging error:', error);
-
     }
 }
 
-// LOAD GALLERY
+function clearPreview() {
+    if (previewUrl) {
+        URL.revokeObjectURL(previewUrl);
+        previewUrl = null;
+    }
+
+    document.getElementById('previewBox').style.display = 'none';
+    document.getElementById('previewImage').removeAttribute('src');
+    document.getElementById('previewDetails').textContent = '';
+}
+
+fileInput.addEventListener('change', () => {
+    clearPreview();
+
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+        message(uploadMessage, 'Please select a valid image.', '#d94343');
+        fileInput.value = '';
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        message(uploadMessage, 'Image must be 5 MB or less.', '#d94343');
+        fileInput.value = '';
+        return;
+    }
+
+    previewUrl = URL.createObjectURL(file);
+
+    document.getElementById('previewImage').src = previewUrl;
+    document.getElementById('previewDetails').textContent =
+        file.name + ' • ' + (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+    document.getElementById('previewBox').style.display = 'block';
+
+    message(uploadMessage, '');
+});
+
+form.addEventListener('reset', () => {
+    setTimeout(() => {
+        clearPreview();
+        message(uploadMessage, '');
+    }, 0);
+});
 
 async function loadGallery() {
-
     gallery.innerHTML = '<div class="empty">Loading images...</div>';
 
     const { data, error } = await supabase
@@ -226,40 +303,43 @@ async function loadGallery() {
         .order('created_at', { ascending: false });
 
     if (error) {
-
         document.getElementById('storageStatus').textContent = 'Error';
-
         gallery.innerHTML = '';
 
         const empty = document.createElement('div');
         empty.className = 'empty';
-        empty.textContent = error.message;
-
+        empty.textContent = 'Unable to load gallery: ' + error.message;
         gallery.appendChild(empty);
 
+        document.getElementById('galleryCount').textContent = 'Gallery unavailable';
         return;
     }
 
-    const images = data || [];
+    allImages = data || [];
 
-    document.getElementById('totalImages').textContent = images.length;
+    document.getElementById('totalImages').textContent = allImages.length;
     document.getElementById('storageStatus').textContent = 'Connected';
 
+    renderGallery(allImages);
+}
+
+function renderGallery(images) {
     gallery.replaceChildren();
 
-    if (images.length === 0) {
+    document.getElementById('galleryCount').textContent =
+        'Showing ' + images.length + ' of ' + allImages.length + ' images';
 
+    if (!images.length) {
         const empty = document.createElement('div');
         empty.className = 'empty';
-        empty.textContent = 'No gallery images uploaded yet.';
-
+        empty.textContent = allImages.length
+            ? 'No images match your search.'
+            : 'No gallery images uploaded yet.';
         gallery.appendChild(empty);
-
         return;
     }
 
     images.forEach(item => {
-
         const card = document.createElement('article');
         card.className = 'media-card';
 
@@ -267,6 +347,7 @@ async function loadGallery() {
         img.src = item.image_url;
         img.alt = item.caption || 'Gallery image';
         img.loading = 'lazy';
+        img.addEventListener('click', () => openImage(item));
 
         const info = document.createElement('div');
         info.className = 'media-info';
@@ -275,66 +356,75 @@ async function loadGallery() {
         title.textContent = item.caption || 'Untitled Image';
 
         const date = document.createElement('p');
-
         date.textContent = item.created_at
-            ? new Date(item.created_at).toLocaleDateString()
+            ? new Date(item.created_at).toLocaleString()
             : 'Gallery image';
 
         const actions = document.createElement('div');
         actions.className = 'media-actions';
-
-        // COPY IMAGE URL
 
         const copy = document.createElement('button');
         copy.className = 'btn';
         copy.textContent = 'Copy URL';
 
         copy.addEventListener('click', async () => {
-
             try {
-
                 await navigator.clipboard.writeText(item.image_url);
-
-                message(
-                    document.getElementById('galleryMessage'),
-                    'Image URL copied!',
-                    '#16834b'
-                );
-
+                message(document.getElementById('galleryMessage'), 'Image URL copied!', '#16834b');
             } catch {
-
-                message(
-                    document.getElementById('galleryMessage'),
-                    'Could not copy URL.',
-                    '#d94343'
-                );
-
+                message(document.getElementById('galleryMessage'), 'Could not copy URL.', '#d94343');
             }
-
         });
 
-        // DELETE IMAGE
+        const view = document.createElement('button');
+        view.className = 'btn btn-light';
+        view.textContent = 'Preview';
+        view.addEventListener('click', () => openImage(item));
 
         const del = document.createElement('button');
         del.className = 'btn btn-danger';
         del.textContent = 'Delete';
-
         del.addEventListener('click', () => deleteImage(item));
 
-        actions.append(copy, del);
+        actions.append(copy, view, del);
         info.append(title, date, actions);
         card.append(img, info);
-
-        gallery.append(card);
-
+        gallery.appendChild(card);
     });
-
 }
 
-// UPLOAD IMAGE TO SUPABASE STORAGE
+searchInput.addEventListener('input', () => {
+    const term = searchInput.value.trim().toLowerCase();
+
+    const filtered = allImages.filter(item =>
+        (item.caption || '').toLowerCase().includes(term)
+    );
+
+    renderGallery(filtered);
+});
+
+function openImage(item) {
+    document.getElementById('modalImage').src = item.image_url;
+    document.getElementById('modalCaption').textContent = item.caption || 'Image Preview';
+    document.getElementById('imageModal').classList.add('show');
+}
+
+function closeImageModal() {
+    document.getElementById('imageModal').classList.remove('show');
+    document.getElementById('modalImage').removeAttribute('src');
+}
+
+document.getElementById('closeModal').addEventListener('click', closeImageModal);
+
+document.getElementById('imageModal').addEventListener('click', event => {
+    if (event.target.id === 'imageModal') closeImageModal();
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') closeImageModal();
+});
 
 async function uploadImage(file) {
-
     if (!file.type.startsWith('image/')) {
         throw new Error('Please select an image.');
     }
@@ -344,7 +434,6 @@ async function uploadImage(file) {
     }
 
     const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
-
     const path = `gallery/${Date.now()}-${safeName}`;
 
     const { error } = await supabase.storage
@@ -363,10 +452,7 @@ async function uploadImage(file) {
     return data.publicUrl;
 }
 
-// UPLOAD FORM
-
 form.addEventListener('submit', async event => {
-
     event.preventDefault();
 
     const file = fileInput.files[0];
@@ -377,12 +463,10 @@ form.addEventListener('submit', async event => {
     }
 
     const btn = document.getElementById('uploadBtn');
-
     btn.disabled = true;
     btn.textContent = 'Uploading...';
 
     try {
-
         const uploadedUrl = await uploadImage(file);
         const caption = captionInput.value.trim();
 
@@ -399,69 +483,44 @@ form.addEventListener('submit', async event => {
             );
         }
 
-        // RECORD SUCCESSFUL UPLOAD
-
         await recordActivity(
             'Gallery Image Uploaded',
             caption || 'New gallery image uploaded'
         );
 
-        message(
-            uploadMessage,
-            'Image uploaded successfully!',
-            '#16834b'
-        );
+        message(uploadMessage, 'Image uploaded successfully!', '#16834b');
 
         form.reset();
-
         await loadGallery();
 
     } catch (error) {
-
-        message(
-            uploadMessage,
-            'Error: ' + error.message,
-            '#d94343'
-        );
-
+        message(uploadMessage, 'Error: ' + error.message, '#d94343');
     } finally {
-
         btn.disabled = false;
         btn.textContent = 'Upload Image';
-
     }
-
 });
 
-// DELETE IMAGE
-
 async function deleteImage(item) {
-
     if (!confirm('Are you sure you want to permanently delete this image?')) {
         return;
     }
 
-    try {
+    const galleryMessage = document.getElementById('galleryMessage');
 
-        message(
-            document.getElementById('galleryMessage'),
-            'Deleting image...'
-        );
+    try {
+        message(galleryMessage, 'Deleting image...');
 
         const marker = '/storage/v1/object/public/website-images/';
-        const imageUrl = item.image_url;
-
-        const markerIndex = imageUrl.indexOf(marker);
+        const markerIndex = item.image_url.indexOf(marker);
 
         if (markerIndex === -1) {
             throw new Error('Storage image path could not be identified.');
         }
 
         const filePath = decodeURIComponent(
-            imageUrl.substring(markerIndex + marker.length)
+            item.image_url.substring(markerIndex + marker.length)
         );
-
-        // DELETE STORAGE IMAGE
 
         const { error: storageError } = await supabase.storage
             .from('website-images')
@@ -469,57 +528,36 @@ async function deleteImage(item) {
 
         if (storageError) throw storageError;
 
-        // DELETE DATABASE RECORD
-
         const { error: databaseError } = await supabase
             .from('gallery')
             .delete()
             .eq('id', item.id);
 
         if (databaseError) {
-
             throw new Error(
                 'Storage image deleted, but database record could not be deleted: ' +
                 databaseError.message
             );
-
         }
-
-        // RECORD SUCCESSFUL DELETION
 
         await recordActivity(
             'Gallery Image Deleted',
             item.caption || 'Gallery image deleted'
         );
 
-        message(
-            document.getElementById('galleryMessage'),
-            'Image permanently deleted successfully!',
-            '#16834b'
-        );
-
+        message(galleryMessage, 'Image deleted successfully!', '#16834b');
         await loadGallery();
 
     } catch (error) {
-
-        message(
-            document.getElementById('galleryMessage'),
-            'Delete failed: ' + error.message,
-            '#d94343'
-        );
-
+        message(galleryMessage, 'Delete failed: ' + error.message, '#d94343');
     }
-
 }
-
-// INITIALIZE PAGE
 
 const loggedIn = await checkLogin();
 
 if (loggedIn) {
     await loadGallery();
 }
-
 </script>
 
 </body>
