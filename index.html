@@ -1363,6 +1363,7 @@ footer {
             <li><a href="#services">Services</a></li>
             <li><a href="#packages">Packages</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#projects">Projects</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
 
@@ -1733,6 +1734,34 @@ footer {
             </div>
 
         </div>
+    </div>
+</section>
+
+<!-- COMPLETED PROJECTS -->
+<section class="section" id="projects">
+    <div class="container">
+
+        <div class="section-top center">
+            <div class="section-label">OUR PROJECTS</div>
+
+            <h2 class="section-heading">
+                Projects We Have Delivered
+            </h2>
+
+            <p class="section-description">
+                Explore our completed projects and the work
+                delivered to our clients.
+            </p>
+        </div>
+
+        <div class="portfolio-grid" id="completedProjects">
+
+            <p style="text-align:center;grid-column:1/-1;">
+                Loading completed projects...
+            </p>
+
+        </div>
+
     </div>
 </section>
 
@@ -2184,25 +2213,12 @@ async function loadServices() {
 }
 
 loadServices();
-
 /* GALLERY DESIGN */
 const galleryStyle = document.createElement("style");
 
 galleryStyle.textContent = `
-    .gallery-section {
-        background: var(--offwhite);
-    }
 
-   .gallery-section {
-    background: #f8f7f4;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    margin-top: 40px;
-}
+    .gallery-section 
 
 .gallery-card {
     position: relative;
@@ -2457,6 +2473,56 @@ async function loadGallery() {
 }
 
 loadGallery();
+
+/* LOAD COMPLETED PROJECTS FROM SUPABASE */
+
+const completedProjects = document.getElementById("completedProjects");
+
+async function loadCompletedProjects() {
+    if (!completedProjects) return;
+
+    try {
+        const { data, error } = await supabase
+            .from("projects")
+            .select("id, project_name, client_name, description, status, created_at")
+            .eq("status", "Completed")
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        completedProjects.innerHTML = "";
+
+        if (!data || data.length === 0) {
+            completedProjects.innerHTML =
+                '<p style="text-align:center;grid-column:1/-1;">Completed projects will appear here soon.</p>';
+            return;
+        }
+
+        data.forEach(function(project) {
+            const card = document.createElement("div");
+            card.className = "portfolio-card";
+
+            const title = document.createElement("h3");
+            title.textContent = project.project_name;
+
+            const client = document.createElement("p");
+            client.textContent = "Client: " + project.client_name;
+
+            const description = document.createElement("p");
+            description.textContent = project.description || "";
+
+            card.append(title, client, description);
+            completedProjects.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Projects loading error:", error);
+        completedProjects.innerHTML =
+            '<p style="text-align:center;grid-column:1/-1;">Projects could not be loaded.</p>';
+    }
+}
+
+loadCompletedProjects();
 
 /* CONTACT FORM - HS TECH SOLUTIONS */
 const contactForm = document.getElementById("contactForm");
