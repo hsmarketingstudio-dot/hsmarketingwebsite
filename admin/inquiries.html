@@ -1,0 +1,404 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HS Tech Solutions | Client Inquiries</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#172b46;color:white;padding:25px 15px;position:fixed;top:0;bottom:0;left:0;overflow-y:auto;z-index:10}
+.brand{padding:10px 12px 30px;border-bottom:1px solid #ffffff20}
+.brand h2{font-size:21px}
+.brand p{color:#aebed1;font-size:12px;margin-top:6px}
+.menu-title{font-size:11px;color:#91a4bc;margin:28px 12px 12px;letter-spacing:1px}
+.nav-link{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:5px;color:#dce5f0;text-decoration:none;border-radius:7px;font-size:14px}
+.nav-link:hover,.nav-link.active{background:#29496e;color:white}
+.nav-link span{font-size:19px}
+.sidebar-bottom{margin-top:35px;border-top:1px solid #ffffff20;padding-top:15px}
+.logout{width:100%;background:#d94343;color:white;padding:12px;border:0;border-radius:7px;cursor:pointer;font-size:14px}
+.main{margin-left:250px;width:calc(100% - 250px)}
+.topbar{background:white;padding:19px 30px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px #00000008}
+.topbar h3{font-size:17px}
+.admin-info{display:flex;align-items:center;gap:12px;font-size:13px;color:#65758a}
+.avatar{width:38px;height:38px;background:#245b91;color:white;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.content{padding:30px;max-width:1600px;margin:auto}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.welcome h1{font-size:27px;margin-bottom:8px}
+.welcome p{color:#7a8797;font-size:14px}
+.refresh{background:#245b91;color:white;border:0;padding:11px 16px;border-radius:6px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:22px}
+.stat{background:white;border:1px solid #e8edf3;border-radius:9px;padding:20px}
+.stat p{font-size:13px;color:#778598;margin-bottom:13px}
+.stat h2{font-size:27px}
+.panel{background:white;border:1px solid #e8edf3;border-radius:10px;padding:22px;margin-bottom:22px}
+.panel-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.panel-header h3{font-size:16px}
+.panel-header small{color:#8490a0}
+.filters{display:grid;grid-template-columns:1.5fr 1fr;gap:12px;margin-bottom:18px}
+.filters input,.filters select{width:100%;padding:12px;border:1px solid #dfe5ed;border-radius:7px;font-size:13px;background:white;color:#263445}
+.inquiry-list{display:flex;flex-direction:column;gap:14px}
+.inquiry-card{border:1px solid #e8edf3;border-left:4px solid #245b91;border-radius:8px;padding:17px}
+.inquiry-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.client-name{font-size:16px;font-weight:bold}
+.date{font-size:11px;color:#8490a0;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:9px 20px;font-size:12px;color:#63748a;margin-bottom:13px;overflow-wrap:anywhere}
+.service{display:inline-block;background:#edf4fc;color:#245b91;padding:6px 10px;border-radius:5px;font-size:11px;font-weight:bold}
+.message{font-size:13px;color:#53657b;line-height:1.6;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.status{font-size:11px;padding:6px 10px;border-radius:20px;font-weight:bold;background:#fff4df;color:#956000}
+.status.reviewed{background:#e8f1ff;color:#245b91}
+.status.in-progress{background:#eeeaff;color:#6551a8}
+.status.completed{background:#e5f6ec;color:#16834b}
+.status-select{padding:8px;border:1px solid #dfe5ed;border-radius:6px;background:white;font-size:12px;color:#263445}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #edf0f4}
+.contact-links{display:flex;gap:14px;flex-wrap:wrap}
+.contact-links a{font-size:12px;color:#245b91;text-decoration:none}
+.empty{text-align:center;padding:35px;color:#8490a0;font-size:13px}
+.error{color:#d94343}
+.mobile-menu{display:none;background:#245b91;color:white;border:0;padding:9px 13px;border-radius:6px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){
+.sidebar{transform:translateX(-100%);transition:.25s}
+.sidebar.open{transform:translateX(0)}
+.main{margin-left:0;width:100%}
+.topbar{padding:15px}
+.mobile-menu{display:block}
+.content{padding:17px}
+.welcome h1{font-size:23px}
+.filters{grid-template-columns:1fr}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar" id="sidebar">
+<div class="brand">
+<h2>HS Tech Solutions</h2>
+<p>Administration Portal</p>
+</div>
+
+<p class="menu-title">MAIN MENU</p>
+<a href="dashboard.html" class="nav-link"><span>▦</span> Dashboard</a>
+
+<p class="menu-title">MANAGEMENT</p>
+<a href="website-management.html" class="nav-link"><span>🌐</span> Website Management</a>
+<a href="media.html" class="nav-link"><span>🖼️</span> Images & Media</a>
+<a href="services.html" class="nav-link"><span>⚙️</span> Services</a>
+<a href="inquiries.html" class="nav-link active"><span>📩</span> Client Inquiries</a>
+<a href="settings.html" class="nav-link"><span>🔐</span> Settings</a>
+
+<p class="menu-title">ACCOUNT</p>
+<div class="sidebar-bottom">
+<button class="logout" id="logoutBtn">↪ Logout</button>
+</div>
+</aside>
+
+<div class="main">
+
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:15px">
+<button class="mobile-menu" id="menuBtn">☰</button>
+<h3>Client Inquiries</h3>
+</div>
+<div class="admin-info">
+<div>
+<div id="adminName">Administrator</div>
+<small>Admin Account</small>
+</div>
+<div class="avatar">HS</div>
+</div>
+</header>
+
+<main class="content">
+
+<section class="welcome">
+<div>
+<h1>Enquiries Management</h1>
+<p>Manage and review all enquiries received from your website.</p>
+</div>
+<button class="refresh" id="refreshBtn">↻ Refresh Data</button>
+</section>
+
+<section class="stats">
+<div class="stat">
+<p>Total Inquiries</p>
+<h2 id="totalCount">—</h2>
+</div>
+<div class="stat">
+<p>New Inquiries</p>
+<h2 id="newCount">—</h2>
+</div>
+<div class="stat">
+<p>In Progress</p>
+<h2 id="progressCount">—</h2>
+</div>
+<div class="stat">
+<p>Completed</p>
+<h2 id="completedCount">—</h2>
+</div>
+</section>
+
+<section class="panel">
+<div class="panel-header">
+<div>
+<h3>All Client Inquiries</h3>
+<small id="resultCount">Loading records...</small>
+</div>
+</div>
+
+<div class="filters">
+<input type="search" id="searchInput" placeholder="Search name, email, phone or service...">
+<select id="statusFilter">
+<option value="All">All Statuses</option>
+<option value="New">New</option>
+<option value="Reviewed">Reviewed</option>
+<option value="In Progress">In Progress</option>
+<option value="Completed">Completed</option>
+</select>
+</div>
+
+<div id="inquiryContainer" class="empty">
+Loading client inquiries...
+</div>
+</section>
+
+</main>
+
+<footer style="text-align:center;padding:25px;color:#8995a4;font-size:12px">
+© 2026 HS Tech Solutions. All Rights Reserved.
+</footer>
+
+</div>
+</div>
+
+<script type="module">
+import { supabase } from '../lib/supabase.js';
+
+const container = document.getElementById('inquiryContainer');
+const searchInput = document.getElementById('searchInput');
+const statusFilter = document.getElementById('statusFilter');
+
+let inquiries = [];
+let loading = false;
+
+const {data:{session},error:authError} = await supabase.auth.getSession();
+
+if(authError || !session){
+window.location.replace('index.html');
+}else{
+document.getElementById('adminName').textContent =
+(session.user.email || 'Administrator').split('@')[0];
+}
+
+document.getElementById('menuBtn').addEventListener('click',()=>{
+document.getElementById('sidebar').classList.toggle('open');
+});
+
+function updateStats(){
+document.getElementById('totalCount').textContent = inquiries.length;
+document.getElementById('newCount').textContent =
+inquiries.filter(x=>(x.status || 'New')==='New').length;
+document.getElementById('progressCount').textContent =
+inquiries.filter(x=>x.status==='In Progress').length;
+document.getElementById('completedCount').textContent =
+inquiries.filter(x=>x.status==='Completed').length;
+}
+
+function makeLink(label,href){
+const a=document.createElement('a');
+a.textContent=label;
+a.href=href;
+a.target='_blank';
+a.rel='noopener noreferrer';
+return a;
+}
+
+function renderInquiries(){
+const term=searchInput.value.trim().toLowerCase();
+const filter=statusFilter.value;
+
+const filtered=inquiries.filter(item=>{
+const searchable=[
+item.name,item.email,item.phone,item.service,item.message
+].join(' ').toLowerCase();
+
+const matchesSearch=searchable.includes(term);
+const matchesStatus=filter==='All' || (item.status || 'New')===filter;
+return matchesSearch && matchesStatus;
+});
+
+container.innerHTML='';
+container.className='';
+
+document.getElementById('resultCount').textContent =
+'Showing '+filtered.length+' of '+inquiries.length+' enquiries';
+
+if(filtered.length===0){
+container.className='empty';
+container.textContent='No matching enquiries found.';
+return;
+}
+
+const list=document.createElement('div');
+list.className='inquiry-list';
+
+filtered.forEach(item=>{
+const card=document.createElement('article');
+card.className='inquiry-card';
+
+const top=document.createElement('div');
+top.className='inquiry-top';
+
+const identity=document.createElement('div');
+const name=document.createElement('div');
+name.className='client-name';
+name.textContent=item.name || 'Unnamed Client';
+
+const date=document.createElement('div');
+date.className='date';
+date.textContent=item.created_at ?
+new Date(item.created_at).toLocaleString() : 'Date unavailable';
+
+identity.append(name,date);
+
+const badge=document.createElement('span');
+const currentStatus=item.status || 'New';
+badge.className='status '+currentStatus.toLowerCase().replaceAll(' ','-');
+badge.textContent=currentStatus;
+
+top.append(identity,badge);
+
+const meta=document.createElement('div');
+meta.className='meta';
+
+const email=document.createElement('span');
+email.textContent='✉ '+(item.email || 'No email');
+
+const phone=document.createElement('span');
+phone.textContent='☎ '+(item.phone || 'No phone provided');
+
+meta.append(email,phone);
+
+const service=document.createElement('span');
+service.className='service';
+service.textContent=item.service || 'Service not specified';
+
+const message=document.createElement('p');
+message.className='message';
+message.textContent=item.message || 'No message provided';
+
+const bottom=document.createElement('div');
+bottom.className='card-bottom';
+
+const contacts=document.createElement('div');
+contacts.className='contact-links';
+
+if(item.email){
+contacts.append(makeLink('✉ Email Client','mailto:'+item.email));
+}
+
+if(item.phone){
+const cleanPhone=item.phone.replace(/[^\d+]/g,'');
+if(cleanPhone){
+contacts.append(makeLink('☎ Call Client','tel:'+cleanPhone));
+}
+}
+
+const select=document.createElement('select');
+select.className='status-select';
+select.setAttribute('aria-label','Update inquiry status');
+
+['New','Reviewed','In Progress','Completed'].forEach(value=>{
+const option=document.createElement('option');
+option.value=value;
+option.textContent=value;
+option.selected=value===currentStatus;
+select.appendChild(option);
+});
+
+select.addEventListener('change',()=>updateStatus(item.id,select));
+
+bottom.append(contacts,select);
+card.append(top,meta,service,message,bottom);
+list.appendChild(card);
+});
+
+container.appendChild(list);
+}
+
+async function loadInquiries(){
+if(loading)return;
+loading=true;
+
+container.className='empty';
+container.textContent='Loading client inquiries...';
+
+try{
+const {data,error}=await supabase
+.from('client_inquiries')
+.select('id,name,email,phone,service,message,status,created_at')
+.order('created_at',{ascending:false});
+
+if(error)throw error;
+
+inquiries=data || [];
+updateStats();
+renderInquiries();
+
+}catch(error){
+console.error('Inquiry loading error:',error);
+container.className='empty error';
+container.textContent='Unable to load enquiries. Check your admin permissions and refresh.';
+document.getElementById('resultCount').textContent='Database connection issue';
+}finally{
+loading=false;
+}
+}
+
+async function updateStatus(id,select){
+const newStatus=select.value;
+select.disabled=true;
+
+try{
+const {error}=await supabase
+.from('client_inquiries')
+.update({status:newStatus})
+.eq('id',id);
+
+if(error)throw error;
+
+const record=inquiries.find(item=>item.id===id);
+if(record)record.status=newStatus;
+
+updateStats();
+renderInquiries();
+
+}catch(error){
+console.error('Status update error:',error);
+alert('Unable to update status. Please check database permissions.');
+select.disabled=false;
+}
+}
+
+searchInput.addEventListener('input',renderInquiries);
+statusFilter.addEventListener('change',renderInquiries);
+document.getElementById('refreshBtn').addEventListener('click',loadInquiries);
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+const {error}=await supabase.auth.signOut();
+if(!error)window.location.replace('index.html');
+else alert(error.message);
+});
+
+if(session){
+await loadInquiries();
+}
+</script>
+</body>
+</html>
