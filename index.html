@@ -2410,6 +2410,29 @@ galleryStyle.textContent = `
 
 document.head.appendChild(galleryStyle);
 
+/* CREATE GALLERY SECTION AFTER PORTFOLIO */
+
+const portfolioSection = document.getElementById("portfolio");
+
+if (portfolioSection && !document.getElementById("gallery")) {
+    portfolioSection.insertAdjacentHTML("afterend", `
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-top center">
+                    <div class="section-label">OUR GALLERY</div>
+                    <h2 class="section-heading">Our Work & Creative Moments</h2>
+                    <p class="section-description">
+                        Explore images and creative work from HS Tech Solutions.
+                    </p>
+                </div>
+
+                <div class="gallery-grid" id="galleryGrid">
+                    <p class="services-loading">Loading gallery...</p>
+                </div>
+            </div>
+        </section>
+    `);
+}
 
 /* LOAD GALLERY IMAGES FROM SUPABASE */
 
