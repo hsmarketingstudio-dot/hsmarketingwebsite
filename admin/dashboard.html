@@ -96,6 +96,117 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 .activity-tools{flex-wrap:wrap}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}}
+
+
+/* BUSINESS ANALYTICS */
+
+.analytics-container {
+    padding: 20px 0;
+}
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.analytics-heading h4,
+.analytics-chart h4 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.analytics-heading p {
+    font-size: 12px;
+    color: #8490a0;
+}
+
+.analytics-status {
+    background: #e5f6ec;
+    color: #16834b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.analytics-stat {
+    background: #f7f9fc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.analytics-stat span {
+    display: block;
+    color: #778598;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.analytics-stat strong {
+    font-size: 24px;
+    color: #245b91;
+}
+
+.analytics-chart {
+    border-top: 1px solid #edf0f4;
+    padding-top: 22px;
+}
+
+.analytics-chart h4 {
+    margin-bottom: 22px;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: 85px 1fr 30px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    font-size: 12px;
+}
+
+.chart-track {
+    height: 11px;
+    background: #edf0f4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.chart-fill {
+    height: 100%;
+    width: 0%;
+    background: #245b91;
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.chart-row strong {
+    text-align: right;
+    font-size: 12px;
+}
+
+@media(max-width:650px) {
+    .analytics-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics-heading {
+        align-items: flex-start;
+    }
+}
+
+
 </style>
 </head>
 <body>
@@ -163,10 +274,82 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 </section>
 
 <section class="dashboard-grid">
-<div class="panel">
-<div class="panel-header"><h3>Business Analytics</h3><span>Overview</span></div>
-<div class="chart-area">Business analytics will appear here after business records are connected.</div>
-</div>
+    <div class="panel">
+        <div class="panel-header">
+            <h3>Business Analytics</h3>
+            <span>Business Overview</span>
+        </div>
+
+        <div class="analytics-container">
+            <div class="analytics-heading">
+                <div>
+                    <h4>Website Performance</h4>
+                    <p>Live records from your management system</p>
+                </div>
+                <span class="analytics-status">Live Data</span>
+            </div>
+
+            <div class="analytics-stats">
+                <div class="analytics-stat">
+                    <span>Total Services</span>
+                    <strong id="analyticsServices">0</strong>
+                </div>
+
+                <div class="analytics-stat">
+                    <span>Gallery Images</span>
+                    <strong id="analyticsGallery">0</strong>
+                </div>
+
+                <div class="analytics-stat">
+                    <span>Client Inquiries</span>
+                    <strong id="analyticsInquiries">0</strong>
+                </div>
+
+                <div class="analytics-stat">
+                    <span>Completed Projects</span>
+                    <strong id="analyticsCompleted">0</strong>
+                </div>
+            </div>
+
+            <div class="analytics-chart">
+                <h4>Business Records Overview</h4>
+
+                <div class="chart-row">
+                    <span>Services</span>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="barServices"></div>
+                    </div>
+                    <strong id="barServicesValue">0</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>Gallery</span>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="barGallery"></div>
+                    </div>
+                    <strong id="barGalleryValue">0</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>Inquiries</span>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="barInquiries"></div>
+                    </div>
+                    <strong id="barInquiriesValue">0</strong>
+                </div>
+
+                <div class="chart-row">
+                    <span>Completed</span>
+                    <div class="chart-track">
+                        <div class="chart-fill" id="barCompleted"></div>
+                    </div>
+                    <strong id="barCompletedValue">0</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <div class="panel">
 <div class="panel-header"><h3>Quick Actions</h3><span>Management shortcuts</span></div>
 <div class="quick-actions">
@@ -248,8 +431,59 @@ if(authError||!session){
 window.location.replace('index.html');
 }else{
 document.getElementById('adminEmail').textContent=session.user.email||'Admin';
+document.getElementById('authStatus').textContent = 'Authenticated';
+document.getElementById('authStatus').className = 'online';
 document.getElementById('adminName').textContent=(session.user.email||'Administrator').split('@')[0];
 }
+
+
+async function loadBusinessAnalytics() {
+    try {
+        const [services, gallery, inquiries, projects] = await Promise.all([
+            supabase.from('services').select('id', { count: 'exact', head: true }),
+            supabase.from('gallery').select('id', { count: 'exact', head: true }),
+            supabase.from('client_inquiries').select('id', { count: 'exact', head: true }),
+            supabase.from('projects').select('status')
+        ]);
+
+        if (services.error) throw services.error;
+        if (gallery.error) throw gallery.error;
+        if (inquiries.error) throw inquiries.error;
+        if (projects.error) throw projects.error;
+
+        const serviceCount = services.count || 0;
+        const galleryCount = gallery.count || 0;
+        const inquiryCount = inquiries.count || 0;
+
+        const completedCount = (projects.data || [])
+            .filter(item => item.status === 'Completed').length;
+
+        document.getElementById('analyticsServices').textContent = serviceCount;
+        document.getElementById('analyticsGallery').textContent = galleryCount;
+        document.getElementById('analyticsInquiries').textContent = inquiryCount;
+        document.getElementById('analyticsCompleted').textContent = completedCount;
+
+        const values = [
+            ['Services', serviceCount, 'barServices', 'barServicesValue'],
+            ['Gallery', galleryCount, 'barGallery', 'barGalleryValue'],
+            ['Inquiries', inquiryCount, 'barInquiries', 'barInquiriesValue'],
+            ['Completed', completedCount, 'barCompleted', 'barCompletedValue']
+        ];
+
+        const maximum = Math.max(...values.map(item => item[1]), 1);
+
+        values.forEach(([name, count, barId, valueId]) => {
+            document.getElementById(barId).style.width =
+                count === 0 ? '0%' : Math.max((count / maximum) * 100, 3) + '%';
+
+            document.getElementById(valueId).textContent = count;
+        });
+
+    } catch (error) {
+        console.error('Business analytics error:', error);
+    }
+}
+
 
 async function loadServicesCount(){
 const countElement=document.getElementById('servicesCount');
@@ -504,6 +738,7 @@ loadServicesCount(),
 loadGalleryCount(),
 loadInquiryCount(),
 loadProjectsCount(),
+loadBusinessAnalytics(),
 loadRecentInquiries(),
 loadRecentGallery(),
 loadRecentActivity()
@@ -514,6 +749,7 @@ loadServicesCount();
 loadGalleryCount();
 loadInquiryCount();
 loadProjectsCount();
+loadBusinessAnalytics();
 loadRecentInquiries();
 loadRecentGallery();
 loadRecentActivity();
