@@ -2213,54 +2213,76 @@ async function loadServices() {
 }
 
 loadServices();
+
 /* GALLERY DESIGN */
 const galleryStyle = document.createElement("style");
 
 galleryStyle.textContent = `
 
-    .gallery-section 
+.gallery-section {
+    background: #f8f7f4;
+    padding: 80px 0;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
 
 .gallery-card {
     position: relative;
     overflow: hidden;
-    background: #fff;
-    border-radius: 14px;
+    background: #ffffff;
     border: 1px solid #e9e5df;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.05);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .gallery-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.10);
 }
 
 .gallery-card img {
     width: 100%;
-    height: 250px;
+    height: 230px;
     display: block;
     object-fit: cover;
-    transition: transform 0.5s ease;
+    transition: transform 0.4s ease;
 }
 
 .gallery-card:hover img {
-    transform: scale(1.06);
+    transform: scale(1.04);
 }
 
 .gallery-caption {
-    padding: 17px 18px;
+    padding: 17px 18px 6px;
     color: #49382c;
     font-size: 15px;
     font-weight: 600;
 }
 
+.gallery-date {
+    padding: 5px 18px 16px;
+    color: #888078;
+    font-size: 12px;
+}
+
 @media (max-width: 900px) {
     .gallery-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 }
 
 @media (max-width: 600px) {
+    .gallery-section {
+        padding: 55px 0;
+    }
+
     .gallery-grid {
         grid-template-columns: 1fr;
         gap: 18px;
@@ -2271,43 +2293,6 @@ galleryStyle.textContent = `
     }
 }
 
-    .gallery-card {
-        background: white;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        overflow: hidden;
-        transition: .3s ease;
-    }
-
-    .gallery-card:hover {
-        transform: translateY(-5px);
-        box-shadow: var(--shadow);
-    }
-
-    .gallery-card img {
-        width: 100%;
-        height: 240px;
-        object-fit: cover;
-        display: block;
-    }
-
-    .gallery-caption {
-        padding: 17px 19px 5px;
-        font-size: 14px;
-        font-weight: 700;
-    }
-
-    .gallery-date {
-        padding: 5px 19px 16px;
-        font-size: 11px;
-        color: var(--muted);
-    }
-
-    @media(max-width: 760px) {
-        .gallery-grid {
-            grid-template-columns: 1fr;
-        }
-    }
 `;
 
 document.head.appendChild(galleryStyle);
@@ -2333,42 +2318,130 @@ if (portfolioNavLink && !document.querySelector('.nav-links a[href="#gallery"]')
     });
 }
 
-/* CREATE GALLERY SECTION AFTER PORTFOLIO */
-const portfolioSection = document.getElementById("portfolio");
 
-if (portfolioSection && !document.getElementById("gallery")) {
-    portfolioSection.insertAdjacentHTML("afterend", `
-        <section class="section gallery-section" id="gallery">
-            <div class="container">
-                <div class="section-top center">
-                    <div class="section-label">OUR GALLERY</div>
-                    <h2 class="section-heading">Our Work & Creative Moments</h2>
-                    <p class="section-description">
-                        Explore images and creative work from HS Tech Solutions.
-                    </p>
-                </div>
+/* GALLERY DESIGN */
+const galleryStyle = document.createElement("style");
 
-                <div class="gallery-grid" id="galleryGrid">
-                    <p class="services-loading">Loading gallery...</p>
-                </div>
-            </div>
-        </section>
-    `);
+galleryStyle.textContent = `
+
+/* GALLERY SECTION */
+#gallery.gallery-section {
+    background: #f8f7f4;
+    padding: 80px 0;
 }
 
+/* GALLERY GRID */
+#gallery .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
+    margin-top: 40px;
+    align-items: start;
+}
+
+/* GALLERY CARD */
+#gallery .gallery-card {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e9e5df;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#gallery .gallery-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.10);
+}
+
+/* GALLERY IMAGE */
+#gallery .gallery-card img {
+    display: block;
+    width: 100% !important;
+    height: 220px !important;
+    max-width: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+}
+
+#gallery .gallery-card:hover img {
+    transform: scale(1.04);
+}
+
+/* GALLERY CAPTION */
+#gallery .gallery-caption {
+    padding: 17px 18px 6px;
+    color: #49382c;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+/* GALLERY DATE */
+#gallery .gallery-date {
+    padding: 5px 18px 16px;
+    color: #888078;
+    font-size: 12px;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    #gallery .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 20px !important;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #gallery.gallery-section {
+        padding: 55px 0;
+    }
+
+    #gallery .gallery-grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    #gallery .gallery-card img {
+        height: 230px !important;
+    }
+}
+
+`;
+
+document.head.appendChild(galleryStyle);
+
+
 /* LOAD GALLERY IMAGES FROM SUPABASE */
+
 const galleryGrid = document.getElementById("galleryGrid");
 
 async function loadGallery() {
+
     if (!galleryGrid) return;
 
+    galleryGrid.innerHTML =
+        '<p class="services-loading">Loading gallery...</p>';
+
     try {
+
         const { data, error } = await supabase
             .from("gallery")
             .select("id, image_url, caption, created_at")
             .order("created_at", { ascending: false });
 
-        if (error) throw error;
+        if (error) {
+            console.error("SUPABASE GALLERY ERROR:", error);
+            throw error;
+        }
+
+        console.log("GALLERY DATA:", data);
 
         galleryGrid.innerHTML = "";
 
@@ -2379,6 +2452,7 @@ async function loadGallery() {
         }
 
         data.forEach(function(item) {
+
             const card = document.createElement("article");
             card.className = "gallery-card";
 
@@ -2386,15 +2460,35 @@ async function loadGallery() {
             image.src = item.image_url;
             image.alt = item.caption || "HS Tech Solutions Gallery";
             image.loading = "lazy";
+
+            image.onerror = function() {
+                console.error("IMAGE FAILED TO LOAD:", item.image_url);
+            };
+
+            const caption = document.createElement("div");
+            caption.className = "gallery-caption";
+            caption.textContent =
+                item.caption || "HS Tech Solutions Project";
+
+            const date = document.createElement("div");
+            date.className = "gallery-date";
+            date.textContent = item.created_at
+                ? new Date(item.created_at).toLocaleDateString()
+                : "";
+
+            card.append(image, caption, date);
+
+            /* IMAGE PREVIEW */
             image.style.cursor = "pointer";
 
             image.addEventListener("click", function() {
+
                 const popup = document.createElement("div");
 
                 Object.assign(popup.style, {
                     position: "fixed",
                     inset: "0",
-                    background: "rgba(20, 17, 14, 0.94)",
+                    background: "rgba(20,17,14,0.94)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -2405,71 +2499,37 @@ async function loadGallery() {
 
                 const largeImage = document.createElement("img");
                 largeImage.src = item.image_url;
-                largeImage.alt = image.alt;
 
                 Object.assign(largeImage.style, {
                     maxWidth: "95%",
                     maxHeight: "90vh",
                     objectFit: "contain",
-                    borderRadius: "12px",
-                    cursor: "default"
+                    borderRadius: "12px"
                 });
-
-                const closeButton = document.createElement("button");
-                closeButton.textContent = "×";
-                closeButton.setAttribute("aria-label", "Close image");
-
-                Object.assign(closeButton.style, {
-                    position: "absolute",
-                    top: "15px",
-                    right: "25px",
-                    fontSize: "42px",
-                    color: "white",
-                    background: "transparent",
-                    border: "none",
-                    cursor: "pointer"
-                });
-
-                closeButton.addEventListener("click", () => popup.remove());
-                largeImage.addEventListener("click", event => event.stopPropagation());
-                popup.addEventListener("click", () => popup.remove());
 
                 popup.appendChild(largeImage);
-                popup.appendChild(closeButton);
+
+                popup.addEventListener("click", function() {
+                    popup.remove();
+                });
+
                 document.body.appendChild(popup);
 
-                function closeOnEscape(event) {
-                    if (event.key === "Escape") {
-                        popup.remove();
-                        document.removeEventListener("keydown", closeOnEscape);
-                    }
-                }
-
-                document.addEventListener("keydown", closeOnEscape);
             });
 
-            const caption = document.createElement("div");
-            caption.className = "gallery-caption";
-            caption.textContent = item.caption || "HS Tech Solutions Project";
-
-            const date = document.createElement("div");
-            date.className = "gallery-date";
-            date.textContent = item.created_at
-                ? new Date(item.created_at).toLocaleDateString()
-                : "";
-
-            card.appendChild(image);
-            card.appendChild(caption);
-            card.appendChild(date);
-
             galleryGrid.appendChild(card);
+
         });
 
     } catch (error) {
-        console.error("Gallery loading error:", error);
+
+        console.error("GALLERY LOADING ERROR:", error);
+
         galleryGrid.innerHTML =
             '<p class="services-loading">Gallery could not be loaded. Please try again later.</p>';
+
     }
+
 }
 
 loadGallery();
@@ -2489,6 +2549,7 @@ async function loadCompletedProjects() {
             .order("created_at", { ascending: false });
 
         if (error) throw error;
+        console.log("COMPLETED PROJECTS DATA:", data);
 
         completedProjects.innerHTML = "";
 
