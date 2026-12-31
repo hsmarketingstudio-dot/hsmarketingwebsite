@@ -2214,88 +2214,81 @@ async function loadServices() {
 
 loadServices();
 
+
 /* GALLERY DESIGN */
-const galleryStyle = document.createElement("style");
+const galleryLayoutStyle = document.createElement("style");
 
-galleryStyle.textContent = `
+galleryLayoutStyle.textContent = `
 
-.gallery-section {
+#gallery.gallery-section {
     background: #f8f7f4;
     padding: 80px 0;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
+#gallery .gallery-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 25px !important;
+    width: 100%;
     margin-top: 40px;
 }
 
-.gallery-card {
-    position: relative;
+#gallery .gallery-card {
+    width: 100%;
+    min-width: 0;
     overflow: hidden;
     background: #ffffff;
     border: 1px solid #e9e5df;
     border-radius: 14px;
     box-shadow: 0 6px 22px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: 0.3s ease;
 }
 
-.gallery-card:hover {
+#gallery .gallery-card:hover {
     transform: translateY(-6px);
     box-shadow: 0 14px 30px rgba(0,0,0,0.10);
 }
 
-.gallery-card img {
-    width: 100%;
-    height: 230px;
+#gallery .gallery-card img {
+    width: 100% !important;
+    height: 220px !important;
     display: block;
     object-fit: cover;
-    transition: transform 0.4s ease;
 }
 
-.gallery-card:hover img {
-    transform: scale(1.04);
-}
-
-.gallery-caption {
+#gallery .gallery-caption {
     padding: 17px 18px 6px;
     color: #49382c;
     font-size: 15px;
     font-weight: 600;
 }
 
-.gallery-date {
+#gallery .gallery-date {
     padding: 5px 18px 16px;
     color: #888078;
     font-size: 12px;
 }
 
 @media (max-width: 900px) {
-    .gallery-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
+    #gallery .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 }
 
 @media (max-width: 600px) {
-    .gallery-section {
+    #gallery.gallery-section {
         padding: 55px 0;
     }
 
-    .gallery-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .gallery-card img {
-        height: 230px;
+    #gallery .gallery-grid {
+        grid-template-columns: 1fr !important;
     }
 }
 
 `;
 
-document.head.appendChild(galleryStyle);
+document.head.appendChild(galleryLayoutStyle);
+
 
 /* ADD GALLERY NAVIGATION LINK */
 const portfolioNavLink = document.querySelector(
