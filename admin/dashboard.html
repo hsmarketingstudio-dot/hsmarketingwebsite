@@ -1,17 +1,19 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HS Tech Solutions | Admin Dashboard</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:250px;background:#172b46;color:white;padding:25px 15px;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:10}
 .brand{padding:10px 12px 30px;border-bottom:1px solid #ffffff20}
-.brand h2{font-size:21px}.brand p{color:#aebed1;font-size:12px;margin-top:6px}
+.brand h2{font-size:21px}
+.brand p{color:#aebed1;font-size:12px;margin-top:6px}
 .menu-title{font-size:11px;color:#91a4bc;margin:28px 12px 12px;letter-spacing:1px}
 .nav-link{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:5px;color:#dce5f0;text-decoration:none;border-radius:7px;font-size:14px;transition:.2s}
 .nav-link:hover,.nav-link.active{background:#29496e;color:white}
@@ -40,7 +42,6 @@ body{font-family:Arial,sans-serif;background:#f4f6fa;color:#263445}
 .panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:23px;gap:10px;flex-wrap:wrap}
 .panel-header h3{font-size:16px}
 .panel-header span{color:#8591a1;font-size:12px}
-.chart-area{min-height:215px;display:flex;align-items:center;justify-content:center;border-top:1px solid #f0f2f5;color:#8a96a6;font-size:13px;text-align:center;padding:20px}
 .quick-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .action{display:block;padding:18px 12px;text-align:center;text-decoration:none;color:#263445;background:#f7f9fc;border:1px solid #edf0f4;border-radius:8px;transition:.2s}
 .action:hover{background:#edf4fc;border-color:#245b91}
@@ -80,7 +81,44 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 .inquiry-status{font-size:11px;padding:5px 9px;border-radius:20px;background:#fff4df;color:#956000;font-weight:bold}
 .inquiry-status.progress{background:#e8f1ff;color:#245b91}
 .inquiry-status.completed{background:#e5f6ec;color:#16834b}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}}
+
+/* BUSINESS ANALYTICS */
+.analytics-container{padding:20px 0}
+.analytics-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}
+.analytics-heading h4,.analytics-chart h4{font-size:15px;margin-bottom:6px}
+.analytics-heading p{font-size:12px;color:#8490a0}
+.analytics-status{background:#e5f6ec;color:#16834b;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:bold}
+.analytics-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:25px}
+.analytics-stat{background:#f7f9fc;border:1px solid #edf0f4;border-radius:8px;padding:15px}
+.analytics-stat span{display:block;color:#778598;font-size:11px;margin-bottom:10px}
+.analytics-stat strong{font-size:24px;color:#245b91}
+.analytics-chart{border-top:1px solid #edf0f4;padding-top:22px}
+.analytics-chart h4{margin-bottom:22px}
+.chart-row{display:grid;grid-template-columns:85px 1fr 30px;align-items:center;gap:12px;margin-bottom:18px;font-size:12px}
+.chart-track{height:11px;background:#edf0f4;border-radius:20px;overflow:hidden}
+.chart-fill{height:100%;width:0%;background:#245b91;border-radius:20px;transition:width .5s ease}
+.chart-row strong{text-align:right;font-size:12px}
+
+/* LIVE NOTIFICATIONS */
+.alert-summary{display:flex;align-items:center;gap:12px;background:#f7f9fc;border:1px solid #edf0f4;border-radius:9px;padding:15px;margin-bottom:15px}
+.alert-number{width:42px;height:42px;border-radius:9px;background:#fff0ed;color:#d94343;display:grid;place-items:center;font-size:20px;font-weight:bold}
+.alert-summary strong{font-size:14px;display:block;margin-bottom:5px}
+.alert-summary p{font-size:12px;color:#778598}
+.alert-count{margin-left:auto;background:#d94343;color:white;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.alert-item{display:flex;align-items:center;gap:12px;padding:14px;background:#fff9f5;border:1px solid #f3e8df;border-left:4px solid #e18a35;border-radius:8px;margin-bottom:10px}
+.alert-item:last-child{margin-bottom:0}
+.alert-item strong{font-size:13px;display:block;margin-bottom:5px}
+.alert-item p{font-size:12px;color:#778598}
+.alert-item small{display:block;font-size:11px;color:#8490a0;margin-top:5px}
+.alert-icon{font-size:21px}
+.alert-view{margin-left:auto;color:#245b91;text-decoration:none;font-size:12px;font-weight:bold;white-space:nowrap}
+.no-alert{padding:20px;text-align:center;background:#f5fbf7;border:1px solid #e2f0e6;border-radius:8px;color:#16834b;font-size:13px}
+.alert-error{padding:15px;color:#d94343;font-size:12px;background:#fff4f4;border-radius:8px}
+
+@media(max-width:1050px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.dashboard-grid{grid-template-columns:1fr}
+}
 @media(max-width:650px){
 .sidebar{transform:translateX(-100%);transition:.25s}
 .sidebar.open{transform:translateX(0)}
@@ -94,123 +132,16 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 .stat-card h2{font-size:22px}
 .admin-info{font-size:11px}
 .activity-tools{flex-wrap:wrap}
+.analytics-stats{grid-template-columns:repeat(2,1fr)}
+.analytics-heading{align-items:flex-start}
 }
 @media(max-width:380px){.stats{grid-template-columns:1fr}}
-
-
-/* BUSINESS ANALYTICS */
-
-.analytics-container {
-    padding: 20px 0;
-}
-
-.analytics-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
-
-.analytics-heading h4,
-.analytics-chart h4 {
-    font-size: 15px;
-    margin-bottom: 6px;
-}
-
-.analytics-heading p {
-    font-size: 12px;
-    color: #8490a0;
-}
-
-.analytics-status {
-    background: #e5f6ec;
-    color: #16834b;
-    padding: 7px 12px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
-
-.analytics-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 25px;
-}
-
-.analytics-stat {
-    background: #f7f9fc;
-    border: 1px solid #edf0f4;
-    border-radius: 8px;
-    padding: 15px;
-}
-
-.analytics-stat span {
-    display: block;
-    color: #778598;
-    font-size: 11px;
-    margin-bottom: 10px;
-}
-
-.analytics-stat strong {
-    font-size: 24px;
-    color: #245b91;
-}
-
-.analytics-chart {
-    border-top: 1px solid #edf0f4;
-    padding-top: 22px;
-}
-
-.analytics-chart h4 {
-    margin-bottom: 22px;
-}
-
-.chart-row {
-    display: grid;
-    grid-template-columns: 85px 1fr 30px;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-    font-size: 12px;
-}
-
-.chart-track {
-    height: 11px;
-    background: #edf0f4;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.chart-fill {
-    height: 100%;
-    width: 0%;
-    background: #245b91;
-    border-radius: 20px;
-    transition: width .5s ease;
-}
-
-.chart-row strong {
-    text-align: right;
-    font-size: 12px;
-}
-
-@media(max-width:650px) {
-    .analytics-stats {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .analytics-heading {
-        align-items: flex-start;
-    }
-}
-
-
 </style>
 </head>
+
 <body>
 <div class="layout">
+
 <aside class="sidebar" id="sidebar">
 <div class="brand"><h2>HS Tech Solutions</h2><p>Administration Portal</p></div>
 <p class="menu-title">MAIN MENU</p>
@@ -226,6 +157,7 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 </aside>
 
 <div class="main">
+
 <header class="topbar">
 <div style="display:flex;align-items:center;gap:15px">
 <button class="mobile-menu" id="menuBtn">☰</button>
@@ -238,117 +170,97 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 </header>
 
 <main class="content">
+
 <section class="welcome">
 <div><h1 id="greeting">Welcome</h1><p>Welcome to HS Tech Solutions Administration Portal.</p></div>
 <div class="date-box" id="currentDate">Loading date...</div>
 </section>
 
 <section class="stats">
+
 <div class="stat-card">
 <div class="stat-top"><p>Website Services</p><div class="stat-icon">⚙️</div></div>
 <h2 id="servicesCount">Loading...</h2><p>Service records</p>
 <div class="stat-note" id="servicesNote">Connecting to database...</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top"><p>Gallery Images</p><div class="stat-icon">🖼️</div></div>
 <h2 id="galleryCount">Loading...</h2><p>Total uploaded images</p>
 <div class="stat-note" id="galleryNote">Connecting to database...</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top"><p>Client Inquiries</p><div class="stat-icon">📩</div></div>
 <h2 id="inquiriesCount">Loading...</h2><p>Total inquiries received</p>
 <div class="stat-note" id="inquiriesNote">Connecting to database...</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top"><p>Active Projects</p><div class="stat-icon">📁</div></div>
 <h2 id="activeProjectsCount">Loading...</h2>
 <p>Pending and in progress</p>
 <div class="stat-note" id="activeProjectsNote">Connecting to database...</div>
 </div>
+
 <div class="stat-card">
 <div class="stat-top"><p>Completed Projects</p><div class="stat-icon">✓</div></div>
 <h2 id="completedProjectsCount">Loading...</h2>
 <p>Successfully completed</p>
 <div class="stat-note" id="completedProjectsNote">Connecting to database...</div>
 </div>
+
 </section>
 
 <section class="dashboard-grid">
-    <div class="panel">
-        <div class="panel-header">
-            <h3>Business Analytics</h3>
-            <span>Business Overview</span>
-        </div>
 
-        <div class="analytics-container">
-            <div class="analytics-heading">
-                <div>
-                    <h4>Website Performance</h4>
-                    <p>Live records from your management system</p>
-                </div>
-                <span class="analytics-status">Live Data</span>
-            </div>
+<div class="panel">
+<div class="panel-header">
+<h3>Business Analytics</h3>
+<span>Business Overview</span>
+</div>
 
-            <div class="analytics-stats">
-                <div class="analytics-stat">
-                    <span>Total Services</span>
-                    <strong id="analyticsServices">0</strong>
-                </div>
+<div class="analytics-container">
+<div class="analytics-heading">
+<div>
+<h4>Website Performance</h4>
+<p>Live records from your management system</p>
+</div>
+<span class="analytics-status">Live Data</span>
+</div>
 
-                <div class="analytics-stat">
-                    <span>Gallery Images</span>
-                    <strong id="analyticsGallery">0</strong>
-                </div>
+<div class="analytics-stats">
+<div class="analytics-stat"><span>Total Services</span><strong id="analyticsServices">0</strong></div>
+<div class="analytics-stat"><span>Gallery Images</span><strong id="analyticsGallery">0</strong></div>
+<div class="analytics-stat"><span>Client Inquiries</span><strong id="analyticsInquiries">0</strong></div>
+<div class="analytics-stat"><span>Completed Projects</span><strong id="analyticsCompleted">0</strong></div>
+</div>
 
-                <div class="analytics-stat">
-                    <span>Client Inquiries</span>
-                    <strong id="analyticsInquiries">0</strong>
-                </div>
-
-                <div class="analytics-stat">
-                    <span>Completed Projects</span>
-                    <strong id="analyticsCompleted">0</strong>
-                </div>
-            </div>
-
-            <div class="analytics-chart">
-                <h4>Business Records Overview</h4>
-
-                <div class="chart-row">
-                    <span>Services</span>
-                    <div class="chart-track">
-                        <div class="chart-fill" id="barServices"></div>
-                    </div>
-                    <strong id="barServicesValue">0</strong>
-                </div>
-
-                <div class="chart-row">
-                    <span>Gallery</span>
-                    <div class="chart-track">
-                        <div class="chart-fill" id="barGallery"></div>
-                    </div>
-                    <strong id="barGalleryValue">0</strong>
-                </div>
-
-                <div class="chart-row">
-                    <span>Inquiries</span>
-                    <div class="chart-track">
-                        <div class="chart-fill" id="barInquiries"></div>
-                    </div>
-                    <strong id="barInquiriesValue">0</strong>
-                </div>
-
-                <div class="chart-row">
-                    <span>Completed</span>
-                    <div class="chart-track">
-                        <div class="chart-fill" id="barCompleted"></div>
-                    </div>
-                    <strong id="barCompletedValue">0</strong>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+<div class="analytics-chart">
+<h4>Business Records Overview</h4>
+<div class="chart-row">
+<span>Services</span>
+<div class="chart-track"><div class="chart-fill" id="barServices"></div></div>
+<strong id="barServicesValue">0</strong>
+</div>
+<div class="chart-row">
+<span>Gallery</span>
+<div class="chart-track"><div class="chart-fill" id="barGallery"></div></div>
+<strong id="barGalleryValue">0</strong>
+</div>
+<div class="chart-row">
+<span>Inquiries</span>
+<div class="chart-track"><div class="chart-fill" id="barInquiries"></div></div>
+<strong id="barInquiriesValue">0</strong>
+</div>
+<div class="chart-row">
+<span>Completed</span>
+<div class="chart-track"><div class="chart-fill" id="barCompleted"></div></div>
+<strong id="barCompletedValue">0</strong>
+</div>
+</div>
+</div>
+</div>
 
 <div class="panel">
 <div class="panel-header"><h3>Quick Actions</h3><span>Management shortcuts</span></div>
@@ -360,6 +272,7 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <a href="inquiries.html" class="action"><div>📩</div><p>Client Inquiries</p></a>
 </div>
 </div>
+
 </section>
 
 <section class="table-panel">
@@ -394,6 +307,31 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <div id="recentActivity" class="empty-state">Loading recent activity...</div>
 </section>
 
+<!-- LIVE NEW INQUIRY NOTIFICATIONS -->
+<section class="panel">
+<div class="panel-header">
+<h3>Notifications & Alerts</h3>
+<span id="alertLastUpdated">Checking...</span>
+</div>
+
+<div class="alert-summary">
+<div class="alert-number">📩</div>
+<div>
+<strong>New Client Inquiries</strong>
+<p>New inquiries waiting for your attention.</p>
+</div>
+<span class="alert-count" id="newInquiryBadge">0 New</span>
+</div>
+
+<div id="newInquiryAlerts">
+<div class="empty-state">Checking for new inquiries...</div>
+</div>
+
+<div style="margin-top:15px;text-align:right">
+<a href="inquiries.html" style="color:#245b91;font-size:13px;text-decoration:none;font-weight:bold;">Manage All Inquiries →</a>
+</div>
+</section>
+
 <section class="panel">
 <div class="panel-header"><h3>System Status</h3><span>Administration</span></div>
 <div class="status-list">
@@ -405,7 +343,9 @@ footer{text-align:center;padding:25px;color:#8995a4;font-size:12px}
 <div class="status-item"><span>Inquiries Database</span><span id="inquiriesDatabaseStatus">Checking...</span></div>
 </div>
 </section>
+
 </main>
+
 <footer>© 2026 HS Tech Solutions. All Rights Reserved.</footer>
 </div>
 </div>
@@ -431,59 +371,52 @@ if(authError||!session){
 window.location.replace('index.html');
 }else{
 document.getElementById('adminEmail').textContent=session.user.email||'Admin';
-document.getElementById('authStatus').textContent = 'Authenticated';
-document.getElementById('authStatus').className = 'online';
+document.getElementById('authStatus').textContent='Authenticated';
+document.getElementById('authStatus').className='online';
 document.getElementById('adminName').textContent=(session.user.email||'Administrator').split('@')[0];
 }
 
+async function loadBusinessAnalytics(){
+try{
+const [services,gallery,inquiries,projects]=await Promise.all([
+supabase.from('services').select('id',{count:'exact',head:true}),
+supabase.from('gallery').select('id',{count:'exact',head:true}),
+supabase.from('client_inquiries').select('id',{count:'exact',head:true}),
+supabase.from('projects').select('status')
+]);
 
-async function loadBusinessAnalytics() {
-    try {
-        const [services, gallery, inquiries, projects] = await Promise.all([
-            supabase.from('services').select('id', { count: 'exact', head: true }),
-            supabase.from('gallery').select('id', { count: 'exact', head: true }),
-            supabase.from('client_inquiries').select('id', { count: 'exact', head: true }),
-            supabase.from('projects').select('status')
-        ]);
+if(services.error)throw services.error;
+if(gallery.error)throw gallery.error;
+if(inquiries.error)throw inquiries.error;
+if(projects.error)throw projects.error;
 
-        if (services.error) throw services.error;
-        if (gallery.error) throw gallery.error;
-        if (inquiries.error) throw inquiries.error;
-        if (projects.error) throw projects.error;
+const serviceCount=services.count||0;
+const galleryCount=gallery.count||0;
+const inquiryCount=inquiries.count||0;
+const completedCount=(projects.data||[]).filter(item=>item.status==='Completed').length;
 
-        const serviceCount = services.count || 0;
-        const galleryCount = gallery.count || 0;
-        const inquiryCount = inquiries.count || 0;
+document.getElementById('analyticsServices').textContent=serviceCount;
+document.getElementById('analyticsGallery').textContent=galleryCount;
+document.getElementById('analyticsInquiries').textContent=inquiryCount;
+document.getElementById('analyticsCompleted').textContent=completedCount;
 
-        const completedCount = (projects.data || [])
-            .filter(item => item.status === 'Completed').length;
+const values=[
+['Services',serviceCount,'barServices','barServicesValue'],
+['Gallery',galleryCount,'barGallery','barGalleryValue'],
+['Inquiries',inquiryCount,'barInquiries','barInquiriesValue'],
+['Completed',completedCount,'barCompleted','barCompletedValue']
+];
 
-        document.getElementById('analyticsServices').textContent = serviceCount;
-        document.getElementById('analyticsGallery').textContent = galleryCount;
-        document.getElementById('analyticsInquiries').textContent = inquiryCount;
-        document.getElementById('analyticsCompleted').textContent = completedCount;
+const maximum=Math.max(...values.map(item=>item[1]),1);
 
-        const values = [
-            ['Services', serviceCount, 'barServices', 'barServicesValue'],
-            ['Gallery', galleryCount, 'barGallery', 'barGalleryValue'],
-            ['Inquiries', inquiryCount, 'barInquiries', 'barInquiriesValue'],
-            ['Completed', completedCount, 'barCompleted', 'barCompletedValue']
-        ];
-
-        const maximum = Math.max(...values.map(item => item[1]), 1);
-
-        values.forEach(([name, count, barId, valueId]) => {
-            document.getElementById(barId).style.width =
-                count === 0 ? '0%' : Math.max((count / maximum) * 100, 3) + '%';
-
-            document.getElementById(valueId).textContent = count;
-        });
-
-    } catch (error) {
-        console.error('Business analytics error:', error);
-    }
+values.forEach(([name,count,barId,valueId])=>{
+document.getElementById(barId).style.width=count===0?'0%':Math.max((count/maximum)*100,3)+'%';
+document.getElementById(valueId).textContent=count;
+});
+}catch(error){
+console.error('Business analytics error:',error);
 }
-
+}
 
 async function loadServicesCount(){
 const countElement=document.getElementById('servicesCount');
@@ -492,11 +425,16 @@ const status=document.getElementById('databaseStatus');
 const {count,error}=await supabase.from('services').select('id',{count:'exact',head:true});
 if(error){
 console.error('Services count error:',error);
-countElement.textContent='Error';noteElement.textContent='Unable to load services';
-status.textContent='Connection issue';status.className='status-error';return;
+countElement.textContent='Error';
+noteElement.textContent='Unable to load services';
+status.textContent='Connection issue';
+status.className='status-error';
+return;
 }
-countElement.textContent=count??0;noteElement.textContent='Live database records';
-status.textContent='Connected';status.className='online';
+countElement.textContent=count??0;
+noteElement.textContent='Live database records';
+status.textContent='Connected';
+status.className='online';
 }
 
 async function loadGalleryCount(){
@@ -506,11 +444,16 @@ const status=document.getElementById('galleryDatabaseStatus');
 const {count,error}=await supabase.from('gallery').select('id',{count:'exact',head:true});
 if(error){
 console.error('Gallery count error:',error);
-countElement.textContent='Error';noteElement.textContent='Unable to load images';
-status.textContent='Connection issue';status.className='status-error';return;
+countElement.textContent='Error';
+noteElement.textContent='Unable to load images';
+status.textContent='Connection issue';
+status.className='status-error';
+return;
 }
-countElement.textContent=count??0;noteElement.textContent='Live database records';
-status.textContent='Connected';status.className='online';
+countElement.textContent=count??0;
+noteElement.textContent='Live database records';
+status.textContent='Connected';
+status.className='online';
 }
 
 async function loadInquiryCount(){
@@ -520,12 +463,16 @@ const status=document.getElementById('inquiriesDatabaseStatus');
 const {count,error}=await supabase.from('client_inquiries').select('id',{count:'exact',head:true});
 if(error){
 console.error('Inquiry count error:',error);
-countElement.textContent='Error';noteElement.textContent='Unable to load inquiries';
-status.textContent='Connection issue';status.className='status-error';return;
+countElement.textContent='Error';
+noteElement.textContent='Unable to load inquiries';
+status.textContent='Connection issue';
+status.className='status-error';
+return;
 }
 countElement.textContent=count??0;
 noteElement.textContent='Live database records';
-status.textContent='Connected';status.className='online';
+status.textContent='Connected';
+status.className='online';
 }
 
 async function loadProjectsCount(){
@@ -535,7 +482,6 @@ const activeNote=document.getElementById('activeProjectsNote');
 const completedNote=document.getElementById('completedProjectsNote');
 
 const {data,error}=await supabase.from('projects').select('status');
-
 if(error){
 console.error('Projects count error:',error);
 activeElement.textContent='Error';
@@ -547,7 +493,6 @@ return;
 
 const active=data.filter(item=>item.status==='Pending'||item.status==='In Progress').length;
 const completed=data.filter(item=>item.status==='Completed').length;
-
 activeElement.textContent=active;
 completedElement.textContent=completed;
 activeNote.textContent='Live database records';
@@ -555,14 +500,18 @@ completedNote.textContent='Live database records';
 }
 
 let inquiriesLoading=false;
+
 async function loadRecentInquiries(){
 if(inquiriesLoading)return;
 inquiriesLoading=true;
+
 const container=document.getElementById('recentInquiries');
 const countLabel=document.getElementById('inquiryCountLabel');
 const status=document.getElementById('inquiryStatus');
 const button=document.getElementById('refreshInquiriesBtn');
-button.disabled=true;button.textContent='↻ Loading...';
+
+button.disabled=true;
+button.textContent='↻ Loading...';
 status.textContent='Updating...';
 
 try{
@@ -573,6 +522,7 @@ const {data,error}=await supabase
 .limit(5);
 
 if(error)throw error;
+
 container.innerHTML='';
 container.className='';
 
@@ -602,7 +552,6 @@ name.textContent=item.name||'Unnamed Client';
 const date=document.createElement('div');
 date.className='inquiry-date';
 date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
-
 identity.append(name,date);
 
 const badge=document.createElement('span');
@@ -619,7 +568,6 @@ email.textContent='✉ '+(item.email||'No email');
 
 const phone=document.createElement('span');
 phone.textContent='☎ '+(item.phone||'No phone provided');
-
 meta.append(email,phone);
 
 const service=document.createElement('span');
@@ -652,6 +600,90 @@ button.textContent='↻ Refresh';
 }
 }
 
+/* LIVE NEW INQUIRY ALERT */
+let newAlertLoading=false;
+
+async function loadNewInquiryAlerts(){
+if(newAlertLoading)return;
+newAlertLoading=true;
+
+const container=document.getElementById('newInquiryAlerts');
+const badge=document.getElementById('newInquiryBadge');
+const updated=document.getElementById('alertLastUpdated');
+
+try{
+const {count,error:countError}=await supabase
+.from('client_inquiries')
+.select('id',{count:'exact',head:true})
+.eq('status','New');
+
+if(countError)throw countError;
+
+const {data,error}=await supabase
+.from('client_inquiries')
+.select('id,name,service,created_at')
+.eq('status','New')
+.order('created_at',{ascending:false})
+.limit(5);
+
+if(error)throw error;
+
+const total=count||0;
+badge.textContent=total+' New';
+container.innerHTML='';
+
+if(total===0){
+container.innerHTML='<div class="no-alert">✓ No new inquiries. You are all caught up!</div>';
+}else{
+data.forEach(item=>{
+const row=document.createElement('div');
+row.className='alert-item';
+
+const icon=document.createElement('div');
+icon.className='alert-icon';
+icon.textContent='📩';
+
+const info=document.createElement('div');
+
+const name=document.createElement('strong');
+name.textContent=item.name||'New Client Inquiry';
+
+const service=document.createElement('p');
+service.textContent=item.service||'Service not specified';
+
+const date=document.createElement('small');
+date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
+
+info.append(name,service,date);
+
+const link=document.createElement('a');
+link.className='alert-view';
+link.href='inquiries.html';
+link.textContent='View';
+
+row.append(icon,info,link);
+container.appendChild(row);
+});
+
+if(total>5){
+const more=document.createElement('p');
+more.style.cssText='font-size:12px;color:#778598;margin-top:10px;text-align:center;';
+more.textContent='And '+(total-5)+' more new inquiries.';
+container.appendChild(more);
+}
+}
+
+updated.textContent='Last checked: '+new Date().toLocaleTimeString();
+
+}catch(error){
+console.error('New inquiry alert error:',error);
+container.innerHTML='<div class="alert-error">Unable to check new inquiries. Please check database permissions.</div>';
+updated.textContent='Connection issue';
+}finally{
+newAlertLoading=false;
+}
+}
+
 async function loadRecentGallery(){
 const container=document.getElementById('recentGallery');
 const {data,error}=await supabase.from('gallery')
@@ -661,75 +693,123 @@ const {data,error}=await supabase.from('gallery')
 if(error){
 console.error('Recent gallery error:',error);
 container.textContent='Unable to load recent uploads.';
-container.style.color='#d94343';return;
+container.style.color='#d94343';
+return;
 }
+
 container.innerHTML='';
+
 if(!data||data.length===0){
 container.textContent='No gallery images uploaded yet.';
-container.style.color='#8490a0';return;
+container.style.color='#8490a0';
+return;
 }
+
 data.forEach(item=>{
 const card=document.createElement('div');
 card.className='recent-image';
+
 const image=document.createElement('img');
-image.src=item.image_url;image.alt=item.caption||'Gallery Image';image.loading='lazy';
-const info=document.createElement('div');info.className='recent-image-info';
-const caption=document.createElement('p');caption.textContent=item.caption||'Untitled Image';
+image.src=item.image_url;
+image.alt=item.caption||'Gallery Image';
+image.loading='lazy';
+
+const info=document.createElement('div');
+info.className='recent-image-info';
+
+const caption=document.createElement('p');
+caption.textContent=item.caption||'Untitled Image';
+
 const date=document.createElement('small');
 date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString():'Date unavailable';
-info.append(caption,date);card.append(image,info);container.appendChild(card);
+
+info.append(caption,date);
+card.append(image,info);
+container.appendChild(card);
 });
 }
 
 let activityLoading=false;
+
 async function loadRecentActivity(){
 if(activityLoading)return;
 activityLoading=true;
+
 const container=document.getElementById('recentActivity');
 const countElement=document.getElementById('activityCount');
 const status=document.getElementById('activityStatus');
 const button=document.getElementById('refreshActivityBtn');
-button.disabled=true;button.textContent='↻ Loading...';status.textContent='Updating activity...';
+
+button.disabled=true;
+button.textContent='↻ Loading...';
+status.textContent='Updating activity...';
 
 try{
 const {data,error}=await supabase.from('admin_activity')
 .select('id,activity,details,created_at')
 .order('created_at',{ascending:false})
 .order('id',{ascending:false}).limit(8);
+
 if(error)throw error;
+
 container.innerHTML='';
+
 if(!data||data.length===0){
 container.textContent='No activity recorded yet.';
 container.className='empty-state';
 countElement.textContent='0 activities found';
-status.textContent='Updated just now';return;
+status.textContent='Updated just now';
+return;
 }
+
 container.className='';
-const list=document.createElement('div');list.className='activity-list';
+
+const list=document.createElement('div');
+list.className='activity-list';
+
 data.forEach(item=>{
-const row=document.createElement('div');row.className='activity-item';
-const title=document.createElement('strong');title.textContent=item.activity||'Admin Activity';
-const details=document.createElement('p');details.textContent=item.details||'No additional details';
-const date=document.createElement('small');date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
-row.append(title,details,date);list.appendChild(row);
+const row=document.createElement('div');
+row.className='activity-item';
+
+const title=document.createElement('strong');
+title.textContent=item.activity||'Admin Activity';
+
+const details=document.createElement('p');
+details.textContent=item.details||'No additional details';
+
+const date=document.createElement('small');
+date.textContent=item.created_at?new Date(item.created_at).toLocaleString():'Date unavailable';
+
+row.append(title,details,date);
+list.appendChild(row);
 });
+
 container.appendChild(list);
 countElement.textContent='Showing '+data.length+' latest activities';
 status.textContent='Last updated: '+new Date().toLocaleTimeString();
+
 }catch(error){
 console.error('Activity loading error:',error);
 container.className='empty-state';
 container.textContent='Unable to load recent activity. Please refresh.';
 container.style.color='#d94343';
-countElement.textContent='Activity loading failed';status.textContent='Connection issue';
+countElement.textContent='Activity loading failed';
+status.textContent='Connection issue';
 }finally{
-activityLoading=false;button.disabled=false;button.textContent='↻ Refresh';
+activityLoading=false;
+button.disabled=false;
+button.textContent='↻ Refresh';
 }
 }
 
 document.getElementById('refreshActivityBtn').addEventListener('click',loadRecentActivity);
+
 document.getElementById('refreshInquiriesBtn').addEventListener('click',async()=>{
-await Promise.all([loadInquiryCount(),loadRecentInquiries()]);
+await Promise.all([
+loadInquiryCount(),
+loadRecentInquiries(),
+loadNewInquiryAlerts()
+]);
 });
 
 if(session){
@@ -741,7 +821,8 @@ loadProjectsCount(),
 loadBusinessAnalytics(),
 loadRecentInquiries(),
 loadRecentGallery(),
-loadRecentActivity()
+loadRecentActivity(),
+loadNewInquiryAlerts()
 ]);
 
 setInterval(()=>{
@@ -753,6 +834,7 @@ loadBusinessAnalytics();
 loadRecentInquiries();
 loadRecentGallery();
 loadRecentActivity();
+loadNewInquiryAlerts();
 },30000);
 }
 
@@ -762,6 +844,6 @@ if(!error)window.location.replace('index.html');
 else alert(error.message);
 });
 </script>
+
 </body>
 </html>
-```
